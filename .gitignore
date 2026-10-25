@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Datasets
+datasets/
+data/raw/
+data/processed/
+
+# Trained models
+*.pth
+*.pt
+*.ckpt
+
+# Experiment tracking
+mlruns/
+wandb/
+
+# Generated outputs
+outputs/*
+!outputs/eda/
+outputs/eda/*
+!outputs/eda/.gitkeep
+
+# VS Code local settings
+.vscode/
