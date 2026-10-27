@@ -1,0 +1,18 @@
+# Deep learning
+torch==2.14.1
+
+# Dataset loading and processing
+datasets==5.1.0
+pandas==3.1.0
+numpy==2.5.4
+Pillow==13.0.0
+
+# EDA and visualization
+matplotlib==3.11.2
+tqdm==4.70.1
+
+# Jupyter Notebook support
+ipykernel==7.4.0
+
+# Existing notebook's Kaggle dependency
+kagglehub==1.0.3
