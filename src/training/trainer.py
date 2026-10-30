@@ -101,8 +101,12 @@ class Trainer:
                 self.scaler.unscale_(self.optimizer)
                 nn.utils.clip_grad_norm_(self.model.parameters(), self.cfg.grad_clip)
             self.scaler.step(self.optimizer)
+
+            old_scale = self.scaler.get_scale()
             self.scaler.update()
-            if self.scheduler:
+            new_scale = self.scaler.get_scale()
+
+            if self.scheduler and new_scale >= old_scale:
                 self.scheduler.step()
 
             n = y.shape[0]
