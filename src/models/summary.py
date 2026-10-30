@@ -20,9 +20,25 @@ def describe_classifier(model, image_size: int = 224) -> str:
         return hook
 
     enc = model.encoder
+
     blocks = [("stem", enc.stem)]
-    blocks += [(f"stage{i + 1}", s) for i, s in enumerate(enc.stages)]
+
+    if hasattr(enc, "stages"):
+    # Scratch CNN
+     blocks += [
+        (f"stage{i + 1}", stage)
+        for i, stage in enumerate(enc.stages)
+    ]
+
+    else:
+    # Pretrained ResNet18 / ResNet50
+     blocks += [
+        (name, getattr(enc, name))
+        for name in ("layer1", "layer2", "layer3", "layer4")
+        if hasattr(enc, name)
+    ]
     blocks.append(("head", model.head))
+
     for name, module in blocks:
         hooks.append(module.register_forward_hook(make_hook(name, module)))
 
