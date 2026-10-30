@@ -42,17 +42,34 @@ def load_encoder(path, map_location="cpu", freeze=False, in_channels=None):
     if in_channels is not None and in_channels != trained_in:
         if in_channels != 1:
             raise ValueError("only adaptation to in_channels=1 is supported")
-        key = "stem.0.0.weight"  # first conv of the scratch CNN stem
+
+        key = (
+            "stem.0.0.weight" if payload["encoder_name"] == "scratch_cnn"
+            else "stem.0.weight" if payload["encoder_name"] in {"resnet18", "resnet50"}
+            else None
+)
+        if key is None:
+            raise ValueError("grayscale adaptation unsupported for this encoder")
+
+
         if key not in state:
             raise KeyError(f"cannot adapt input channels: '{key}' not in state_dict")
         state[key] = state[key].sum(dim=1, keepdim=True)
         params["in_channels"] = 1
-    encoder = build_encoder(payload["encoder_name"], **params)
+
+    # Use the saved weights without downloading ImageNet weights again.
+    build_params = dict(params)
+
+    if payload["encoder_name"] in {"resnet18", "resnet50"}:
+        build_params["pretrained"] = False
+    encoder = build_encoder(payload["encoder_name"], **build_params)
     encoder.load_state_dict(state)
+
     if freeze:
         encoder.eval()
         for p in encoder.parameters():
             p.requires_grad = False
+
     return encoder, payload.get("meta", {})
 
 
@@ -62,13 +79,21 @@ def load_classifier(path, map_location="cpu"):
     Returns ``(model, checkpoint_dict)``.
     """
     ckpt = torch.load(path, map_location=map_location, weights_only=False)
+
     spec = ckpt["model_spec"]
+
+    build_params = dict(spec["encoder_params"])
+
+    if spec["encoder_name"] in {"resnet18", "resnet50"}:
+      build_params["pretrained"] = False
+
     model = build_classifier(
-        spec["encoder_name"],
-        spec["encoder_params"],
-        spec["num_classes"],
-        spec["head_dropout"],
-        spec["head_hidden_dim"],
-    )
+      spec["encoder_name"],
+      build_params,
+      spec["num_classes"],
+      spec["head_dropout"],
+      spec["head_hidden_dim"],
+)
+
     model.load_state_dict(ckpt["model_state"])
     return model, ckpt
