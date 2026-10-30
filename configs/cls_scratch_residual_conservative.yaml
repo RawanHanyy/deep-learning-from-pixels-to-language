@@ -1,0 +1,8 @@
+# Ablation: milder augmentation preset (no flip, no zoom/translate, no blur).
+name: scratch_residual_conservative
+task: classification
+model:
+  encoder: scratch_cnn
+  encoder_params: {block_type: residual, dropout2d: 0.1}
+data: {augmentation: conservative}
+train: {epochs: 60}

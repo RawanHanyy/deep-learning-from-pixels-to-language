@@ -1,0 +1,9 @@
+# Pipeline check (~2 min even on CPU): 200 images, tiny network, 2 epochs.
+name: smoke
+task: classification
+model:
+  encoder: scratch_cnn
+  encoder_params: {widths: [8, 16, 32, 32, 64], blocks: [1, 1, 1, 1, 1]}
+data: {subset: 200, image_size: 112, batch_size: 32, num_workers: 2}
+train: {epochs: 2, warmup_epochs: 1}
+tracking: {experiment_name: smoke}

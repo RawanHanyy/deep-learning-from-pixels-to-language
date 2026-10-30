@@ -21,6 +21,7 @@ class CUBCaptionDataset(torch.utils.data.Dataset):
         metadata,
         image_indices=None,
         augment=False,
+        aug_config=None,
         size=IMAGE_SIZE,
         mean=None,
         std=None,
@@ -80,6 +81,7 @@ class CUBCaptionDataset(torch.utils.data.Dataset):
 
 
         self.augment = augment
+        self.aug_config = aug_config
         self.size = size
         self.mean = mean
         self.std = std
@@ -154,6 +156,7 @@ class CUBCaptionDataset(torch.utils.data.Dataset):
             captions=captions,
             mean=self.mean,
             std=self.std,
+            aug_config=self.aug_config,
         )
 
         return {

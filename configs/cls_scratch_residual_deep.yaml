@@ -1,0 +1,7 @@
+# Architecture experiment: more blocks per stage (deeper network).
+name: scratch_residual_deep
+task: classification
+model:
+  encoder: scratch_cnn
+  encoder_params: {block_type: residual, widths: [32, 64, 128, 256, 512], blocks: [2, 2, 3, 3, 2], dropout2d: 0.1}
+train: {epochs: 60}

@@ -25,5 +25,13 @@ outputs/*
 outputs/eda/*
 !outputs/eda/.gitkeep
 
+# Reproducible dataset splits
+!outputs/splits/
+!outputs/splits/*.json
+
 # VS Code local settings
 .vscode/
+
+# Local MLflow database
+mlflow.db
+mlflow.db-*

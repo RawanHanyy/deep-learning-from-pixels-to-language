@@ -1,0 +1,11 @@
+# MAIN scratch model: residual CNN, default augmentation. Everything not
+# listed here uses the defaults in src/training/config.py.
+name: scratch_residual
+task: classification
+model:
+  encoder: scratch_cnn
+  encoder_params: {block_type: residual, widths: [32, 64, 128, 256, 512], blocks: [1, 1, 2, 2, 1], dropout2d: 0.1}
+  head_dropout: 0.3
+data: {augmentation: default, normalization: dataset, batch_size: 64}
+train: {epochs: 60, optimizer: adamw, lr: 0.001, weight_decay: 0.05, label_smoothing: 0.1, warmup_epochs: 3, early_stopping_patience: 15}
+tracking: {experiment_name: cub-classification}
