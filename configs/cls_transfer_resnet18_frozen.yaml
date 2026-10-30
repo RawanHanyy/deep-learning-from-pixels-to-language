@@ -1,0 +1,19 @@
+name: transfer_resnet18_frozen
+task: classification
+model:
+  encoder: resnet18
+  encoder_params: {pretrained: true, freeze_backbone: true}
+  head_dropout: 0.3
+data:
+  augmentation: default
+  normalization: imagenet
+  batch_size: 32
+train:
+  epochs: 15
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.01
+  warmup_epochs: 1
+  early_stopping_patience: 5
+tracking:
+  experiment_name: cub-classification
