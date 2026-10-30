@@ -1,0 +1,8 @@
+# Ablation: no augmentation -> measures how much augmentation fights overfitting.
+name: scratch_residual_noaug
+task: classification
+model:
+  encoder: scratch_cnn
+  encoder_params: {block_type: residual, dropout2d: 0.1}
+data: {augmentation: none}
+train: {epochs: 60}

@@ -1,0 +1,6 @@
+# Grid over the same four hyper-parameters (3 x 3 x 2 x 2 = 36 runs; shorten
+# with --set train.epochs=25 to keep the cost comparable to the random search).
+train.lr: [0.0003, 0.001, 0.003]
+train.weight_decay: [0.005, 0.02, 0.1]
+model.head_dropout: [0.2, 0.5]
+train.label_smoothing: [0.0, 0.1]

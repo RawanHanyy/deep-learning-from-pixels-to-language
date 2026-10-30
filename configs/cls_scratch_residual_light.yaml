@@ -1,0 +1,7 @@
+# Architecture experiment: narrower network (fewer parameters).
+name: scratch_residual_light
+task: classification
+model:
+  encoder: scratch_cnn
+  encoder_params: {block_type: residual, widths: [16, 32, 64, 128, 256], blocks: [1, 1, 2, 2, 1], dropout2d: 0.1}
+train: {epochs: 60}

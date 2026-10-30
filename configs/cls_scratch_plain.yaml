@@ -1,0 +1,9 @@
+# Ablation: same widths/depth but NO skip connections (VGG-style blocks).
+name: scratch_plain
+task: classification
+model:
+  encoder: scratch_cnn
+  encoder_params: {block_type: plain, widths: [32, 64, 128, 256, 512], blocks: [1, 1, 2, 2, 1], dropout2d: 0.1}
+  head_dropout: 0.3
+data: {augmentation: default, normalization: dataset, batch_size: 64}
+train: {epochs: 60, lr: 0.001, weight_decay: 0.05, label_smoothing: 0.1}

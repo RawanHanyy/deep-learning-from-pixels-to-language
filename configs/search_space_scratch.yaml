@@ -1,0 +1,7 @@
+# Search space shared by grid and random search (hyper-parameter tuning).
+# Grid:   python -m src.cli search --config configs/cls_scratch_residual.yaml --space configs/search_space_scratch_grid.yaml --method grid
+# Random: python -m src.cli search --config configs/cls_scratch_residual.yaml --space configs/search_space_scratch.yaml --method random --trials 8
+train.lr: {loguniform: [0.0003, 0.003]}
+train.weight_decay: {loguniform: [0.005, 0.1]}
+model.head_dropout: {uniform: [0.1, 0.6]}
+train.label_smoothing: [0.0, 0.1, 0.2]
