@@ -1,0 +1,5 @@
+train.lr:
+  loguniform: [0.00002, 0.0002]
+
+train.weight_decay:
+  uniform: [0.001, 0.02]
