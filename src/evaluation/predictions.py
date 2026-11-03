@@ -12,6 +12,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from src.evaluation.metrics import macro_precision_recall_f1
+
 
 @torch.no_grad()
 def collect_predictions(model, loader, device, amp=False) -> dict:
@@ -39,12 +41,22 @@ def topk_accuracy(logits: torch.Tensor, labels: torch.Tensor, k: int = 1) -> flo
 
 
 def summarize(predictions: dict, label_smoothing: float = 0.0) -> dict:
-    """Loss / top-1 / top-5 from the output of ``collect_predictions``."""
-    logits, labels = predictions["logits"], predictions["labels"]
+    """Calculate loss, accuracy, top-5, and macro classification metrics."""
+    logits = predictions["logits"]
+    labels = predictions["labels"]
+    predicted_classes = logits.argmax(dim=1)
+
+    macro_metrics = macro_precision_recall_f1(
+        labels.detach().cpu().numpy(),
+        predicted_classes.detach().cpu().numpy(),
+        num_classes=logits.shape[1],
+    )
+
     return {
         "loss": F.cross_entropy(logits, labels).item(),
         "acc": topk_accuracy(logits, labels, 1),
         "top5": topk_accuracy(logits, labels, 5),
+        **macro_metrics,
     }
 
 

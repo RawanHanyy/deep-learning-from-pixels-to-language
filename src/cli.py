@@ -33,6 +33,8 @@ def _cls_train(args):
 def _cls_evaluate(args):
     import torch
     from src.evaluation.predictions import evaluate_loader, save_predictions
+    from src.evaluation.metrics import confusion_matrix
+    from src.visualization.confusion import save_confusion_outputs
     from src.models import load_classifier
     from src.training.config import DataConfig, _build
     from src.training.loaders import build_classification_data
@@ -47,8 +49,35 @@ def _cls_evaluate(args):
     loader = data.test_loader if args.split == "test" else data.val_loader
     result = evaluate_loader(model, loader, device)
     out = Path(args.checkpoint).parent / f"predictions_{args.split}.npz"
-    save_predictions(result.pop("predictions"), out)
-    print(json.dumps({"split": args.split, **result, "saved": str(out)}, indent=2))
+    predictions = result.pop("predictions")
+    save_predictions(predictions, out)
+    matrix = confusion_matrix(
+        predictions["labels"].cpu().numpy(),
+        predictions["logits"].argmax(dim=1).cpu().numpy(),
+        len(ckpt["class_names"]),
+    )
+    confusion_paths = save_confusion_outputs(
+        matrix, ckpt["class_names"], out.parent, args.split,
+    )
+    metrics_path = out.parent / f"metrics_{args.split}.json"
+    report = {
+        "split": args.split,
+        "checkpoint": str(args.checkpoint),
+        **result,
+        "saved": str(out),
+        "confusion_outputs": confusion_paths,
+    }
+    metrics_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps({**report, "metrics_saved": str(metrics_path)}, indent=2))
+
+
+def _cls_gradcam(args):
+    from src.visualization.gradcam_image import explain_image
+
+    report = explain_image(args.checkpoint, args.image, args.output,
+                           target=args.target, true_label=args.true_label,
+                           device=args.device, alpha=args.alpha)
+    print(json.dumps({**report, "output_dir": args.output}, indent=2))
 
 
 def _cls_predict(args):
@@ -84,6 +113,7 @@ TASKS = {
         "train": _cls_train, "evaluate": _cls_evaluate,
         "predict": _cls_predict, "summary": _cls_summary,
         "search": _cls_search,
+        "gradcam": _cls_gradcam,
     },
 }
 
@@ -142,6 +172,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--image", required=True)
     p.add_argument("--topk", type=int, default=5)
+    p.add_argument("--device", default="auto")
+    p.set_defaults(func=_dispatch)
+
+    p = sub.add_parser("gradcam", help="explain a classification image with Grad-CAM")
+    add_task(p)
+    p.add_argument("--checkpoint", required=True)
+    p.add_argument("--image", required=True)
+    p.add_argument("--output", required=True, help="output folder; use a distinct folder per image/target")
+    p.add_argument("--target", type=int, default=None, help="zero-based class index; default: predicted class")
+    p.add_argument("--true-label", type=int, default=None, help="optional zero-based ground-truth class index")
+    p.add_argument("--alpha", type=float, default=0.4, help="maximum overlay opacity, 0 to 1")
     p.add_argument("--device", default="auto")
     p.set_defaults(func=_dispatch)
 

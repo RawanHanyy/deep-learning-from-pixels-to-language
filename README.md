@@ -1,5 +1,13 @@
 # From Pixels to Language
 
+[Open the Milestone 1 PDF](output/pdf/milestone_1_classification_report_with_contents.pdf) for the methods, model comparisons, and figures. The [working report](reports/project_report.md) links to the local Grad-CAM galleries.
+
+Evaluation and explainability additions: see [Grad-CAM usage](docs/gradcam_usage.md)
+and the [step-by-step work log](docs/evaluation_explainability_progress.md).
+Completed transfer evaluation: [results and analysis](docs/transfer_evaluation_results.md).
+For the local visual gallery, open `outputs/transfer_evaluation/index.html` after
+running the transfer evaluation and report commands documented in that report.
+
 An end-to-end multimodal deep learning project for CSE 485 / CSE 488 at Ain Shams University.
 
 ## Project Tasks
@@ -13,7 +21,7 @@ An end-to-end multimodal deep learning project for CSE 485 / CSE 488 at Ain Sham
 - Python
 - PyTorch
 - Matplotlib
-- Experiment tracking (tool to be selected)
+- MLflow for experiment tracking
 
 ## Project Structure
 
@@ -174,12 +182,50 @@ from src.data.image_processing import image_to_tensor
 from src.data.datasets import CUBCaptionDataset
 ```
 
-Model-training and inference commands will be documented when their
-implementations are complete.
+### Milestone 1 training and inference
+
+Run from the repository root with the Python environment activated. The
+completed local scratch run used PyTorch 2.6.0 with CUDA 12.4 and matching
+torchvision 0.21.0. To reproduce that GPU environment on a compatible NVIDIA
+system, install the CUDA pair after installing the project dependencies:
+
+```powershell
+python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+python -m pip check
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+```
+
+Train the full scratch classifier with the shared split:
+
+```powershell
+python -m src.cli train --task classification --config configs/cls_scratch_residual.yaml --set name=scratch_residual_gpu train.device=cuda data.batch_size=16 data.num_workers=0 data.split_file=outputs/splits/split_seed42_val0.15.json train.evaluate_test=false
+```
+
+The completed transfer runs have their executed settings in the archived run
+directories. Once the archive is extracted under `outputs/runs/`, those
+configurations can be passed directly to the CLI:
+
+```powershell
+python -m src.cli train --task classification --config outputs/runs/transfer_resnet18_frozen_3/config.yaml
+python -m src.cli train --task classification --config outputs/runs/transfer_resnet18_finetune/config.yaml
+python -m src.cli train --task classification --config outputs/runs/transfer_resnet50_finetune_4/config.yaml
+```
+
+Evaluate the validation-selected scratch checkpoint and run single-image
+inference and Grad-CAM. Replace `bird.jpg` with a local image and use the
+actual run folder if training assigned a numeric suffix:
+
+```powershell
+python -m src.cli evaluate --task classification --checkpoint outputs/runs/scratch_residual_gpu/best.pt --split test --device cpu
+python -m src.cli predict --task classification --checkpoint outputs/runs/scratch_residual_gpu/best.pt --image bird.jpg --device cpu
+python -m src.cli gradcam --task classification --checkpoint outputs/runs/scratch_residual_gpu/best.pt --image bird.jpg --output outputs/gradcam/bird --device cpu
+```
+
+The milestone PDF is saved at `output/pdf/milestone_1_classification_report_with_contents.pdf`.
 
 
 ## Project Status
 
-Milestone 1: EDA and image classification — In progress.
+Milestone 1: EDA and image classification completed. The report includes the scratch CNN and three transfer-learning configurations.
 Milestone 2: Image colorization and captioning — Not started.
-  
+
