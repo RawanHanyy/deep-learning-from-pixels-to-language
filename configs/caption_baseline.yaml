@@ -1,0 +1,38 @@
+name: caption_baseline_resnet50
+task: captioning
+output_dir: outputs/runs
+
+# Place the selected Phase 1 artifact here before the smoke test.
+encoder_checkpoint: outputs/encoders/transfer_resnet50_finetune_4/encoder_best.pt
+
+data:
+  hf_train: Multimodal-Fatima/CUB_train
+  split_file: outputs/splits/split_seed42_val0.15.json
+  batch_size: 32
+  num_workers: 0
+  augmentation: none
+  vocabulary_min_frequency: 1
+
+model:
+  embedding_dim: 256
+  hidden_dim: 512
+  dropout: 0.2
+
+train:
+  epochs: 15
+  optimizer: adamw
+  learning_rate: 0.001
+  weight_decay: 0.01
+  grad_clip: 5.0
+  seed: 42
+  device: auto
+
+validation:
+  checkpoint_metric: token_loss
+  mode: min
+  generation_max_length: 30
+
+tracking:
+  backend: mlflow
+  experiment_name: cub-captioning
+  tracking_uri: sqlite:///mlflow.db
