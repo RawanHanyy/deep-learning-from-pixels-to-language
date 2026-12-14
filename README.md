@@ -224,8 +224,39 @@ python -m src.cli gradcam --task classification --checkpoint outputs/runs/scratc
 The milestone PDF is saved at `output/pdf/milestone_1_classification_report_with_contents.pdf`.
 
 
+## Image Colorization — Milestone 2
+
+The image colorization task reuses the fine-tuned ResNet18 encoder from Milestone 1 as the backbone of a U-Net-style encoder-decoder architecture.
+
+Four colorization experiments were developed and evaluated on the same held-out validation split (800 images):
+
+| Version | Approach | Validation MAE ↓ | PSNR (dB) ↑ |
+|---|---|---:|---:|
+| V1 | Frozen ResNet18 + RGB decoder | 0.03733 | 23.46 |
+| V2 | Frozen ResNet18 + color-aware loss | 0.03761 | 23.33 |
+| V3 | Unfrozen ResNet18 + RGB decoder | 0.03792 | 23.42 |
+| V4 | Frozen ResNet18 + Lab colorization | **0.03449** | **23.81** |
+
+**Selected Model: V4 — Lab Colorization**
+
+V4 achieved the lowest validation MAE, improving upon V1 by approximately 7.6%. It predicts Lab chroma channels (a and b) while reconstructing brightness from the grayscale input.
+
+All four experiments are preserved in `notebooks/colorization/`, including training notebooks, quality audits, and a final comparison notebook (`09_rawan_colorization_v1_v2_v3_v4_comparison.ipynb`).
+
+The implementation is organized into modular Python files under `src/data/`, `src/models/`, `src/training/`, and `src/evaluation/`.
+
+**Experiment Tracking:** Saved training histories from V1–V4 were retrospectively imported into MLflow using `scripts/backfill_colorization_mlflow.py`. The original experiment results and checkpoints are preserved separately.
+
+**Limitations:** Some predicted colors remain muted, particularly for birds with vivid plumage. This is a known challenge in grayscale image colorization due to ambiguity in the original colors.
+
+**Remaining Integration:** V4 CLI integration, official test-set evaluation, external benchmarking, and final report integration are being coordinated with the team.
+
+Trained checkpoints are stored separately and are not committed to GitHub.
+
 ## Project Status
 
-Milestone 1: EDA and image classification completed. The report includes the scratch CNN and three transfer-learning configurations.
-Milestone 2: Image colorization and captioning — Not started.
+- **Milestone 1 — Classification:** Completed. Includes EDA, scratch CNN, transfer learning, evaluation, and Grad-CAM.
+- **Milestone 2 — Colorization:** Model development and validation-based selection completed. V4 (Lab Colorization) selected as the leading model.
+- **Milestone 2 — Captioning:** In progress; final status to be confirmed by the captioning team.
+- **Final Integration:** CLI integration, official colorization test evaluation, benchmarking, and final report preparation are pending confirmation.
 
