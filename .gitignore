@@ -34,4 +34,7 @@ outputs/eda/*
 
 # Local MLflow database
 mlflow.db
-mlflow.db-*
+mlflow.db-*mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+mlruns/
