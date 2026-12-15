@@ -1,0 +1,6 @@
+# Core evaluation code needs only the packages already in requirements.txt
+# (numpy, pandas, matplotlib, torch, datasets, PyYAML, pytest).
+# Optional, only for extra checks / references:
+pycocoevalcap      # enables the metric cross-check test
+scikit-image       # enables the SSIM/Lab cross-check test; also needed by the Zhang colorizer
+transformers       # optional zero-shot BLIP caption reference
