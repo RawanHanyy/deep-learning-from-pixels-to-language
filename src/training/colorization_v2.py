@@ -13,6 +13,13 @@ from src.data.colorization import load_colorization_loaders
 from src.models.colorization import build_colorization_model
 
 
+def centered_channel_l1(pred, y):
+    """Compare RGB residuals after subtracting each pixel's channel mean."""
+    pred_chroma = pred - pred.mean(dim=1, keepdim=True)
+    target_chroma = y - y.mean(dim=1, keepdim=True)
+    return F.l1_loss(pred_chroma, target_chroma)
+
+
 def seed_everything(seed):
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)
@@ -46,9 +53,7 @@ def run_colorization_v2(encoder_checkpoint, split_file='outputs/splits/split_see
                     l1=F.l1_loss(pred,y); mse=F.mse_loss(pred,y)
                     # Centering each pixel's RGB channels removes achromatic intensity.
                     # Chromatic difference focuses on channel relationships, not luminance.
-                    pred_chroma = pred - pred.mean(dim=1, keepdim=True)
-                    target_chroma = y - y.mean(dim=1, keepdim=True)
-                    chroma = F.l1_loss(pred_chroma, target_chroma)
+                    chroma = centered_channel_l1(pred, y)
                     loss = l1 + 0.2*mse + chroma_weight*chroma
                     if split=='train':
                         optimizer.zero_grad(set_to_none=True);loss.backward();optimizer.step()
