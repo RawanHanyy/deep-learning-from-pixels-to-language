@@ -51,121 +51,55 @@ def _caption_train(args):
 
 def _colorization_train(args):
     import yaml
+    from src.training.colorization_resnet50 import config_for, pre, run, v1
 
-    if args.set:
-        raise SystemExit(
-            "--set is currently supported only for classification."
-        )
-
-    if args.resume:
-        raise SystemExit(
-            "Colorization resume is not currently supported through the CLI."
-        )
-
-    if args.smoke_batches is not None:
-        raise SystemExit(
-            "--smoke-batches is currently supported only for captioning."
-        )
-
-    config_path = Path(args.config)
-
-    if not config_path.is_file():
-        raise FileNotFoundError(
-            f"Colorization config not found: {config_path}"
-        )
-
-    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
-
+    if args.set or args.resume or args.smoke_batches is not None:
+        raise SystemExit("Colorization uses its YAML recipe. Choose --mode smoke or full.")
+    if args.mode is None or (args.mode == "full" and not args.allow_full):
+        raise SystemExit("Specify --mode smoke or explicitly authorize --mode full --allow-full.")
+    if args.mode != "full" and args.allow_full:
+        raise SystemExit("--allow-full requires --mode full.")
+    path = (pre.ROOT / args.config).resolve()
+    config = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(config, dict):
-        raise ValueError("Colorization config must contain a YAML mapping.")
+        raise ValueError("Expected a YAML mapping")
+    version = str(config.get("version", "v1")).lower()
+    if version not in ("v1", "v2", "v3", "v4"):
+        raise ValueError("Expected a v1, v2, v3 or v4 recipe")
+    if args.version and args.version != version:
+        raise ValueError(f"Requested {args.version} but config specifies {version}")
 
-    version = str(config.pop("version", "v1")).lower()
-
-    # Select the appropriate existing training implementation.
-    if version == "v1":
-        from src.training.colorization import run_colorization
-        train_fn = run_colorization
-
-    elif version == "v2":
-        from src.training.colorization_v2 import run_colorization_v2
-        train_fn = run_colorization_v2
-
-    elif version == "v3":
-        from src.training.colorization_v3 import run_colorization_v3
-        train_fn = run_colorization_v3
-
-    elif version == "v4":
+    recipe = pre.ROOT / f"configs/colorization_resnet50_{version}.yaml"
+    if config == yaml.safe_load(recipe.read_text(encoding="utf-8")):
+        cfg = v1.resolve_config(args.mode) if version == "v1" else config_for(version, args.mode)
+        if args.dry_run:
+            print(json.dumps({"version": version, "config": cfg}, indent=2))
+            return
+        kwargs = dict(mode=args.mode, allow_full=args.allow_full)
+        folder = v1.run_v1(**kwargs) if version == "v1" else run(version, **kwargs)
+    elif version == "v4" and "full" not in config and "smoke" not in config:
+        # Preserve Rana's historical V4 config interface with an explicit budget.
         from src.training.colorization_v4 import run_colorization_v4
-        train_fn = run_colorization_v4
-
+        if args.mode != "full" or not config.get("output_dir"):
+            raise ValueError("Legacy V4 requires full authorization and a fresh output_dir")
+        config.pop("version")
+        folder = pre.ROOT / config["output_dir"]
+        if folder.exists() or folder.suffix == ".pt":
+            raise ValueError("Choose a new output directory, not an existing path or .pt file")
+        if config.get("device") == "auto":
+            config["device"] = None
+        for field in ("encoder_checkpoint", "split_file"):
+            config[field] = str(pre.ROOT / config[field])
+        config["output_dir"] = str(folder)
+        if args.dry_run:
+            print(json.dumps(config, indent=2))
+            return
+        folder.mkdir(parents=True, exist_ok=False)
+        run_colorization_v4(**config)
     else:
-        raise ValueError(
-            f"Unsupported colorization version: {version}. "
-            "Choose v1, v2, v3, or v4."
-        )
+        raise ValueError(f"Use the verified {recipe.name} configuration")
+    print(f"Colorization {version} saved to {folder}")
 
-    # Let the training implementation select CUDA automatically.
-    if config.get("device") == "auto":
-        config["device"] = None
-
-    output_dir = config.get("output_dir")
-
-    model, history = train_fn(**config)
-
-    print(f"Colorization {version.upper()} training completed.")
-    print(f"Output directory: {output_dir}")
-    print(f"Completed epochs: {len(history)}")
-
-def _colorization_train(args):
-    import yaml
-    from src.training.colorization_v4 import run_colorization_v4
-
-    if args.set:
-        raise SystemExit(
-            "--set is currently supported only for classification."
-        )
-
-    if args.resume:
-        raise SystemExit(
-            "Colorization resume is not currently supported."
-        )
-
-    if args.smoke_batches is not None:
-        raise SystemExit(
-            "--smoke-batches is currently supported only for captioning."
-        )
-
-    config_path = Path(args.config)
-
-    if not config_path.is_file():
-        raise FileNotFoundError(
-            f"Configuration file not found: {config_path}"
-        )
-
-    config = yaml.safe_load(
-        config_path.read_text(encoding="utf-8")
-    )
-
-    if not isinstance(config, dict):
-        raise ValueError("Configuration must contain a YAML mapping.")
-
-    version = str(config.pop("version", "")).lower()
-
-    if version != "v4":
-        raise ValueError(
-            f"Expected colorization version v4, received: {version}"
-        )
-
-    if config.get("device") == "auto":
-        config["device"] = None
-
-    output_dir = config.get("output_dir")
-
-    model, history = run_colorization_v4(**config)
-
-    print("Colorization V4 training completed.")
-    print(f"Output directory: {output_dir}")
-    print(f"Completed epochs: {len(history)}")
 
 def _caption_predict(args):
     from src.evaluation.caption_inference import predict_local_image
@@ -185,36 +119,6 @@ def _caption_predict(args):
     print(f"Run: {result['run_name']}")
     print(f"Image: {result['image_path']}")
     print(f"Generated caption: {result['caption']}")
-
-def _colorization_evaluate(args):
-    from src.evaluation.colorization_v4_audit import (
-        run_v4_validation_audit,
-    )
-
-    if not args.encoder_checkpoint:
-        raise SystemExit(
-            "Colorization evaluation requires --encoder-checkpoint."
-        )
-
-    if args.split != "val":
-        raise SystemExit(
-            "Current V4 audit supports validation only. "
-            "Use --split val."
-        )
-
-    result = run_v4_validation_audit(
-        encoder_checkpoint=args.encoder_checkpoint,
-        model_checkpoint=args.checkpoint,
-        split_file=args.split_file,
-        output_dir=args.output or str(
-            Path(args.checkpoint).parent / "audit_v4"
-        ),
-        device=None if args.device == "auto" else args.device,
-        batch_size=args.batch_size,
-        num_workers=args.num_workers,
-    )
-
-    print(json.dumps(result, indent=2))
 
 def _cls_evaluate(args):
     import torch
@@ -288,6 +192,7 @@ def _colorization_predict(args):
         encoder_checkpoint=args.encoder_checkpoint,
         image_path=args.image,
         output_path=args.output,
+        version=args.version,
         device=args.device,
     )
 
@@ -295,35 +200,33 @@ def _colorization_predict(args):
 
 
 def _colorization_evaluate(args):
-    from src.evaluation.colorization_v4_audit import (
-        run_v4_validation_audit,
-    )
-
-    if not args.encoder_checkpoint:
-        raise SystemExit(
-            "Colorization evaluation requires --encoder-checkpoint."
-        )
-
     if args.split != "val":
-        raise SystemExit(
-            "The current V4 audit supports validation only. "
-            "Use --split val. Official test evaluation requires "
-            "a separate test evaluator."
-        )
+        raise SystemExit("Colorization audits require explicit --split val.")
+    if not args.encoder_checkpoint:
+        raise SystemExit("Colorization evaluation requires --encoder-checkpoint.")
 
-    result = run_v4_validation_audit(
-        encoder_checkpoint=args.encoder_checkpoint,
-        model_checkpoint=args.checkpoint,
-        split_file=args.split_file,
-        output_dir=args.output or str(
-            Path(args.checkpoint).parent / "audit_v4"
-        ),
-        device=None if args.device == "auto" else args.device,
-        batch_size=args.batch_size,
-        num_workers=args.num_workers,
-    )
+    from uuid import uuid4
+    from src.evaluation.colorization_audit import run_validation_audit
+    from src.evaluation.colorization_v4_audit import run_v4_validation_audit
+    from src.evaluation.colorization_checkpoint import load_colorizer, repo_path, pre
 
-    print(json.dumps(result, indent=2))
+    split = repo_path(args.split_file)
+    pre.verify_split(split)
+    path = repo_path(args.checkpoint)
+    encoder = repo_path(args.encoder_checkpoint)
+    device = None if args.device == "auto" else args.device
+    # Validate metadata, digest and strict restoration before the existing audit reloads.
+    model, checkpoint, version = load_colorizer(
+        path, "cpu", version=args.version, encoder_checkpoint=encoder)
+    del model, checkpoint
+    output = Path(args.output) if args.output else Path("outputs/evaluation") / f"{version}-{uuid4().hex}"
+    output.mkdir(parents=True, exist_ok=False)
+    audit = run_v4_validation_audit if version == "v4" else run_validation_audit
+    result = audit(encoder_checkpoint=encoder, model_checkpoint=path, split_file=split,
+                   output_dir=output, device=device, batch_size=args.batch_size,
+                   num_workers=args.num_workers)
+    print(json.dumps({"version": version, "output": str(output), **result}, indent=2))
+
 
 def _cls_summary(args):
     from src.models import build_classifier
@@ -360,11 +263,8 @@ TASKS = {
 
     "colorization": {
         "train": _colorization_train,
-    },
-    "colorization": {
-    "train": _colorization_train,
-    "predict": _colorization_predict,
-    "evaluate": _colorization_evaluate,
+        "predict": _colorization_predict,
+        "evaluate": _colorization_evaluate,
     },
 }
 
@@ -374,7 +274,15 @@ def _dispatch(args):
     if handlers is None or args.command not in handlers:
         sys.exit(f"Task '{args.task}' does not support '{args.command}' yet "
                  f"(available tasks: {sorted(TASKS)})")
-    handlers[args.command](args)
+    if args.task != "colorization":
+        if any(getattr(args, k, None) for k in ("mode", "allow_full", "dry_run", "version")):
+            raise SystemExit("Colorization options require --task colorization.")
+        handlers[args.command](args)
+        return
+    try:
+        handlers[args.command](args)
+    except (OSError, ValueError, KeyError, RuntimeError) as exc:
+        raise SystemExit(f"Colorization {args.command} failed: {exc}") from exc
 
 
 def _plot(args):
@@ -407,6 +315,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--config", required=True, help="YAML experiment config")
     p.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE",
                    help="override config values, e.g. train.lr=0.0005")
+    p.add_argument("--mode", choices=["smoke", "full"], help="Required for colorization training.")
+    p.add_argument("--allow-full", action="store_true", help="Authorize full colorization training.")
+    p.add_argument("--dry-run", action="store_true", help="Validate a colorization recipe without training.")
     p.add_argument("--resume", action="store_true",
                    help="continue outputs/runs/<name> from its last.pt")
     p.add_argument(
@@ -415,12 +326,15 @@ def build_parser() -> argparse.ArgumentParser:
     default=None,
     help="Captioning only: limit training to a few batches for testing.",)
 
+    p.add_argument("--version", choices=["v1", "v2", "v3", "v4"],
+                   help="Colorization only. Check the version against checkpoint or recipe.")
     p.set_defaults(func=_dispatch)
 
     p = sub.add_parser("evaluate", help="evaluate a checkpoint on val or test")
     add_task(p)
     p.add_argument("--checkpoint", required=True)
-    p.add_argument("--split", choices=["val", "test"], default="test")
+    p.add_argument("--split", choices=["val", "test"], default="test",
+                   help="Colorization requires --split val. Classification defaults to test.")
     p.add_argument("--device", default="auto")
     p.add_argument(
     "--encoder-checkpoint",
@@ -453,6 +367,8 @@ def build_parser() -> argparse.ArgumentParser:
     default=0,
     help="DataLoader worker count.",
     )
+    p.add_argument("--version", choices=["v1", "v2", "v3", "v4"],
+                   help="Colorization only. Check the version against checkpoint or recipe.")
     p.set_defaults(func=_dispatch)
 
     p = sub.add_parser("predict", help="run inference on one image")
@@ -469,6 +385,8 @@ def build_parser() -> argparse.ArgumentParser:
     "--output",
     default=None,
     help="Optional output image path for colorization.",)
+    p.add_argument("--version", choices=["v1", "v2", "v3", "v4"],
+                   help="Colorization only. Check the version against checkpoint or recipe.")
     p.set_defaults(func=_dispatch)
 
     p = sub.add_parser("gradcam", help="explain a classification image with Grad-CAM")

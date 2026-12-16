@@ -186,7 +186,7 @@ from src.data.datasets import CUBCaptionDataset
 
 Run from the repository root with the Python environment activated. The
 completed local scratch run used PyTorch 2.6.0 with CUDA 12.4 and matching
-torchvision 0.21.0. To reproduce that GPU environment on a compatible NVIDIA
+torchvision 0.21.0. Use a separate environment for this historical setup to preserve the Stage 5 PyTorch installation. To reproduce that GPU environment on a compatible NVIDIA
 system, install the CUDA pair after installing the project dependencies:
 
 ```powershell
@@ -226,37 +226,52 @@ The milestone PDF is saved at `output/pdf/milestone_1_classification_report_with
 
 ## Image Colorization — Milestone 2
 
-The image colorization task reuses the fine-tuned ResNet18 encoder from Milestone 1 as the backbone of a U-Net-style encoder-decoder architecture.
+**The final model is V4 at epoch 12.** All four controlled runs reused the fine-tuned Phase 1 ResNet50 encoder with a new U-Net decoder. The shared split contains 5,194 training images and 800 validation images. All measurements below are from validation. The official test evaluation remains pending.
 
-Four colorization experiments were developed and evaluated on the same held-out validation split (800 images):
-
-| Version | Approach | Validation MAE ↓ | PSNR (dB) ↑ |
+| Version | Approach | RGB MAE ↓ | Pooled PSNR (dB) ↑ |
 |---|---|---:|---:|
-| V1 | Frozen ResNet18 + RGB decoder | 0.03733 | 23.46 |
-| V2 | Frozen ResNet18 + color-aware loss | 0.03761 | 23.33 |
-| V3 | Unfrozen ResNet18 + RGB decoder | 0.03792 | 23.42 |
-| V4 | Frozen ResNet18 + Lab colorization | **0.03449** | **23.81** |
+| V1 | Frozen RGB | 0.03651522 | 23.6476 |
+| V2 | Frozen RGB with centered-channel loss | 0.03639142 | 23.6012 |
+| V3 | Fine-tuned encoder with RGB decoder | 0.03774984 | 23.4834 |
+| V4 | Frozen encoder with Lab chroma decoder | **0.03421145** | **23.8877** |
 
-**Selected Model: V4 — Lab Colorization**
+[Review the validation benchmark and all seven figures](reports/colorization_resnet50_validation_benchmark.md) without downloading weights or running evaluation.
 
-V4 achieved the lowest validation MAE, improving upon V1 by approximately 7.6%. It predicts Lab chroma channels (a and b) while reconstructing brightness from the grayscale input.
+V4 reconstructs lightness from the grayscale input. It can still miss vivid plumage and predict the wrong background hue. See the [executed notebooks](notebooks/colorization/resnet50/), [controlled results](docs/rawan_resnet50_stage4_full_results.md) and [integration and external benchmark](docs/rawan_resnet50_stage5_integration_results.md). The [original ResNet18 notebooks](notebooks/colorization/) remain available as historical work.
 
-All four experiments are preserved in `notebooks/colorization/`, including training notebooks, quality audits, and a final comparison notebook (`09_rawan_colorization_v1_v2_v3_v4_comparison.ipynb`).
+### Run from the repository root in PowerShell
 
-The implementation is organized into modular Python files under `src/data/`, `src/models/`, `src/training/`, and `src/evaluation/`.
+Use the project environment described above. The verified installation uses Python 3.12, PyTorch 2.14.1+cu126 and torchvision 0.29.1+cu126. Keep the existing GPU installation if available. For CPU inference and validation replace `--device cuda` with `--device cpu`. Restore the [local checkpoints and manifests](docs/rawan_resnet50_team_handoff.md) in their original repository-relative folders. The strict loader also checks the Phase 1 classifier at `outputs/runs/transfer_resnet50_finetune_4/best.pt`. For validation, use the shared split and the existing cached CUB_train data. Weights and local tracking databases are excluded from Git.
 
-**Experiment Tracking:** Saved training histories from V1–V4 were retrospectively imported into MLflow using `scripts/backfill_colorization_mlflow.py`. The original experiment results and checkpoints are preserved separately.
+For inference set `$image` to a local bird photograph. The example uses a local file excluded from Git. Replace it with your own image or export the saved validation input from the [demo](docs/rawan_resnet50_stage5_integration_results.md). The command uses only its grayscale information. The CLI refuses to overwrite existing files. Set `$v` to `v1`, `v2`, `v3` or `v4` to switch checkpoints.
 
-**Limitations:** Some predicted colors remain muted, particularly for birds with vivid plumage. This is a known challenge in grayscale image colorization due to ambiguity in the original colors.
+```powershell
+$v = 'v4'
+$encoder = 'outputs/runs/transfer_resnet50_finetune_4/encoder_best.pt'
+$ck = "outputs/colorization/resnet50/$v/full/$v-r50-20261216-01/best.pt"
+$image = 'outputs/evaluation/rawan_resnet50_stage5/val_1642.png'
+$demo = "outputs/evaluation/demo-$([guid]::NewGuid().ToString('N'))"
+.\.venv\Scripts\python.exe -B -m src.cli predict --task colorization --version $v --checkpoint $ck --encoder-checkpoint $encoder --device cuda --image $image --output "$demo/$v.png"
+.\.venv\Scripts\python.exe -B -m src.cli evaluate --task colorization --version $v --checkpoint $ck --encoder-checkpoint $encoder --split val --batch-size 8 --device cuda --output "$demo/audit_$v"
+```
 
-**Remaining Integration:** V4 CLI integration, official test-set evaluation, external benchmarking, and final report integration are being coordinated with the team.
+### Training interface
 
-Trained checkpoints are stored separately and are not committed to GitHub.
+The command below validates the full configuration without performing an optimizer step. Keep `--dry-run` for the discussion. Only a separately authorized future run should omit it. Full training requires both `--mode full` and `--allow-full`. The corrected runners create unique run directories. They log metrics and checkpoint references to `Rawan_Colorization_ResNet50` in `outputs/colorization/resnet50/mlflow.db`. V1 initializes the experiment if missing. V2–V4 expect it to exist.
+
+```powershell
+$v = 'v4'
+.\.venv\Scripts\python.exe -B -m src.cli train --task colorization --config "configs/colorization_resnet50_$v.yaml" --version $v --mode full --allow-full --dry-run
+
+# Full training command for reproducibility only. Leave commented for the demo.
+# .\.venv\Scripts\python.exe -B -m src.cli train --task colorization --config "configs/colorization_resnet50_$v.yaml" --version $v --mode full --allow-full
+```
+
+Use `python -m src.evaluation.phase2_cli colorization --help` for Basmala’s shared validation benchmark. The [Stage 5 guide](docs/rawan_resnet50_stage5_integration_results.md) gives the exact external dependency setup, prediction, audit, benchmark, report and read-only MLflow commands.
 
 ## Project Status
 
 - **Milestone 1 — Classification:** Completed. Includes EDA, scratch CNN, transfer learning, evaluation, and Grad-CAM.
-- **Milestone 2 — Colorization:** Model development and validation-based selection completed. V4 (Lab Colorization) selected as the leading model.
+- **Milestone 2 — Colorization:** Model development and validation-based selection completed. ResNet50 V4 is locked.
 - **Milestone 2 — Captioning:** In progress; final status to be confirmed by the captioning team.
-- **Final Integration:** CLI integration, official colorization test evaluation, benchmarking, and final report preparation are pending confirmation.
-
+- **Final Integration:** Colorization CLI and validation benchmarking are integrated. Official evaluation and final deliverables remain pending.

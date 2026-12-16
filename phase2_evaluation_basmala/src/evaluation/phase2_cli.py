@@ -2,9 +2,9 @@
 
 Standalone::
 
-    python -m src.evaluation.phase2_cli caption --run baseline=outputs/runs/<caption_run> --run tuned=outputs/runs/<optuna_run>
-    python -m src.evaluation.phase2_cli colorization --model V3=outputs/colorization/<v3>/best.pt --model V4=outputs/colorization/<v4>/best.pt
-    python -m src.evaluation.phase2_cli report --caption-dir outputs/evaluation/caption --colorization-dir outputs/evaluation/colorization
+    python -m src.evaluation.phase2_cli caption --split val --run baseline=outputs/runs/<caption_run>
+    python -m src.evaluation.phase2_cli colorization --split val --model V3=outputs/colorization/<v3>/best.pt --model V4=outputs/colorization/<v4>/best.pt
+    python -m src.evaluation.phase2_cli report --colorization-dir outputs/evaluation/colorization --output outputs/evaluation/validation.md
 
 ``evaluate_caption_cli`` / ``evaluate_colorization_cli`` take the argparse
 namespace of ``python -m src.cli evaluate`` (``--checkpoint --split --device``)
@@ -26,6 +26,8 @@ def _pairs(items, what):
         if "=" not in item:
             raise SystemExit(f"{what} must look like LABEL=PATH, got '{item}'")
         label, path = item.split("=", 1)
+        if not label or not path or label in out:
+            raise SystemExit(f"Expected a unique, nonempty {what} LABEL=PATH")
         out[label] = Path(path)
     return out
 
@@ -95,6 +97,10 @@ def run_colorization(args) -> dict:
 
 def run_report(args) -> None:
     from src.evaluation.phase2_report import build_report
+    if not (args.caption_dir or args.colorization_dir):
+        raise SystemExit("Specify --caption-dir or --colorization-dir")
+    if Path(args.output).exists():
+        raise SystemExit("Choose a fresh --output report path")
     print("report ->", build_report(args.caption_dir, args.colorization_dir, args.output))
 
 
@@ -127,8 +133,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True)
 
     c = sub.add_parser("caption", help="benchmark one or more caption runs")
-    c.add_argument("--run", nargs="+", metavar="LABEL=RUN_DIR")
-    c.add_argument("--split", choices=["val", "test"], default="test")
+    c.add_argument("--run", action="extend", nargs="+", metavar="LABEL=RUN_DIR")
+    c.add_argument("--split", choices=["val", "test"], required=True)
     c.add_argument("--output", default="outputs/evaluation/caption")
     c.add_argument("--device", default="cpu")
     c.add_argument("--reference", default=None, help="label used as the paired-comparison reference")
@@ -139,9 +145,9 @@ def build_parser() -> argparse.ArgumentParser:
     c.set_defaults(func=run_caption)
 
     o = sub.add_parser("colorization", help="benchmark one or more colorization checkpoints")
-    o.add_argument("--model", nargs="+", metavar="LABEL=best.pt")
-    o.add_argument("--history", nargs="*", metavar="LABEL=history.csv")
-    o.add_argument("--split", choices=["val", "test"], default="test")
+    o.add_argument("--model", action="extend", nargs="+", metavar="LABEL=best.pt")
+    o.add_argument("--history", action="extend", nargs="+", metavar="LABEL=history.csv")
+    o.add_argument("--split", choices=["val", "test"], required=True)
     o.add_argument("--split-file", default=DEFAULT_SPLIT_FILE)
     o.add_argument("--output", default="outputs/evaluation/colorization")
     o.add_argument("--device", default=None)
@@ -157,7 +163,7 @@ def build_parser() -> argparse.ArgumentParser:
     r = sub.add_parser("report", help="write the markdown report section from saved results")
     r.add_argument("--caption-dir", default=None)
     r.add_argument("--colorization-dir", default=None)
-    r.add_argument("--output", default="reports/phase2_evaluation_section.md")
+    r.add_argument("--output", required=True, help="New Markdown file")
     r.set_defaults(func=run_report)
     return p
 

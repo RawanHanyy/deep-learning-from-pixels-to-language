@@ -6,7 +6,7 @@ Layers
 ------
 * numpy core  (``evaluate_systems`` etc.): testable without torch
 * torch adapter (``run_colorization_benchmark``): loads Rawan's checkpoints
-  with ``build_colorization_model`` exactly like ``colorization_audit.py``.
+  through the shared strict RGB/Lab adapter.
 
 Protocol: models were selected on the validation split. Run ``--split val``
 for development and ``--split test`` ONCE for the final numbers.
@@ -50,6 +50,9 @@ def evaluate_systems(batches: Iterable[Batch],
         indices.append(np.asarray(batch["index"]))
         for name, fn in predictors.items():
             pred = np.asarray(fn(batch), dtype=np.float64)
+            if (pred.shape != batch["target"].shape or not np.isfinite(pred).all()
+                    or pred.min() < 0 or pred.max() > 1):
+                raise ValueError(f"{name} must produce finite RGB [B,H,W,3] in [0,1]")
             m = per_image_metrics(pred, batch["target"])
             for k, v in m.items():
                 store[name].setdefault(k, []).append(v)
@@ -117,15 +120,16 @@ def write_tables(result: dict, summary: dict, out: Path) -> None:
         w = csv.writer(f)
         w.writerow(["image_index"] + [f"{n}|{m}" for n in names for m in metrics])
         for r, idx in enumerate(result["index"]):
-            w.writerow([int(idx)] + [f"{result['systems'][n][m][r]:.6f}" for n in names for m in metrics])
+            w.writerow([int(idx)] + [f"{result['systems'][n][m][r]:.10f}" for n in names for m in metrics])
     with (out / "colorization_results.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["system"] + [f"{m}{s}" for m in HEADLINE for s in ("", "_ci_low", "_ci_high")] + ["psnr_pooled"])
+        metrics = list(next(iter(result["systems"].values())))
+        w.writerow(["system"] + [f"{m}{s}" for m in metrics for s in ("", "_ci_low", "_ci_high")] + ["psnr_pooled"])
         for n, m in summary["metrics"].items():
             row = [n]
-            for k in HEADLINE:
-                row += [f"{m[k]['mean']:.5f}", f"{m[k]['ci_low']:.5f}", f"{m[k]['ci_high']:.5f}"]
-            w.writerow(row + [f"{m['psnr_pooled']['mean']:.3f}"])
+            for k in metrics:
+                row += [f"{m[k]['mean']:.9f}", f"{m[k]['ci_low']:.9f}", f"{m[k]['ci_high']:.9f}"]
+            w.writerow(row + [f"{m['psnr_pooled']['mean']:.8f}"])
 
 
 # ----------------------------------------------------------------------- plots
@@ -140,7 +144,8 @@ def plot_metric_bars(summary: dict, path) -> None:
         ax.set_xticks(range(len(names)))
         ax.set_xticklabels(names, rotation=35, ha="right", fontsize=7)
         arrow = "lower is better" if LOWER_IS_BETTER[k] else "higher is better"
-        ax.set_title(f"{k}\n({arrow})", fontsize=9)
+        title = "Mean image PSNR (dB)" if k == "psnr" else k
+        ax.set_title(f"{title}\n({arrow})", fontsize=9)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -169,7 +174,7 @@ def plot_training_curves(histories: dict[str, Path], path) -> None:
         axes[0].plot(ep, [float(r["train_mae"]) for r in rows], ls=":", label=f"{name} train")
         axes[1].plot(ep, [float(r["val_psnr"]) for r in rows], label=name)
     axes[0].set(xlabel="epoch", ylabel="MAE", title="MAE (dotted = train)")
-    axes[1].set(xlabel="epoch", ylabel="PSNR (dB)", title="Validation PSNR")
+    axes[1].set(xlabel="epoch", ylabel="PSNR (dB)", title="Validation pooled PSNR")
     axes[0].legend(fontsize=7)
     axes[1].legend(fontsize=7)
     fig.tight_layout()
@@ -203,53 +208,42 @@ def plot_gallery(samples: list[dict], columns: list[str], path, title: str) -> N
 
 # --------------------------------------------------------------- torch adapter
 def _to_numpy_batches(loader):
-    for b in loader:
+    for step, b in enumerate(loader, 1):
+        if step == 1 or step % 10 == 0:
+            print(f"Colorization batch {step}/{len(loader)}", flush=True)
         yield {"gray": b["gray"][:, 0].numpy().astype(np.float64),
                "target": b["target"].permute(0, 2, 3, 1).numpy().astype(np.float64),
                "index": b["index"].numpy(),
                "input": b["input"]}
 
 
-def load_model_checkpoint(path, device):
-    """Rebuild one of Rawan's colorization models (V1/V2/V3/V4...).
+def load_model_checkpoint(path, device, *, version=None):
+    """Restore the complete RGB model or Lab model with input-derived lightness."""
+    from src.evaluation.colorization_checkpoint import load_colorizer
 
-    Returns ``(model, ckpt, label)``. Needs the keys her trainers write:
-    model_state, encoder_checkpoint, frozen, decoder_width, size, normalization.
-    """
-    import torch
-    from src.models.colorization import build_colorization_model
-
-    path = Path(path)
-    try:
-        ckpt = torch.load(path, map_location="cpu", weights_only=True)
-    except Exception:  # a newer version may store extra Python objects
-        ckpt = torch.load(path, map_location="cpu", weights_only=False)
-    for key in ("model_state", "encoder_checkpoint", "frozen", "decoder_width", "size", "normalization"):
-        if key not in ckpt:
-            raise KeyError(f"{path} is missing '{key}' - not a colorization checkpoint "
-                           f"written by Rawan's trainers (has: {sorted(ckpt)})")
-    model, meta = build_colorization_model(ckpt["encoder_checkpoint"], device=device,
-                                           frozen=ckpt["frozen"], decoder_width=ckpt["decoder_width"])
-    model.load_state_dict(ckpt["model_state"], strict=True)
-    model.eval()
-    label = ckpt.get("experiment") or path.parent.name
-    return model, ckpt, label
+    model, ckpt, actual = load_colorizer(path, device, version=version)
+    return model, ckpt, ckpt.get("experiment", actual)
 
 
 def make_model_predictor(model, device):
     import torch
 
+    from src.evaluation.colorization_checkpoint import validate_rgb
+
     def predict(batch):
         with torch.inference_mode():
-            out = model(batch["input"].to(device)).clamp(0, 1)
+            inputs = batch["input"].to(device)
+            out = validate_rgb(model(inputs), inputs)
         return out.permute(0, 2, 3, 1).cpu().numpy()
     return predict
 
 
-def fit_chroma_baselines(train_loader, n_images: int = 400) -> ChromaBaselines:
+def fit_chroma_baselines(train_loader, n_images: int = 400, *, sampled_ids=None) -> ChromaBaselines:
     """Fit the content-free baselines on TRAINING targets only."""
     got, seen = [], 0
     for b in train_loader:
+        if sampled_ids is not None:
+            sampled_ids.extend(int(i) for i in b["index"][:n_images - seen])
         got.append(b["target"].permute(0, 2, 3, 1).numpy())
         seen += len(got[-1])
         if seen >= n_images:
@@ -258,7 +252,7 @@ def fit_chroma_baselines(train_loader, n_images: int = 400) -> ChromaBaselines:
 
 
 def run_colorization_benchmark(models: dict[str, Path], split_file, output_dir,
-                               split: str = "test", device: str | None = None,
+                               split: str, device: str | None = None,
                                batch_size: int = 8, num_workers: int = 0,
                                subset: int | None = None, histories: dict | None = None,
                                zhang_repo: str | None = None, zhang_variants=("eccv16",),
@@ -268,16 +262,35 @@ def run_colorization_benchmark(models: dict[str, Path], split_file, output_dir,
     import torch
     from src.data.colorization import load_colorization_loaders
 
-    dev = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
-    out = Path(output_dir)
-    out.mkdir(parents=True, exist_ok=True)
+    from src.evaluation.colorization_checkpoint import pre, repo_path
 
-    loaded = {n: load_model_checkpoint(p, dev) for n, p in models.items()}
+    if split not in ("val", "test"):
+        raise ValueError("Specify the evaluation split explicitly")
+    if not models or (reference and reference not in models):
+        raise ValueError("Expected models and a valid reference label")
+    if histories and not histories.keys() <= models.keys():
+        raise ValueError("History labels must match model labels")
+    if any(n in {"gray", "target"} or n.startswith(("baseline:", "open-source:")) for n in models):
+        raise ValueError("Model label conflicts with a gallery or baseline name")
+    split_file = repo_path(split_file)
+    indices = pre.verify_split(split_file)
+    dev = torch.device(("cuda" if torch.cuda.is_available() else "cpu")
+                       if device in (None, "auto") else device)
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=False)
+    loaded = {}
+    for name, path in models.items():
+        expected = name.lower() if name.lower() in ("v1", "v2", "v3", "v4") else None
+        model, ck, label = load_model_checkpoint(path, dev, version=expected)
+        # Discard the CPU weight copy after strict loading. Forward passes are serial.
+        loaded[name] = (model, {k: ck[k] for k in ("size", "normalization", "epoch")}, label)
+        del ck
     first = next(iter(loaded.values()))[1]
     for n, (_, ck, _) in loaded.items():
         if int(ck["size"]) != int(first["size"]):
             raise ValueError("all models must use the same input size for a fair comparison")
-        if ck["normalization"] != first["normalization"]:
+        if any(tuple(ck["normalization"][k]) != tuple(first["normalization"][k])
+               for k in ("mean", "std")):
             raise ValueError(f"'{n}' uses different input normalisation than the first model; "
                              "grey inputs would differ, so the comparison would not be fair")
 
@@ -287,7 +300,19 @@ def run_colorization_benchmark(models: dict[str, Path], split_file, output_dir,
                                         subset=subset, include_test=(split == "test"))
     train_loader, eval_loader = loaders[0], (loaders[2] if split == "test" else loaders[1])
 
-    chroma = fit_chroma_baselines(train_loader)
+    if split == "val":
+        pre.verify_loaders(train_loader, eval_loader, indices, subset)
+    sampled_ids = []
+    # The training loader shuffles and mirrors with torch RNG. Isolate those draws.
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(42)
+        chroma = fit_chroma_baselines(train_loader, sampled_ids=sampled_ids)
+    if not sampled_ids or not set(sampled_ids).issubset(indices[0]):
+        raise ValueError("Chroma baseline sampling escaped the training split")
+    (out / "baseline_training.json").write_text(json.dumps({
+        "seed": 42, "image_ids": sampled_ids, "n_bins": chroma.n_bins,
+        "mean_ab": chroma.mean_ab.tolist(), "table": chroma.table.tolist(),
+    }, indent=2), encoding="utf-8")
     predictors: dict = {n: make_model_predictor(m, dev) for n, (m, _, _) in loaded.items()}
     predictors["baseline: grey"] = lambda b: gray_baseline(b["gray"])
     predictors["baseline: mean colour"] = lambda b: chroma.predict_mean_ab(gray_baseline(b["gray"]))
@@ -299,21 +324,30 @@ def run_colorization_benchmark(models: dict[str, Path], split_file, output_dir,
             predictors[f"open-source: Zhang {v}"] = make_zhang_predictor(zhang_repo, v)
 
     result = evaluate_systems(_to_numpy_batches(eval_loader), predictors)
+    if result["index"].tolist() != eval_loader.dataset.indices:
+        raise ValueError("Unexpected evaluation image order")
     reference = reference or list(models)[-1]
     summary = summarize(result, reference, [n for n in predictors if n.startswith("baseline")], n_boot)
     summary.update({"split": split, "reference_model": reference,
                     "checkpoints": {n: str(p) for n, p in models.items()},
+                    "bootstrap_resamples": n_boot, "bootstrap_seed": 0,
+                    "split_file_sha256": pre.sha256(split_file),
+                    "dataset_fingerprint": train_loader.dataset.ds._fingerprint,
+                    "checkpoint_sha256": {n: pre.sha256(repo_path(p)) for n, p in models.items()},
+                    "epochs": {n: ck["epoch"] for n, (_, ck, _) in loaded.items()},
                     "notes": ["Identical grey inputs (BT.601 luma, 224 padded) for every system.",
                               "Padding is included in every metric for every system.",
-                              "Zhang et al. models are trained on ImageNet at 256 px and keep the input "
-                              "lightness exactly; our models predict RGB. Not an equal-data comparison."]})
+                              "V4 derives lightness from gray. V1 through V3 directly predict RGB."]})
+    if zhang_repo:
+        summary["notes"].append("Zhang uses external ImageNet training and 256 px network inputs. "
+                                "Every system is scored against the same 224 px targets.")
     write_tables(result, summary, out)
     (out / "colorization_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     plot_metric_bars(summary, out / "colorization_metrics.png")
     plot_vs_baseline(result, reference, "baseline: grey", out / "colorization_vs_grey.png")
     if histories:
-        plot_training_curves(histories, out / "colorization_training_curves.png")
+        plot_training_curves({n: repo_path(p) for n, p in histories.items()}, out / "colorization_training_curves.png")
 
     # failure / success galleries for the reference model
     picks = choose_failures(result["index"], result["systems"][reference], gallery_per_group)
