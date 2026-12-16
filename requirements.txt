@@ -22,3 +22,6 @@ torchvision>=0.18
 PyYAML>=6.0
 mlflow>=2.14
 pytest>=8.0
+
+# Zhang ECCV16 colorization benchmark and metric cross-checks
+scikit-image==0.26.0

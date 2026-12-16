@@ -56,24 +56,29 @@ def caption_section(summary: dict) -> str:
 
 
 def colorization_section(summary: dict) -> str:
-    cols = ["mae", "psnr", "ssim", "ab_rmse", "colorfulness_gap"]
-    head = "| System | MAE | PSNR (dB) | SSIM | ab RMSE | Colourfulness gap |"
-    rows = [head, "|---|---:|---:|---:|---:|---:|"]
+    cols = ["mae", "mse", "psnr_pooled", "psnr", "ssim", "ab_rmse", "delta_e76", "colorfulness_gap"]
+    head = ("| System | MAE | MSE | Pooled PSNR (dB) | Mean image PSNR (dB) | "
+            "SSIM | ab RMSE | Delta E76 | Colourfulness gap |")
+    rows = [head, "|---|" + "---:|" * len(cols)]
     for name, m in summary["metrics"].items():
         rows.append(f"| {name} | " + " | ".join(
-            f"{m[k]['mean']:.4f}" if k == "mae" else f"{m[k]['mean']:.3f}" for k in cols) + " |")
-    lines = [f"Split: **{summary['split']}** ({summary['n_images']} images), models selected on validation. "
-             "Every system gets the same grey input and is scored with the same code; MAE/PSNR/SSIM are "
-             "on RGB in [0, 1], ab RMSE in CIELab (lightness-independent colour error).", "", *rows, ""]
+            _f(m[k]["mean"], 8 if k in ("mae", "mse") else 4) for k in cols) + " |")
+    lines = [f"All systems used the same **{summary['split']}** split ({summary['n_images']} images) "
+             "and grayscale inputs. Lower MAE and MSE indicate smaller RGB errors in [0, 1]. "
+             "Higher SSIM indicates greater structural similarity. Pooled PSNR converts overall MSE "
+             "to dB. Mean image PSNR averages the individual dB scores. Higher is better for both. "
+             "Lower ab RMSE indicates less chroma error. Delta E76 also includes lightness. "
+             "A smaller colourfulness gap indicates closer colour strength.", "", *rows, ""]
     ref = summary["reference_model"]
     for base, comp in summary["paired_vs"].get(ref, {}).items():
         gain = comp["ab_rmse"]
         verdict = "clear" if gain["significant"] else "not clear"
-        lines.append(f"- {ref} vs {base}: ab RMSE improvement {gain['mean_gain_of_a']:+.3f} "
-                     f"(95% CI {gain['ci_low']:+.3f} to {gain['ci_high']:+.3f}); better on "
-                     f"{gain['a_wins_fraction'] * 100:.1f}% of images - {verdict}.")
+        lines.append(f"- {ref} reduced mean ab RMSE against {base} by {gain['mean_gain_of_a']:+.3f} "
+                     f"(95% CI {gain['ci_low']:+.3f} to {gain['ci_high']:+.3f}). "
+                     f"It won on {gain['a_wins_fraction'] * 100:.1f}% of images. "
+                     f"The paired difference was {verdict}.")
     lines += ["", *[f"- {n}" for n in summary.get("notes", [])], "",
-              "Figures: `colorization_metrics.png`, `colorization_vs_grey.png`, "
+              "See `colorization_metrics.png`, `colorization_vs_grey.png`, "
               "`colorization_training_curves.png`, `colorization_gallery_*.png`.", ""]
     return "\n".join(lines)
 

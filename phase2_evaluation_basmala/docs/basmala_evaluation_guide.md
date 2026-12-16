@@ -1,7 +1,6 @@
 # Phase 2 - Evaluation and benchmarking (Basmala)
 
-Everything here is **additive**: new files only, no existing file is edited.
-Copy the folders into the repository root keeping the paths.
+This is Basmala’s original evaluation toolkit. The main repository now exposes its parser and maintains the integrated evaluators under the root `src/evaluation/`. Keep the root compatibility changes when updating the toolkit.
 
 ## What is in the package
 
@@ -19,7 +18,9 @@ Copy the folders into the repository root keeping the paths.
 | `tests/test_*.py` | 21 tests, all synthetic, no downloads |
 | `scripts/run_phase2_evaluation.ps1 / .sh` | one-shot run |
 
-## What I need from teammates
+## Original team handoff
+
+Phase 2 tuning is optional under section 5.8. Tuned rows below apply only when such a study exists. The controlled colorization runs are complete without a tuning study.
 
 | From | Needed | Used for |
 |---|---|---|
@@ -31,8 +32,7 @@ Copy the folders into the repository root keeping the paths.
 | **Rana** | register the two evaluate handlers (below), add `scikit-image` only if the Zhang baseline is used | CLI integration |
 
 The colorization loader needs checkpoints written by Rawan's trainers (keys
-`model_state, encoder_checkpoint, frozen, decoder_width, size, normalization`). A V4 trainer that keeps
-those keys works unchanged; if a key is missing the error names it.
+`model_state, encoder_checkpoint, frozen, decoder_width, size, normalization`). V4 requires a two-channel Lab head and RGB reconstruction. The integrated loader also validates the method and provenance.
 
 ## Fair-comparison protocol (what the report should say)
 
@@ -47,45 +47,21 @@ those keys works unchanged; if a key is missing the error names it.
    pipeline. The report text says so.
 6. Padding pixels count in every colorization metric for every system (same bias for all).
 
-## Run it (Windows PowerShell, repo root, venv active)
+## Running the integrated version
 
-```powershell
-# captioning: baseline run vs Optuna-tuned run
-python -m src.evaluation.phase2_cli caption --run baseline=outputs/runs/<caption_baseline> tuned=outputs/runs/<caption_optuna_best> --split test --with-retrieval --gallery --output outputs/evaluation/caption
+Run from the main repository root with the project environment active. Rana’s `src.cli` handles single-image prediction and validation audits. Basmala’s Phase 2 parser is reused by the root `src.evaluation.phase2_cli` module. It imports the root evaluation code, including the verified RGB and Lab adapter. Use the [Stage 5 commands and measured results](../../docs/rawan_resnet50_stage5_integration_results.md) for the four completed models, their histories and the external ECCV16 reference.
 
-# colorization: all versions + baselines (add --zhang-repo C:\path\to\colorization for the open-source reference)
-python -m src.evaluation.phase2_cli colorization --model V1=outputs/colorization/<v1>/best.pt V3=outputs/colorization/<v3>/best.pt V4=outputs/colorization/<v4>/best.pt --history V1=outputs/colorization/<v1>/history.csv V3=outputs/colorization/<v3>/history.csv V4=outputs/colorization/<v4>/history.csv --split test --output outputs/evaluation/colorization
+- `python -m src.evaluation.phase2_cli colorization --help` lists the model, history, reference and external baseline options.
+- `python -m src.evaluation.phase2_cli caption --help` lists the existing caption options. Validation can use an existing run’s `predictions_val.json`.
+- `python -m src.evaluation.phase2_cli report --help` describes the report inputs. Use a fresh output file.
 
-# report section with tables filled from the results
-python -m src.evaluation.phase2_cli report --caption-dir outputs/evaluation/caption --colorization-dir outputs/evaluation/colorization --output reports/phase2_evaluation_section.md
-```
+The benchmark requires an explicit split. For development use `--split val` and a fresh output directory. The combined PowerShell and Bash launchers also require a split and output destination. They run captioning as well, so prefer the individual command for colorization work. Leave official evaluation for the approved final stage.
 
-Quick check before the real run: `--split val --subset 64` (colorization) and `python -m pytest tests -q`.
-
-## Hook for Rana (`src/cli.py`)
-
-```python
-def _cap_evaluate(args):
-    from src.evaluation.phase2_cli import evaluate_caption_cli
-    evaluate_caption_cli(args)
-
-def _color_evaluate(args):
-    from src.evaluation.phase2_cli import evaluate_colorization_cli
-    evaluate_colorization_cli(args)
-
-TASKS["caption"] = {**TASKS.get("caption", {}), "evaluate": _cap_evaluate}
-TASKS["colorization"] = {**TASKS.get("colorization", {}), "evaluate": _color_evaluate}
-```
-
-Then `python -m src.cli evaluate --task caption --checkpoint outputs/runs/<run>/best.pt --split test` and
-`python -m src.cli evaluate --task colorization --checkpoint outputs/colorization/<run>/best.pt --split test` work.
+The locked V4 checkpoint uses normalized Lab ab with input-derived lightness. RGB versions return three channels directly. The benchmark scores all systems in RGB and reports pooled and mean per-image PSNR separately. Its two fitted chroma baselines record the seed and sampled training IDs in `baseline_training.json`.
 
 ## Limits you should know
 
-* Not run on real checkpoints: this package was developed without the trained weights, the CUB download or a GPU.
-  The metric code is verified against `pycocoevalcap` and scikit-image; the drivers are tested on synthetic data.
-  The torch glue (`load_model_checkpoint`, `caption_runtime`) mirrors Rawan's and Mariam's own loading code but
-  has to be run once on your machine.
+* The original toolkit was developed with synthetic data. Stage 5 exercises the root colorization path on real validation images. Captioning evaluation remains separate.
 * METEOR and SPICE need Java and are not included. CIDEr-D is printed raw and x100.
 * The attribute scores use a hand-written colour / body-part word list (in `caption_metrics.py`); they are a
   diagnostic, not a standard metric.

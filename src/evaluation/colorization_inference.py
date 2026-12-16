@@ -7,7 +7,7 @@ from PIL import Image
 
 from src.data.colorization import prepare_colorization_sample
 from src.data.image_processing import resize_with_padding, to_pil_image
-from src.models.colorization_lab import load_lab_checkpoint
+from src.evaluation.colorization_checkpoint import load_colorizer, repo_path, validate_rgb
 
 
 def predict_colorization_image(
@@ -16,20 +16,21 @@ def predict_colorization_image(
     image_path,
     output_path=None,
     device="auto",
+    version=None,
 ):
     """
-    Colorize one image using the trained V4 Lab model.
+    Colorize one image using the specified RGB or Lab model.
 
     Returns a dictionary containing the output image path
     and inference details.
     """
-    checkpoint_path = Path(checkpoint_path)
-    encoder_checkpoint = Path(encoder_checkpoint)
+    checkpoint_path = repo_path(checkpoint_path)
+    encoder_checkpoint = repo_path(encoder_checkpoint)
     image_path = Path(image_path)
 
     # Validate input files.
     for path, description in (
-        (checkpoint_path, "V4 checkpoint"),
+        (checkpoint_path, "Colorization checkpoint"),
         (encoder_checkpoint, "Encoder checkpoint"),
         (image_path, "Input image"),
     ):
@@ -45,11 +46,8 @@ def predict_colorization_image(
     if device.type == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested but is unavailable.")
 
-    # Load the existing V4 architecture and trained weights.
-    model, checkpoint = load_lab_checkpoint(
-        encoder_checkpoint,
-        checkpoint_path,
-        device=device,
+    model, checkpoint, version = load_colorizer(
+        checkpoint_path, device, version=version, encoder_checkpoint=encoder_checkpoint,
     )
 
     # Recover the preprocessing settings used during training.
@@ -73,12 +71,9 @@ def predict_colorization_image(
     )
 
     model_input = sample["input"].unsqueeze(0).to(device)
-    gray = sample["gray"].unsqueeze(0).to(device)
-
-    # Generate normalized Lab chroma and reconstruct RGB.
+    # V4 uses the existing RGBAdapter to derive lightness from normalized gray.
     with torch.inference_mode():
-        predicted_ab = model(model_input)
-        colorized = model.rgb_from_ab(predicted_ab, gray)
+        colorized = validate_rgb(model(model_input), model_input)
 
     # Convert the output tensor into a PIL RGB image.
     colorized = colorized.squeeze(0).cpu().clamp(0, 1)
@@ -99,13 +94,18 @@ def predict_colorization_image(
         output_path = Path(output_path)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_image.save(output_path)
+    image_format = Image.registered_extensions().get(output_path.suffix.lower())
+    if image_format is None:
+        raise ValueError("Use a supported output extension such as .png")
+    with output_path.open("xb") as stream:
+        output_image.save(stream, format=image_format)
 
     return {
         "input": str(image_path),
         "output": str(output_path),
         "device": str(device),
         "image_size": output_image.size,
-        "experiment": checkpoint["experiment"],
+        "version": version,
+        "experiment": checkpoint.get("experiment", version),
         "epoch": checkpoint["epoch"],
     }
