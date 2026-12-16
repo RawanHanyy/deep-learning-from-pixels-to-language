@@ -1,0 +1,26 @@
+# ResNet50 V4 uses the Phase 1 export, never another colorization run.
+version: v4
+encoder_checkpoint: outputs/runs/transfer_resnet50_finetune_4/encoder_best.pt
+split_file: outputs/splits/split_seed42_val0.15.json
+size: 224
+decoder_width: 128
+seed: 42
+device: cuda
+precision: float32
+num_workers: 0
+optimizer: AdamW
+lr: 0.001
+weight_decay: 0.0001
+frozen: true
+batch_size: 8
+method: v4_lab_ab
+loss: normalized_ab_l1_plus_rgb_l1
+chroma_weight: 1.0
+rgb_weight: 0.2
+clip: 5.0
+smoke:
+  epochs: 1
+  subset: 32
+full:
+  epochs: 15
+  subset: null
