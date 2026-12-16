@@ -130,6 +130,7 @@ def predict_local_image(
     run_dir: Path,
     image_path: Path,
     device_name: str = "cpu",
+    checkpoint_path: Path | None = None,
 ) -> dict:
     """Reload a run and generate a caption for one local image."""
     if not image_path.is_file():
@@ -141,7 +142,7 @@ def predict_local_image(
     device = resolve_device(device_name)
 
     saved = torch.load(
-        run_dir / "best.pt",
+        checkpoint_path or run_dir / "best.pt",
         map_location=device,
         weights_only=False,
     )

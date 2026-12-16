@@ -1,0 +1,27 @@
+version: v4
+
+# Phase 1 encoder checkpoint
+encoder_checkpoint: outputs/runs/encoder_best.pt
+
+# Dataset and output
+split_file: outputs/splits/split_seed42_val0.15.json
+output_dir: outputs/colorization/best.pt
+
+# Training
+epochs: 15
+batch_size: 4
+lr: 0.001
+size: 224
+subset: null
+num_workers: 0
+
+# Model
+decoder_width: 128
+
+# Reproducibility
+seed: 42
+device: auto
+
+# V4 loss weights
+chroma_weight: 1.0
+rgb_weight: 0.2

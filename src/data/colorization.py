@@ -10,6 +10,45 @@ from src.data.image_processing import to_pil_image, resize_with_padding
 HF_TRAIN = 'Multimodal-Fatima/CUB_train'
 HF_TEST = 'Multimodal-Fatima/CUB_test'
 
+def prepare_colorization_sample(rgb_image, mean, std):
+    """
+    Prepare one RGB image for the colorization model.
+
+    Returns:
+        input: ImageNet-normalized replicated grayscale (3,H,W)
+        target: Original RGB image (3,H,W)
+        gray: Original grayscale image (1,H,W)
+    """
+    original = (
+        torch.from_numpy(
+            np.asarray(rgb_image.convert("RGB"), dtype=np.uint8).copy()
+        )
+        .permute(2, 0, 1)
+        .float() / 255.0
+    )
+
+    gray = (
+        0.299 * original[0:1]
+        + 0.587 * original[1:2]
+        + 0.114 * original[2:3]
+    ).clamp(0, 1)
+
+    gray_rgb = gray.expand(3, -1, -1)
+
+    mean = torch.as_tensor(mean, dtype=torch.float32).view(3, 1, 1)
+    std = torch.as_tensor(std, dtype=torch.float32).view(3, 1, 1)
+
+    if (std <= 0).any():
+        raise ValueError("Normalization std must be positive.")
+
+    normalized = (gray_rgb - mean) / std
+
+    return {
+        "input": normalized,
+        "target": original,
+        "gray": gray,
+    }
+# Rana:To be more efficient, we can use the above function in the dataset class instead of repeating the same code.
 class CUBColorizationDataset(Dataset):
     def __init__(self, hf_dataset, indices, size=224, augment=False, mean=None, std=None):
         self.ds, self.indices, self.size, self.augment = hf_dataset, list(indices), size, augment
@@ -25,11 +64,9 @@ class CUBColorizationDataset(Dataset):
         # SAME geometric flip for image, input and target: first augment RGB, then derive gray.
         if self.augment and torch.rand(()) < 0.5:
             rgb = ImageOps.mirror(rgb)
-        original = torch.from_numpy(np.asarray(rgb, dtype=np.uint8).copy()).permute(2,0,1).float() / 255.0
-        gray = (0.299 * original[0:1] + 0.587 * original[1:2] + 0.114 * original[2:3]).clamp(0,1)
-        gray_rgb = gray.expand(3, -1, -1)
-        normalized = (gray_rgb - self.mean) / self.std
-        return {'input': normalized, 'target': original, 'gray': gray, 'index': image_index}
+        sample = prepare_colorization_sample(rgb, self.mean, self.std)
+        sample['index'] = image_index
+        return sample
 
 
 def load_colorization_loaders(split_file, size=224, batch_size=8, num_workers=0, mean=None, std=None, subset=None, include_test=False):
