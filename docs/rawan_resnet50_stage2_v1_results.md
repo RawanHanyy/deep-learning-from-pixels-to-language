@@ -1,5 +1,7 @@
 # Stage 2 · ResNet50 V1 implementation and smoke results
 
+> Historical development record. Earlier pending decisions and commands describe this stage only. See [full training and V4 selection](rawan_resnet50_stage4_full_results.md), [completed integration](rawan_resnet50_stage5_integration_results.md) and [archived recipes, scripts and notebooks](https://github.com/RawanHanyy/deep-learning-from-pixels-to-language/tree/archive/rawan-resnet18-colorization). Reproduction commands outside the verified examples remain unverified in the current tree.
+
 16 December 2026 • From Pixels to Language • Rawan
 
 **V1 passed the CUDA training and checkpoint checks.** Batch 8 is the recommended starting point for the approved recipe on this machine. Only four individual optimizer probes and a separate one-epoch smoke run used the trained encoder. There is no corrected full-validation score, ranking or trained 15-epoch model. Full training awaits approval.
@@ -66,9 +68,9 @@ Each row used a fresh model and one optimizer step. Every forward result was fin
 
 Run directory `outputs/colorization/resnet50/v1/smoke/v1-20261216-01/` contains the following files.
 
-- [best.pt](../outputs/colorization/resnet50/v1/smoke/v1-20261216-01/best.pt) — 111,318,067 bytes. SHA-256 `c362e8cee827b51d00405727e11a0c0d23929e6b54fb260cc29dc1a759505560`. Includes all original keys plus `experiment` and `provenance`. Its encoder reference is repository-relative. Run legacy path-based consumers from the project root.
-- [history.csv](../outputs/colorization/resnet50/v1/smoke/v1-20261216-01/history.csv) — one epoch with six metrics.
-- [manifest.json](../outputs/colorization/resnet50/v1/smoke/v1-20261216-01/manifest.json) — complete status, config, source hashes, environment, data identity, timing, memory, checkpoint hash and run IDs.
+- (local `outputs/colorization/resnet50/v1/smoke/v1-20261216-01/best.pt`) — 111,318,067 bytes. SHA-256 `c362e8cee827b51d00405727e11a0c0d23929e6b54fb260cc29dc1a759505560`. Includes all original keys plus `experiment` and `provenance`. Its encoder reference is repository-relative. Run legacy path-based consumers from the project root.
+- (local `outputs/colorization/resnet50/v1/smoke/v1-20261216-01/history.csv`) — one epoch with six metrics.
+- (local `outputs/colorization/resnet50/v1/smoke/v1-20261216-01/manifest.json`) — complete status, config, source hashes, environment, data identity, timing, memory, checkpoint hash and run IDs.
 
 The live MLflow experiment `Rawan_Colorization_ResNet50` uses **its own SQLite store** at `outputs/colorization/resnet50/mlflow.db`. The default historical UI store will not show this run. The run `R50_V1_RGB_frozen_smoke_v1-20261216-01` has ID `27644ea540774944a246830c98a81a8f` and status FINISHED. A read-only SQL check matched the configuration and all six metrics to disk. Copies of the history and manifest under `outputs/colorization/resnet50/mlruns/27644ea540774944a246830c98a81a8f/artifacts/` matched byte for byte. MLflow records the weight path and digest without duplicating the checkpoint. These generated files are ignored by Git.
 

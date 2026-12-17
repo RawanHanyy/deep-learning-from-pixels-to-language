@@ -1,5 +1,7 @@
 # Stage 5 · ResNet50 CLI integration and validation benchmark
 
+> This record describes the Stage 5 snapshot. Subsequent cleanup transferred Basmala’s parser to the root and retained the nested entry point as a wrapper. [Current handoff](team_integration_changes.md) · [Historical snapshot](https://github.com/RawanHanyy/deep-learning-from-pixels-to-language/tree/archive/rawan-resnet18-colorization).
+
 Rawan Hany Shaker Hussien · From Pixels to Language · CSE 485 / CSE 488 · December 2026
 
 **V4 remains locked at epoch 12.** The control is `outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt`, SHA-256 `8004025297adbc89379098470b055d070e73422182ff6a94da74c0bd68fe2200`. Its Stage 4 validation RGB MAE is **0.03421145** and pooled PSNR is **23.8877 dB**. The benchmark uses it as the reference. No neural colorizer was trained, tuned or reselected. No official test data were opened.

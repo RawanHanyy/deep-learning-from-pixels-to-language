@@ -1,5 +1,7 @@
 # Transfer-learning evaluation and explainability
 
+> Phase 1 findings retained. Paths marked local require the separately stored run artifacts. Reproduction commands have not been reverified during cleanup.
+
 ## Evaluation protocol
 
 All three checkpoints were evaluated on all 5,794 official CUB test images, with identical class order and test metadata. Inputs use each checkpoint's saved 224-pixel size and ImageNet normalization, shared aspect-ratio-preserving padding, and no augmentation. Inference uses CPU FP32, without AMP. No retraining or test-based model selection was performed.
@@ -18,7 +20,7 @@ Test metadata SHA-256: `a0b48a72c756a173b38101b96f81c94ecac0110a9aa32b2cca8dc871
 
 *From the original training summaries; training settings differed between configurations.
 
-![Transfer comparison](../outputs/transfer_evaluation/transfer_comparison.png)
+Transfer comparison (local `outputs/transfer_evaluation/transfer_comparison.png`)
 
 Macro metrics weight each of the 200 species equally. Macro F1 averages per-species F1 scores; it is not the harmonic mean of the macro precision and macro recall.
 
@@ -34,7 +36,7 @@ Small differences may arise from FP32 versus mixed precision and hardware. Large
 
 ### transfer_resnet18_frozen_3
 
-![Normalized confusion matrix](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/confusion_test_normalized.png)
+Normalized confusion matrix (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/confusion_test_normalized.png`)
 
 Largest directional error counts (these are not normalized rates):
 
@@ -50,7 +52,7 @@ Rows in the full matrix represent true species; columns represent predictions. T
 
 ### transfer_resnet18_finetune
 
-![Normalized confusion matrix](../outputs/transfer_evaluation/transfer_resnet18_finetune/confusion_test_normalized.png)
+Normalized confusion matrix (local `outputs/transfer_evaluation/transfer_resnet18_finetune/confusion_test_normalized.png`)
 
 Largest directional error counts (these are not normalized rates):
 
@@ -66,7 +68,7 @@ Rows in the full matrix represent true species; columns represent predictions. T
 
 ### transfer_resnet50_finetune_4
 
-![Normalized confusion matrix](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/confusion_test_normalized.png)
+Normalized confusion matrix (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/confusion_test_normalized.png`)
 
 Largest directional error counts (these are not normalized rates):
 
@@ -107,187 +109,187 @@ Each figure shows processed input, normalized heatmap and aligned overlay. Inten
 
 **Image 0, correct, target: predicted.** True: Black footed Albatross; predicted: Black footed Albatross; softmax confidence: 85.0%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/correct_0000/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/correct_0000/predicted/gradcam.png`)
 
 **Image 32, correct, target: predicted.** True: Laysan Albatross; predicted: Laysan Albatross; softmax confidence: 97.1%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/correct_0032/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/correct_0032/predicted/gradcam.png`)
 
 **Image 60, correct, target: predicted.** True: Sooty Albatross; predicted: Sooty Albatross; softmax confidence: 61.3%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/correct_0060/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/correct_0060/predicted/gradcam.png`)
 
 **Image 88, correct, target: predicted.** True: Groove billed Ani; predicted: Groove billed Ani; softmax confidence: 36.3%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/correct_0088/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/correct_0088/predicted/gradcam.png`)
 
 **Image 118, correct, target: predicted.** True: Crested Auklet; predicted: Crested Auklet; softmax confidence: 76.9%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/correct_0118/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/correct_0118/predicted/gradcam.png`)
 
 **Image 3, wrong, target: predicted.** True: Black footed Albatross; predicted: Sooty Albatross; softmax confidence: 44.1%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0003/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0003/predicted/gradcam.png`)
 
 **Image 3, wrong, target: true_class.** True: Black footed Albatross; predicted: Sooty Albatross; softmax confidence: 44.1%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0003/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0003/true_class/gradcam.png`)
 
 **Image 30, wrong, target: predicted.** True: Laysan Albatross; predicted: White Pelican; softmax confidence: 24.5%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0030/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0030/predicted/gradcam.png`)
 
 **Image 30, wrong, target: true_class.** True: Laysan Albatross; predicted: White Pelican; softmax confidence: 24.5%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0030/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0030/true_class/gradcam.png`)
 
 **Image 62, wrong, target: predicted.** True: Sooty Albatross; predicted: Black footed Albatross; softmax confidence: 48.9%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0062/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0062/predicted/gradcam.png`)
 
 **Image 62, wrong, target: true_class.** True: Sooty Albatross; predicted: Black footed Albatross; softmax confidence: 48.9%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0062/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0062/true_class/gradcam.png`)
 
 **Image 92, wrong, target: predicted.** True: Groove billed Ani; predicted: Fish Crow; softmax confidence: 14.5%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0092/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0092/predicted/gradcam.png`)
 
 **Image 92, wrong, target: true_class.** True: Groove billed Ani; predicted: Fish Crow; softmax confidence: 14.5%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0092/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0092/true_class/gradcam.png`)
 
 **Image 121, wrong, target: predicted.** True: Crested Auklet; predicted: Red faced Cormorant; softmax confidence: 35.2%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0121/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0121/predicted/gradcam.png`)
 
 **Image 121, wrong, target: true_class.** True: Crested Auklet; predicted: Red faced Cormorant; softmax confidence: 35.2%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0121/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_frozen_3/examples/wrong_0121/true_class/gradcam.png`)
 
 ### transfer_resnet18_finetune
 
 **Image 0, correct, target: predicted.** True: Black footed Albatross; predicted: Black footed Albatross; softmax confidence: 76.1%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/correct_0000/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/correct_0000/predicted/gradcam.png`)
 
 **Image 30, correct, target: predicted.** True: Laysan Albatross; predicted: Laysan Albatross; softmax confidence: 31.7%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/correct_0030/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/correct_0030/predicted/gradcam.png`)
 
 **Image 60, correct, target: predicted.** True: Sooty Albatross; predicted: Sooty Albatross; softmax confidence: 54.8%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/correct_0060/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/correct_0060/predicted/gradcam.png`)
 
 **Image 89, correct, target: predicted.** True: Groove billed Ani; predicted: Groove billed Ani; softmax confidence: 94.1%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/correct_0089/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/correct_0089/predicted/gradcam.png`)
 
 **Image 118, correct, target: predicted.** True: Crested Auklet; predicted: Crested Auklet; softmax confidence: 94.4%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/correct_0118/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/correct_0118/predicted/gradcam.png`)
 
 **Image 3, wrong, target: predicted.** True: Black footed Albatross; predicted: Sooty Albatross; softmax confidence: 53.3%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0003/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0003/predicted/gradcam.png`)
 
 **Image 3, wrong, target: true_class.** True: Black footed Albatross; predicted: Sooty Albatross; softmax confidence: 53.3%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0003/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0003/true_class/gradcam.png`)
 
 **Image 33, wrong, target: predicted.** True: Laysan Albatross; predicted: Pacific Loon; softmax confidence: 18.9%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0033/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0033/predicted/gradcam.png`)
 
 **Image 33, wrong, target: true_class.** True: Laysan Albatross; predicted: Pacific Loon; softmax confidence: 18.9%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0033/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0033/true_class/gradcam.png`)
 
 **Image 62, wrong, target: predicted.** True: Sooty Albatross; predicted: Laysan Albatross; softmax confidence: 44.9%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0062/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0062/predicted/gradcam.png`)
 
 **Image 62, wrong, target: true_class.** True: Sooty Albatross; predicted: Laysan Albatross; softmax confidence: 44.9%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0062/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0062/true_class/gradcam.png`)
 
 **Image 88, wrong, target: predicted.** True: Groove billed Ani; predicted: Fish Crow; softmax confidence: 87.1%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0088/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0088/predicted/gradcam.png`)
 
 **Image 88, wrong, target: true_class.** True: Groove billed Ani; predicted: Fish Crow; softmax confidence: 87.1%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0088/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0088/true_class/gradcam.png`)
 
 **Image 123, wrong, target: predicted.** True: Crested Auklet; predicted: Rhinoceros Auklet; softmax confidence: 39.6%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0123/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0123/predicted/gradcam.png`)
 
 **Image 123, wrong, target: true_class.** True: Crested Auklet; predicted: Rhinoceros Auklet; softmax confidence: 39.6%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0123/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet18_finetune/examples/wrong_0123/true_class/gradcam.png`)
 
 ### transfer_resnet50_finetune_4
 
 **Image 0, correct, target: predicted.** True: Black footed Albatross; predicted: Black footed Albatross; softmax confidence: 67.3%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/correct_0000/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/correct_0000/predicted/gradcam.png`)
 
 **Image 32, correct, target: predicted.** True: Laysan Albatross; predicted: Laysan Albatross; softmax confidence: 77.3%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/correct_0032/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/correct_0032/predicted/gradcam.png`)
 
 **Image 60, correct, target: predicted.** True: Sooty Albatross; predicted: Sooty Albatross; softmax confidence: 95.2%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/correct_0060/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/correct_0060/predicted/gradcam.png`)
 
 **Image 89, correct, target: predicted.** True: Groove billed Ani; predicted: Groove billed Ani; softmax confidence: 82.6%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/correct_0089/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/correct_0089/predicted/gradcam.png`)
 
 **Image 118, correct, target: predicted.** True: Crested Auklet; predicted: Crested Auklet; softmax confidence: 99.0%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/correct_0118/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/correct_0118/predicted/gradcam.png`)
 
 **Image 9, wrong, target: predicted.** True: Black footed Albatross; predicted: Pomarine Jaeger; softmax confidence: 31.6%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0009/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0009/predicted/gradcam.png`)
 
 **Image 9, wrong, target: true_class.** True: Black footed Albatross; predicted: Pomarine Jaeger; softmax confidence: 31.6%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0009/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0009/true_class/gradcam.png`)
 
 **Image 30, wrong, target: predicted.** True: Laysan Albatross; predicted: Western Grebe; softmax confidence: 13.3%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0030/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0030/predicted/gradcam.png`)
 
 **Image 30, wrong, target: true_class.** True: Laysan Albatross; predicted: Western Grebe; softmax confidence: 13.3%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0030/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0030/true_class/gradcam.png`)
 
 **Image 75, wrong, target: predicted.** True: Sooty Albatross; predicted: Cedar Waxwing; softmax confidence: 31.8%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0075/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0075/predicted/gradcam.png`)
 
 **Image 75, wrong, target: true_class.** True: Sooty Albatross; predicted: Cedar Waxwing; softmax confidence: 31.8%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0075/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0075/true_class/gradcam.png`)
 
 **Image 88, wrong, target: predicted.** True: Groove billed Ani; predicted: Fish Crow; softmax confidence: 29.2%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0088/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0088/predicted/gradcam.png`)
 
 **Image 88, wrong, target: true_class.** True: Groove billed Ani; predicted: Fish Crow; softmax confidence: 29.2%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0088/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0088/true_class/gradcam.png`)
 
 **Image 123, wrong, target: predicted.** True: Crested Auklet; predicted: Pacific Loon; softmax confidence: 17.3%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0123/predicted/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0123/predicted/gradcam.png`)
 
 **Image 123, wrong, target: true_class.** True: Crested Auklet; predicted: Pacific Loon; softmax confidence: 17.3%.
 
-![Grad-CAM example](../outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0123/true_class/gradcam.png)
+Grad-CAM example (local `outputs/transfer_evaluation/transfer_resnet50_finetune_4/examples/wrong_0123/true_class/gradcam.png`)
 
 ## Interpretation and limits
 

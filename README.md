@@ -10,6 +10,19 @@ running the transfer evaluation and report commands documented in that report.
 
 An end-to-end multimodal deep learning project for CSE 485 / CSE 488 at Ain Shams University.
 
+## Start here
+
+[Setup](#setup-and-usage) · [Classification](#milestone-1-training-and-inference) · [Colorization](#image-colorization--milestone-2) · [Captioning](#image-captioning) · [Tracking and tests](#tracking-and-reproducibility)
+
+| Contributor | Responsibilities |
+|---|---|
+| Rawan Hany | Colorization experiments, Phase 1 encoder migration to ResNet50, CLI and evaluation integration, repository consolidation |
+| Rana Tarek | Shared CLI and classification hyperparameter optimization |
+| Mariam | Captioning model, training and inference |
+| Basmala Hany | Phase 2 evaluation metrics, benchmarking, visual comparisons and reporting |
+
+See the [integration handoff](docs/team_integration_changes.md) for the boundaries between original work and compatibility fixes.
+
 ## Project Tasks
 
 1. Image classification using CNNs trained from scratch and transfer learning.
@@ -43,7 +56,9 @@ colorization, and captioning experiments.
 
 ### Dataset
 
-The Hugging Face dataset is loaded from:
+The controlled colorization experiments use the [seed-42 split](outputs/splits/split_seed42_val0.15.json) for development on 5,194 training and 800 validation images. Keep the official split separate for authorized final evaluation.
+
+Dataset identifiers follow.
 
 - Training: `Multimodal-Fatima/CUB_train` (5,994 images)
 - Testing: `Multimodal-Fatima/CUB_test` (5,794 images)
@@ -168,10 +183,10 @@ From the repository root:
    python -m pip check
    ```
 
-5. Open `notebooks/eda/Final-eda.ipynb` in VS Code and select the
+5. Optional EDA reproduction only, outside the validation demo. Open `notebooks/eda/Final-eda.ipynb` in VS Code and select the
    `.venv` Python kernel.
 
-6. Run the notebook from the beginning. An internet connection may
+6. Review the saved notebook outputs. Re-executing data preparation may access the official split. An internet connection may
    be required to download the Hugging Face datasets.
 
 The data-processing modules can be imported from the repository root:
@@ -184,6 +199,8 @@ from src.data.datasets import CUBCaptionDataset
 
 ### Milestone 1 training and inference
 
+These are reproduction commands. Execution on a fresh installation is pending verification. The archived CUDA installation is for Milestone 1 only. Keep the current environment for the integrated tasks.
+
 Run from the repository root with the Python environment activated. The
 completed local scratch run used PyTorch 2.6.0 with CUDA 12.4 and matching
 torchvision 0.21.0. Use a separate environment for this historical setup to preserve the Stage 5 PyTorch installation. To reproduce that GPU environment on a compatible NVIDIA
@@ -195,10 +212,12 @@ python -m pip check
 python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 ```
 
-Train the full scratch classifier with the shared split:
+> **Phase 1 reproduction only.** The classification data builder loads the official dataset even for validation and when test scoring is disabled. Defer classification training and evaluation until official access is authorized. The evaluation command also writes predictions beside the checkpoint. Use an isolated run copy.
+
+Full scratch classifier with the shared split
 
 ```powershell
-python -m src.cli train --task classification --config configs/cls_scratch_residual.yaml --set name=scratch_residual_gpu train.device=cuda data.batch_size=16 data.num_workers=0 data.split_file=outputs/splits/split_seed42_val0.15.json train.evaluate_test=false
+# python -m src.cli train --task classification --config configs/cls_scratch_residual.yaml --set name=scratch_residual_gpu train.device=cuda data.batch_size=16 data.num_workers=0 data.split_file=outputs/splits/split_seed42_val0.15.json train.evaluate_test=false
 ```
 
 The completed transfer runs have their executed settings in the archived run
@@ -206,9 +225,9 @@ directories. Once the archive is extracted under `outputs/runs/`, those
 configurations can be passed directly to the CLI:
 
 ```powershell
-python -m src.cli train --task classification --config outputs/runs/transfer_resnet18_frozen_3/config.yaml
-python -m src.cli train --task classification --config outputs/runs/transfer_resnet18_finetune/config.yaml
-python -m src.cli train --task classification --config outputs/runs/transfer_resnet50_finetune_4/config.yaml
+# python -m src.cli train --task classification --config outputs/runs/transfer_resnet18_frozen_3/config.yaml
+# python -m src.cli train --task classification --config outputs/runs/transfer_resnet18_finetune/config.yaml
+# python -m src.cli train --task classification --config outputs/runs/transfer_resnet50_finetune_4/config.yaml
 ```
 
 Evaluate the validation-selected scratch checkpoint and run single-image
@@ -216,7 +235,7 @@ inference and Grad-CAM. Replace `bird.jpg` with a local image and use the
 actual run folder if training assigned a numeric suffix:
 
 ```powershell
-python -m src.cli evaluate --task classification --checkpoint outputs/runs/scratch_residual_gpu/best.pt --split test --device cpu
+# python -m src.cli evaluate --task classification --checkpoint outputs/runs/scratch_residual_gpu/best.pt --split val --device cpu
 python -m src.cli predict --task classification --checkpoint outputs/runs/scratch_residual_gpu/best.pt --image bird.jpg --device cpu
 python -m src.cli gradcam --task classification --checkpoint outputs/runs/scratch_residual_gpu/best.pt --image bird.jpg --output outputs/gradcam/bird --device cpu
 ```
@@ -237,13 +256,13 @@ The milestone PDF is saved at `output/pdf/milestone_1_classification_report_with
 
 [Review the validation benchmark and all seven figures](reports/colorization_resnet50_validation_benchmark.md) without downloading weights or running evaluation.
 
-V4 reconstructs lightness from the grayscale input. It can still miss vivid plumage and predict the wrong background hue. See the [executed notebooks](notebooks/colorization/resnet50/), [controlled results](docs/rawan_resnet50_stage4_full_results.md) and [integration and external benchmark](docs/rawan_resnet50_stage5_integration_results.md). The [original ResNet18 notebooks](notebooks/colorization/) remain available as historical work.
+V4 reconstructs lightness from the grayscale input. It can still miss vivid plumage and predict the wrong background hue. See the [executed notebooks](notebooks/colorization/resnet50/), [controlled results](docs/rawan_resnet50_stage4_full_results.md) and [integration and external benchmark](docs/rawan_resnet50_stage5_integration_results.md). The [original ResNet18 colorization notebooks](https://github.com/RawanHanyy/deep-learning-from-pixels-to-language/tree/archive/rawan-resnet18-colorization/notebooks/colorization) remain available as historical work.
 
 ### Run from the repository root in PowerShell
 
 Use the project environment described above. The verified installation uses Python 3.12, PyTorch 2.14.1+cu126 and torchvision 0.29.1+cu126. Keep the existing GPU installation if available. For CPU inference and validation replace `--device cuda` with `--device cpu`. Restore the [local checkpoints and manifests](docs/rawan_resnet50_team_handoff.md) in their original repository-relative folders. The strict loader also checks the Phase 1 classifier at `outputs/runs/transfer_resnet50_finetune_4/best.pt`. For validation, use the shared split and the existing cached CUB_train data. Weights and local tracking databases are excluded from Git.
 
-For inference set `$image` to a local bird photograph. The example uses a local file excluded from Git. Replace it with your own image or export the saved validation input from the [demo](docs/rawan_resnet50_stage5_integration_results.md). The command uses only its grayscale information. The CLI refuses to overwrite existing files. Set `$v` to `v1`, `v2`, `v3` or `v4` to switch checkpoints.
+For inference set `$image` to a local bird photograph. The example uses a local file excluded from Git. Replace it with your own image or export the saved validation input from the [demo](docs/rawan_resnet50_stage5_integration_results.md). The command uses only its grayscale information. The Stage 5 CUDA example was verified. CPU execution of this exact example remains pending. The CLI refuses to overwrite existing files. Set `$v` to `v1`, `v2`, `v3` or `v4` to switch checkpoints.
 
 ```powershell
 $v = 'v4'
@@ -268,6 +287,36 @@ $v = 'v4'
 ```
 
 Use `python -m src.evaluation.phase2_cli colorization --help` for Basmala’s shared validation benchmark. The [Stage 5 guide](docs/rawan_resnet50_stage5_integration_results.md) gives the exact external dependency setup, prediction, audit, benchmark, report and read-only MLflow commands.
+
+## Image captioning
+
+**Pending end-to-end verification with Mariam’s run.** The task name is `caption`. Use [the caption recipe](configs/caption_baseline.yaml). Its encoder path is `outputs/encoders/transfer_resnet50_finetune_4/encoder_best.pt`. Confirm that export exists before training. For inference restore the actual run directory with `config.yaml`, `best.pt`, `vocab.json` and the referenced frozen encoder. Replace the example path with the actual run. Prediction generates captions autoregressively.
+
+```powershell
+# Training reference only. Leave commented for the demonstration.
+# python -m src.cli train --task caption --config configs/caption_baseline.yaml
+$run = 'outputs/runs/<actual-caption-run>'
+python -m src.cli predict --task caption --checkpoint "$run/best.pt" --image bird.jpg --device cpu
+python -m src.evaluation.phase2_cli caption --split val --run "baseline=$run" --output "outputs/evaluation/caption-$([guid]::NewGuid().ToString('N'))"
+```
+
+The caption evaluator reuses `predictions_val.json` when available and otherwise tries to export it. Confirm the run and vocabulary before generating predictions. No caption score is claimed here.
+
+## Tracking and reproducibility
+
+Use Python 3.12 from the activated project environment. Restore checkpoints separately. The team Google Drive link is pending. Keep the checkpoint, encoder, recipe, split and history together for each run. The corrected colorizers use the isolated MLflow database above. See the [read-only listing and exact evaluation commands](docs/rawan_resnet50_stage5_integration_results.md). Phase 1 search evidence is in the [transfer report](docs/transfer_learning_report_section.md). Phase 2 tuning is optional.
+
+On 800 validation images V4 reached RGB MAE **0.03421145**, pooled PSNR **23.8877 dB** and SSIM **0.94589**. The released Zhang ECCV16 reference reached **0.06574494**, **20.3017 dB** and **0.91384** on the same inputs. Training data and preprocessing differed. Review the [benchmark figures and attribution](reports/colorization_resnet50_validation_benchmark.md) and [historical comparison and failure analysis](docs/rawan_resnet50_colorization_report_section.md).
+
+The [pre-cleanup archive](https://github.com/RawanHanyy/deep-learning-from-pixels-to-language/tree/archive/rawan-resnet18-colorization) preserves original experiments and setup instructions at `053a854`. Only ResNet18 colorization is archived. Phase 1 ResNet18 classification remains active.
+
+```powershell
+python -B -m pytest tests -q -rs -p no:cacheprovider
+python -B -m src.evaluation.phase2_cli colorization --help
+python -B -m src.evaluation.phase2_cli caption --help
+```
+
+The optional caption metric cross-check needs `pycocoevalcap`. Use the published figures and executed notebooks for the discussion without launching training or evaluation.
 
 ## Project Status
 
