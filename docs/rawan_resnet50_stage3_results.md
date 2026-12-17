@@ -1,5 +1,7 @@
 # Stage 3 · ResNet50 colorization V2, V3 and V4
 
+> Historical development record. Earlier pending decisions and commands describe this stage only. See [full training and V4 selection](rawan_resnet50_stage4_full_results.md), [completed integration](rawan_resnet50_stage5_integration_results.md) and [archived recipes, scripts and notebooks](https://github.com/RawanHanyy/deep-learning-from-pixels-to-language/tree/archive/rawan-resnet18-colorization). Reproduction commands outside the verified examples remain unverified in the current tree.
+
 16 December 2026 • From Pixels to Language • Rawan
 
 **Decision pending.** The three new variants passed serial FP32 optimizer probes and separate one-epoch smoke runs. Batch 8 is a feasible common starting point on this GTX 1650. Adopting it for full V3 and V4 would change their historical batch size of 4. Full training requires approval. The comparison is **not ready** because no corrected full runs exist. There is no selected model.
@@ -116,10 +118,10 @@ Every relative path below starts at the repository root. The isolated store is `
 
 | Run | Local folder under `outputs/colorization/resnet50/` | MLflow ID | Checkpoint bytes | CSV / manifest bytes |
 |---|---|---|---:|---:|
-| V1 | [v1/smoke/v1-20261216-01](../outputs/colorization/resnet50/v1/smoke/v1-20261216-01/manifest.json) | `27644ea540774944a246830c98a81a8f` | 111,318,067 | 183 / 2,912 |
-| V2 | [v2/smoke/v2-20261216-01](../outputs/colorization/resnet50/v2/smoke/v2-20261216-01/manifest.json) | `3c6282cd4a7e4b0f914bd2bf8351d6b2` | 111,318,579 | 318 / 4,540 |
-| V3 | [v3/smoke/v3-20261216-01](../outputs/colorization/resnet50/v3/smoke/v3-20261216-01/manifest.json) | `33df77417db6485b8798be41e50e7c6a` | 111,318,643 | 245 / 4,671 |
-| V4 | [v4/smoke/v4-20261216-01](../outputs/colorization/resnet50/v4/smoke/v4-20261216-01/manifest.json) | `a7d67c273c5d483d91337b400bacb44d` | 111,318,515 | 316 / 4,546 |
+| V1 | v1/smoke/v1-20261216-01 (local `outputs/colorization/resnet50/v1/smoke/v1-20261216-01/manifest.json`) | `27644ea540774944a246830c98a81a8f` | 111,318,067 | 183 / 2,912 |
+| V2 | v2/smoke/v2-20261216-01 (local `outputs/colorization/resnet50/v2/smoke/v2-20261216-01/manifest.json`) | `3c6282cd4a7e4b0f914bd2bf8351d6b2` | 111,318,579 | 318 / 4,540 |
+| V3 | v3/smoke/v3-20261216-01 (local `outputs/colorization/resnet50/v3/smoke/v3-20261216-01/manifest.json`) | `33df77417db6485b8798be41e50e7c6a` | 111,318,643 | 245 / 4,671 |
+| V4 | v4/smoke/v4-20261216-01 (local `outputs/colorization/resnet50/v4/smoke/v4-20261216-01/manifest.json`) | `a7d67c273c5d483d91337b400bacb44d` | 111,318,515 | 316 / 4,546 |
 
 MLflow artifacts are under `outputs/colorization/resnet50/mlruns/<MLflow ID>/artifacts/`. All four runs were FINISHED. For each new run, read-only SQL checks matched its logged configuration and epoch metrics to the local files. History and manifest copies matched byte for byte. MLflow recorded the checkpoint path and hash without a second weights file.
 

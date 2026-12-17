@@ -1,10 +1,12 @@
 # Stage 4 · ResNet50 colorization training and validation
 
+> Measurements are preserved from Stage 4. Local paths require separate artifacts. See the [original ResNet18 comparison](https://github.com/RawanHanyy/deep-learning-from-pixels-to-language/tree/archive/rawan-resnet18-colorization/notebooks/colorization/09_rawan_colorization_v1_v2_v3_v4_comparison.ipynb) and [completed integration](rawan_resnet50_stage5_integration_results.md).
+
 16 December 2026 · Rawan Hany Shaker Hussien · Series `r50-20261216-01`
 
 **Selected model — V4 at epoch 12.** Its mean RGB absolute error on 800 validation images was **0.03421145**, with **23.8877 dB pooled PSNR**. It reduced MAE by 20.04% relative to repeating grayscale. It still underestimates strong colors and sometimes assigns the wrong hue to an entire background.
 
-[Selected checkpoint](../outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt) · [Decision record](../outputs/colorization/resnet50/comparison/r50-20261216-01/validation_model_selection.json) · [Report section](rawan_resnet50_colorization_report_section.md) · [Team handoff](rawan_resnet50_team_handoff.md)
+Selected checkpoint (local `outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt`) · Decision record (local `outputs/colorization/resnet50/comparison/r50-20261216-01/validation_model_selection.json`) · [Report section](rawan_resnet50_colorization_report_section.md) · [Team handoff](rawan_resnet50_team_handoff.md)
 
 ## Discussion guide
 
@@ -43,16 +45,16 @@ V2 subtracts each pixel’s mean across channels from both prediction and target
 
 ## 2. Training records and resource use
 
-[Session log](../outputs/colorization/resnet50/r50-20261216-01.log) · [Per-version logs](../outputs/colorization/resnet50/sessions/r50-20261216-01/)
+Session log (local `outputs/colorization/resnet50/r50-20261216-01.log`) · Per-version logs (local `outputs/colorization/resnet50/sessions/r50-20261216-01/`)
 
 The serial session started at 20:48:08 and finished verification at 23:03:55 Cairo time. Total fit time was 2 h 13 min 12 s. The wall time including startup and verification was about 2 h 16 min. Free space on E was 19.51 GiB at launch and remained above 19.09 GiB at every recorded epoch. The parent error log was empty.
 
 | Run log | Completed | Selected epoch | Final epoch MAE | Selected history MAE | Fit seconds | Fit minutes | Peak allocated / reserved MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [V1](../outputs/colorization/resnet50/sessions/r50-20261216-01/v1.log) | 15/15 | 15 | 0.03651522 | 0.03651522 | 1696.09 | 28.27 | 701.09 / 1054 |
-| [V2](../outputs/colorization/resnet50/sessions/r50-20261216-01/v2.log) | 15/15 | 15 | 0.03639142 | 0.03639142 | 1688.68 | 28.14 | 703.81 / 1052 |
-| [V3](../outputs/colorization/resnet50/sessions/r50-20261216-01/v3.log) | 15/15 | 11 | 0.03875440 | 0.03774984 | 2883.59 | 48.06 | 1552.75 / 1730 |
-| [V4](../outputs/colorization/resnet50/sessions/r50-20261216-01/v4.log) | 15/15 | 12 | 0.03432623 | 0.03421145 | 1723.16 | 28.72 | 703.75 / 1058 |
+| V1 (local `outputs/colorization/resnet50/sessions/r50-20261216-01/v1.log`) | 15/15 | 15 | 0.03651522 | 0.03651522 | 1696.09 | 28.27 | 701.09 / 1054 |
+| V2 (local `outputs/colorization/resnet50/sessions/r50-20261216-01/v2.log`) | 15/15 | 15 | 0.03639142 | 0.03639142 | 1688.68 | 28.14 | 703.81 / 1052 |
+| V3 (local `outputs/colorization/resnet50/sessions/r50-20261216-01/v3.log`) | 15/15 | 11 | 0.03875440 | 0.03774984 | 2883.59 | 48.06 | 1552.75 / 1730 |
+| V4 (local `outputs/colorization/resnet50/sessions/r50-20261216-01/v4.log`) | 15/15 | 12 | 0.03432623 | 0.03421145 | 1723.16 | 28.72 | 703.75 / 1058 |
 
 **First complete epoch.** Throughput divides the true split counts by the recorded train and validation seconds. The initial estimate multiplies the sum of those seconds by 15. Fit timing also includes checkpoint and metric writes. The peak columns use PyTorch allocator counters.
 
@@ -69,10 +71,10 @@ Training checked finite objectives, RGB errors and gradient norms. All 60 epoch 
 
 | Version | Checkpoint | History | Manifest |
 |---|---|---|---|
-| V1 | [`outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/best.pt`](../outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/best.pt) | [`outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/history.csv`](../outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/history.csv) | [`outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/manifest.json`](../outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/manifest.json) |
-| V2 | [`outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/best.pt`](../outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/best.pt) | [`outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/history.csv`](../outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/history.csv) | [`outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/manifest.json`](../outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/manifest.json) |
-| V3 | [`outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/best.pt`](../outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/best.pt) | [`outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/history.csv`](../outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/history.csv) | [`outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/manifest.json`](../outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/manifest.json) |
-| V4 | [`outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt`](../outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt) | [`outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/history.csv`](../outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/history.csv) | [`outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/manifest.json`](../outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/manifest.json) |
+| V1 | local `outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/best.pt` | local `outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/history.csv` | local `outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/manifest.json` |
+| V2 | local `outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/best.pt` | local `outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/history.csv` | local `outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/manifest.json` |
+| V3 | local `outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/best.pt` | local `outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/history.csv` | local `outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/manifest.json` |
+| V4 | local `outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt` | local `outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/history.csv` | local `outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/manifest.json` |
 
 The tracking database is `outputs/colorization/resnet50/mlflow.db`. Experiment `Rawan_Colorization_ResNet50` contains four separate smoke runs and these four full runs. The unique folder IDs above also appear in the MLflow run names.
 
@@ -101,10 +103,10 @@ MAE and MSE are means over RGB values in [0, 1]. The gray reference repeats lumi
 
 | Audit folder | RGB MSE | Absolute MAE gap vs selected history | Range as % of target | Four largest errors, in order |
 |---|---:|---:|---:|---|
-| [V1](../outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/audit_v1/) | 0.00431756 | 5.88 × 10⁻¹¹ | 69.76% | 5039, 2908, 2041, 453 |
-| [V2](../outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/audit_v2/) | 0.00436394 | 1.29 × 10⁻¹⁰ | 62.93% | 5039, 2908, 2041, 453 |
-| [V3](../outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/audit_v3/) | 0.00448396 | 1.75 × 10⁻¹⁰ | 66.58% | 2041, 5039, 453, 1086 |
-| [V4](../outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/audit_v4/) | 0.00408536 | 7.79 × 10⁻¹⁰ | 69.48% | 5039, 2041, 2908, 453 |
+| V1 (local `outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/audit_v1/`) | 0.00431756 | 5.88 × 10⁻¹¹ | 69.76% | 5039, 2908, 2041, 453 |
+| V2 (local `outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/audit_v2/`) | 0.00436394 | 1.29 × 10⁻¹⁰ | 62.93% | 5039, 2908, 2041, 453 |
+| V3 (local `outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/audit_v3/`) | 0.00448396 | 1.75 × 10⁻¹⁰ | 66.58% | 2041, 5039, 453, 1086 |
+| V4 (local `outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/audit_v4/`) | 0.00408536 | 7.79 × 10⁻¹⁰ | 69.48% | 5039, 2041, 2908, 453 |
 
 All four absolute gaps are below 2 × 10⁻⁶. Small differences arise with batch and per-image reductions. Each folder contains six checked files. `validation_summary.json` and `validation_per_image.csv` cover all 800 images. `gallery_selection.json` and `diverse_validation_gallery.png` cover 12 class-spread examples, four colorful targets and four further large errors. `error_and_color_analysis.png` compares the model with gray and the predicted channel range with the target. `largest_errors.png` separately shows the four largest errors across all 800 images, including any already in the gallery.
 
@@ -135,11 +137,11 @@ V4 retains lightness and edge detail on the bird and water in 15. The sky in 261
 | 2908 | 0.111350 | The background changes from green to blue, and the orange breast is lost. |
 | 453 | 0.108542 | The prediction misses both the blue head and red breast. |
 
-The protected [comparison directory](../outputs/colorization/resnet50/comparison/r50-20261216-01/) contains 11 files. The [ranking](../outputs/colorization/resnet50/comparison/r50-20261216-01/all_versions_validation_metrics.csv), [paired rows](../outputs/colorization/resnet50/comparison/r50-20261216-01/paired_per_image.csv), [intervals](../outputs/colorization/resnet50/comparison/r50-20261216-01/paired_vs_v1.csv), [historical changes](../outputs/colorization/resnet50/comparison/r50-20261216-01/historical_vs_corrected.csv), four `vN_largest_errors.csv` tables, comparison plot, fixed gallery and selection JSON were verified. Creating the export requires a new directory.
+The protected comparison directory (local `outputs/colorization/resnet50/comparison/r50-20261216-01/`) contains 11 files. The ranking (local `outputs/colorization/resnet50/comparison/r50-20261216-01/all_versions_validation_metrics.csv`), paired rows (local `outputs/colorization/resnet50/comparison/r50-20261216-01/paired_per_image.csv`), intervals (local `outputs/colorization/resnet50/comparison/r50-20261216-01/paired_vs_v1.csv`), historical changes (local `outputs/colorization/resnet50/comparison/r50-20261216-01/historical_vs_corrected.csv`), four `vN_largest_errors.csv` tables, comparison plot, fixed gallery and selection JSON were verified. Creating the export requires a new directory.
 
 ## 5. Historical ResNet18 versus corrected ResNet50
 
-We matched versions using the [archived metrics](../outputs/colorization/comparison_v1_v4/all_versions_validation_metrics.csv) and checked that the archived and corrected audit IDs and target channel ranges agree. Percentage change is 100 × (corrected MAE − historical MAE) / historical MAE. Every corrected average MAE decreased and every pooled PSNR increased. The two absolute columns show unsigned magnitudes computed before rounding.
+We matched versions using the archived metrics (local `outputs/colorization/comparison_v1_v4/all_versions_validation_metrics.csv`) and checked that the archived and corrected audit IDs and target channel ranges agree. Percentage change is 100 × (corrected MAE − historical MAE) / historical MAE. Every corrected average MAE decreased and every pooled PSNR increased. The two absolute columns show unsigned magnitudes computed before rounding.
 
 | Version | Batch 18 → 50 | MAE 18 | MAE 50 | Absolute gap | MAE change | Pooled dB 18 | Pooled dB 50 | Absolute dB gap |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -148,7 +150,7 @@ We matched versions using the [archived metrics](../outputs/colorization/compari
 | V3 | 4 → 8 | 0.03791662 | 0.03774984 | 0.00016678 | −0.440% | 23.4195 | 23.4834 | 0.0638 |
 | V4 | 4 → 8 | 0.03449350 | 0.03421145 | 0.00028205 | −0.818% | 23.8131 | 23.8877 | 0.0746 |
 
-The [historical gallery](../outputs/colorization/comparison_v1_v4/same_images_v1_v2_v3_v4.png) places the original RGB at the right edge. The corrected gallery places it beside grayscale. The same IDs allow direct visual comparison.
+The historical gallery (local `outputs/colorization/comparison_v1_v4/same_images_v1_v2_v3_v4.png`) places the original RGB at the right edge. The corrected gallery places it beside grayscale. The same IDs allow direct visual comparison.
 
 - **V1** recovers more yellow on 5448 and improves its MAE from 0.0422 to 0.0375. In 4894 it still misses the blue feathers, with error rising from 0.0341 to 0.0432.
 - **V2** removes the historical yellow patch on 3830 and reduces its error from 0.0518 to 0.0243. It also loses some real yellow on 5448. Mean predicted channel range falls from 0.07800 to 0.07277.

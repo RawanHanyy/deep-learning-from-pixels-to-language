@@ -1,5 +1,7 @@
 # ResNet50 colorization migration plan
 
+> Historical development record. Earlier pending decisions and commands describe this stage only. See [full training and V4 selection](rawan_resnet50_stage4_full_results.md), [completed integration](rawan_resnet50_stage5_integration_results.md) and [archived recipes, scripts and notebooks](https://github.com/RawanHanyy/deep-learning-from-pixels-to-language/tree/archive/rawan-resnet18-colorization). Reproduction commands outside the verified examples remain unverified in the current tree.
+
 Stage 1 audit • 16 December 2026 • From Pixels to Language
 
 **Decision for Rawan.** The trained Phase 1 ResNet50 is available and won validation top-1 accuracy with 623/800 correct. Its exported encoder matches the selected classifier exactly. Both existing decoder builders accepted it on CUDA. The four saved colorization experiments remain valid historical ResNet18 comparisons. No corrected colorization scores exist yet.

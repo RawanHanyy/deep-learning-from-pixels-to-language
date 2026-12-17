@@ -1,6 +1,6 @@
 # Phase 2 - Evaluation and benchmarking (Basmala)
 
-This is Basmala’s original evaluation toolkit. The main repository now exposes its parser and maintains the integrated evaluators under the root `src/evaluation/`. Keep the root compatibility changes when updating the toolkit.
+Basmala’s parser, handlers and evaluators live under the repository root `src/evaluation/`. The nested CLI delegates to that implementation. All module paths below are repository-relative. The launchers remain in `phase2_evaluation_basmala/scripts/`. Their combined execution is pending verification with a real caption run.
 
 ## What is in the package
 
@@ -15,21 +15,12 @@ This is Basmala’s original evaluation toolkit. The main repository now exposes
 | `src/evaluation/colorization_open_baselines.py` | optional Zhang et al. ECCV16 / SIGGRAPH17 reference |
 | `src/evaluation/phase2_cli.py` | `caption`, `colorization`, `report` commands + adapters for `src/cli.py` |
 | `src/evaluation/phase2_report.py` | builds the report section from the saved JSON (no hand-typed numbers) |
-| `tests/test_*.py` | 21 tests, all synthetic, no downloads |
+| `tests/test_*.py` | Root regression tests including the original metric and benchmark fixtures |
 | `scripts/run_phase2_evaluation.ps1 / .sh` | one-shot run |
 
-## Original team handoff
+## Run requirements
 
-Phase 2 tuning is optional under section 5.8. Tuned rows below apply only when such a study exists. The controlled colorization runs are complete without a tuning study.
-
-| From | Needed | Used for |
-|---|---|---|
-| **Mariam** | caption run folder(s) with `best.pt`, `config.yaml`, `vocab.json`; ideally `predictions_test.json` (else the script generates it with her `caption_test.export_test_predictions`). One folder for the baseline run and one for the **Optuna-best** run | caption results, baseline-vs-tuned comparison |
-| **Mariam** | the Optuna study file (CSV/db) | cite the search in the report (not needed by the code) |
-| **Rawan** | every colorization `best.pt` (V1..V4) + each `history.csv` | colorization results, training curves |
-| **Rawan** | the Phase 1 encoder file the checkpoints point to (`encoder_checkpoint` inside the .pt) | rebuilding the models |
-| **Rana** | Optuna-tuned colorization `best.pt` (same format) | include it as another `--model` |
-| **Rana** | register the two evaluate handlers (below), add `scikit-image` only if the Zhang baseline is used | CLI integration |
+Phase 2 tuning is optional. Mariam supplies the caption run, vocabulary, configuration and encoder. Rawan supplies the four controlled checkpoints, manifests, encoder and histories. Rana’s CLI routes single-image inference and validation audits. Use the root requirements for scikit-image. No tuned run is assumed. See [current integration notes](../../docs/team_integration_changes.md).
 
 The colorization loader needs checkpoints written by Rawan's trainers (keys
 `model_state, encoder_checkpoint, frozen, decoder_width, size, normalization`). V4 requires a two-channel Lab head and RGB reconstruction. The integrated loader also validates the method and provenance.

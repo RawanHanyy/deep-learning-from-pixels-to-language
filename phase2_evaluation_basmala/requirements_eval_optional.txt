@@ -2,5 +2,5 @@
 # (numpy, pandas, matplotlib, torch, datasets, PyYAML, pytest).
 # Optional, only for extra checks / references:
 pycocoevalcap      # enables the metric cross-check test
-scikit-image       # enables the SSIM/Lab cross-check test; also needed by the Zhang colorizer
+# scikit-image is pinned in the root requirements.txt for Zhang and metric checks.
 transformers       # optional zero-shot BLIP caption reference

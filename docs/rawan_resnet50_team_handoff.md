@@ -2,7 +2,7 @@
 
 16 December 2026 • Rawan • Validation only
 
-**Selected model** — V4, epoch 12, `outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt`. SHA-256 `8004025297adbc89379098470b055d070e73422182ff6a94da74c0bd68fe2200`. The [validation decision](../outputs/colorization/resnet50/comparison/r50-20261216-01/validation_model_selection.json) records all four hashes. Keep this controlled comparison separate from tuning. The official test set remains unused.
+**Selected model** — V4, epoch 12, `outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt`. SHA-256 `8004025297adbc89379098470b055d070e73422182ff6a94da74c0bd68fe2200`. The validation decision (local `outputs/colorization/resnet50/comparison/r50-20261216-01/validation_model_selection.json`) records all four hashes. Keep this controlled comparison separate from tuning. The official test set remains unused.
 
 ## Local artifacts
 
@@ -10,10 +10,10 @@ Resolve paths from the repository root. The checkpoints are local files outside 
 
 | Version | Checkpoint | History | Manifest |
 |---|---|---|---|
-| V1 | [`outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/best.pt`](../outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/best.pt) | [`outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/history.csv`](../outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/history.csv) | [`outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/manifest.json`](../outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/manifest.json) |
-| V2 | [`outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/best.pt`](../outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/best.pt) | [`outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/history.csv`](../outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/history.csv) | [`outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/manifest.json`](../outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/manifest.json) |
-| V3 | [`outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/best.pt`](../outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/best.pt) | [`outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/history.csv`](../outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/history.csv) | [`outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/manifest.json`](../outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/manifest.json) |
-| V4 | [`outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt`](../outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt) | [`outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/history.csv`](../outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/history.csv) | [`outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/manifest.json`](../outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/manifest.json) |
+| V1 | local `outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/best.pt` | local `outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/history.csv` | local `outputs/colorization/resnet50/v1/full/v1-r50-20261216-01/manifest.json` |
+| V2 | local `outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/best.pt` | local `outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/history.csv` | local `outputs/colorization/resnet50/v2/full/v2-r50-20261216-01/manifest.json` |
+| V3 | local `outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/best.pt` | local `outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/history.csv` | local `outputs/colorization/resnet50/v3/full/v3-r50-20261216-01/manifest.json` |
+| V4 | local `outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt` | local `outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/history.csv` | local `outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/manifest.json` |
 
 ## Shared inference contract
 
@@ -34,18 +34,8 @@ model, checkpoint = load_run(folder, "v4", "full", device="cuda")
 predict_rgb = as_rgb(model, "v4").eval()
 ```
 
-## Rana · CLI and optional optimization
+## Current integration status
 
-**Rerun with new paths.** Existing V4 prediction uses `predict_colorization_image` and `load_lab_checkpoint`. Supply the selected checkpoint, verified encoder and a fresh output path. The active V4 evaluation handler calls `run_v4_validation_audit`. Explicitly choose `--split val`, the shared split file, both checkpoints and a new audit directory. Verify pixel agreement against the adapter on a validation image. These CLI integration checks remain pending. The four controlled models need no further training.
+Stage 5 resolved the earlier duplicate handlers, V4-only dispatch, RGB-only benchmark and missing root evaluation entry point. Rana’s CLI now supports the four checked recipes. Basmala’s parser is canonical in `src/evaluation/phase2_cli.py`. The legacy entry point delegates to it. The selected V4 checkpoint remains fixed at epoch 12. No tuning study is required.
 
-**Compatibility work.** The active `src/cli.py` handlers support V4 only. Consolidate duplicate train/evaluate definitions and task entries before wiring V1–V3. Route RGB prediction/evaluation through the RGB builder and audit. Retain separate Lab handling for V4. Validate version, method and head shape against metadata and fail explicitly on a mismatch. Keep historical ResNet18 loading functional. Adapt the CLI configuration schema to the four `configs/colorization_resnet50_vN.yaml` recipes and dedicated runners. V1 uses a separate runner and has no version field. Resolve the full budget explicitly and allocate a unique output directory per run. The legacy V4 YAML references a missing encoder and treats a filename as an output directory. The baseline YAML has a placeholder. Substituting a new YAML into the active handler alone will not enable all versions.
-
-**Optional study.** No corrected colorization tuning was performed. The root search entry point serves classification. If a tuned result is needed, connect Rana's actual colorization objective separately and rerun the study with this encoder, split and validation metric. Record trial seeds, parameters, checkpoints and histories in dedicated directories and separate tracking runs. Recheck the chosen trial on validation and report it separately from V1–V4. Historical tuned weights cannot stand in for a corrected study.
-
-## Basmala · benchmark and reporting
-
-**Rerun after compatibility checks.** The current RGB builder can handle the three RGB architectures. Verify their new checkpoint paths, strict loading, shared normalization and reference predictions before a validation benchmark. Existing RGB metrics need no backbone-specific rewrite. Pass validation explicitly, select the reference explicitly, use fresh output paths and record sampled training IDs for any learned baselines. The current driver can hold several models at once, so check memory on the 4 GiB device.
-
-**Required changes.** `src/evaluation/colorization_benchmark.py::load_model_checkpoint` always builds an RGB head. For `experiment == "v4_lab_ab"`, load the Lab checkpoint and wrap it with `src.evaluation.colorization_v4_audit.RGBAdapter`, or use the verified helper above. The V4 final convolution has two channels. Strict RGB loading expects three. Convert the reconstructed result to finite [B, H, W, 3] RGB in [0, 1] for the benchmark. Add regression checks for V3 state retention and V4 grayscale-derived reconstruction. Keep strict source and checkpoint checks.
-
-The repository root lacks `src/evaluation/phase2_cli.py`. The nested `phase2_evaluation_basmala/src/evaluation/phase2_cli.py` exists. Agree on a root entry point or call the root Python benchmark API after the adapter work. Avoid the nested launchers and implicit split defaults because they can select test data or write shared reports. In `phase2_report.py`, label the mean of per-image PSNR separately from pooled PSNR. Use the pooled value for comparison with notebook 09. No team implementation changed in Stage 4.
+Use the [verified commands and results](rawan_resnet50_stage5_integration_results.md) and [team discussion guide](team_integration_changes.md). Use a fresh output destination and an explicit validation split. The [original handoff](https://github.com/RawanHanyy/deep-learning-from-pixels-to-language/tree/archive/rawan-resnet18-colorization/docs/rawan_resnet50_team_handoff.md) records the earlier implementation gaps. Paths marked local require separate artifacts.

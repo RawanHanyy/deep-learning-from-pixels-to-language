@@ -1,5 +1,7 @@
 # Deep Learning from Pixels to Language
 
+> Phase 1 findings retained. Paths marked local require the separately stored run artifacts. Reproduction commands have not been reverified during cleanup.
+
 **Project report draft | 3 November 2026**
 
 ## Abstract
@@ -31,13 +33,13 @@ Validation accuracy is reported from each saved training summary. Test metrics c
 
 The fine-tuned ResNet-18 gained 15.38 percentage points over the frozen ResNet-18 in test top-1 accuracy. The fine-tuned ResNet-50 scored another 3.90 points higher, with roughly twice the parameters. The scratch CNN ended at 81.48% training accuracy, compared with 41.00% validation accuracy at the same epoch. This gap is consistent with overfitting and motivates testing augmentation and regularization with controlled validation experiments.
 
-![Scratch CNN learning curves](../outputs/runs/scratch_residual_gpu/curves.png)
+Scratch CNN learning curves (local `outputs/runs/scratch_residual_gpu/curves.png`)
 
 ## 4. Error analysis and explainability
 
 Confusion matrices show which species are mistaken for each other. Rows represent true species and columns represent predictions. In the transfer evaluation, the frozen ResNet-18 predicted Arctic Tern for 11 Common Tern images, and the fine-tuned ResNet-18 predicted Fish Crow for 11 American Crow images. These examples show why overall accuracy alone is insufficient for a fine-grained classification task.
 
-![Scratch CNN normalized test confusion matrix](../outputs/runs/scratch_residual_gpu/confusion_test_normalized.png)
+Scratch CNN normalized test confusion matrix (local `outputs/runs/scratch_residual_gpu/confusion_test_normalized.png`)
 
 The transfer Grad-CAM gallery contains labeled examples for examining image regions that influence predictions. Interpret the heatmaps alongside the image, true species, and predicted species. The scratch model also has a [Grad-CAM gallery](scratch_gradcam_gallery.md) with five correct and five incorrect test images. Each incorrect example has separate maps for the predicted and true classes.
 
