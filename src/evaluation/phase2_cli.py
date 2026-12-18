@@ -106,12 +106,54 @@ def run_report(args) -> None:
 
 # --- adapters for src/cli.py ``evaluate`` (namespace: checkpoint, split, device)
 def evaluate_caption_cli(args) -> None:
-    run_dir = Path(args.checkpoint).parent
-    ns = argparse.Namespace(run=[f"{run_dir.name}={run_dir}"], split=args.split,
-                            device=args.device if args.device != "auto" else "cpu",
-                            output=str(run_dir / f"evaluation_{args.split}"), with_retrieval=False,
-                            with_blip=False, gallery=False, bootstrap=1000, reference=None)
+    """Adapt the main CLI arguments to the Phase 2 caption benchmark."""
+    checkpoint = Path(args.checkpoint)
+    run_dir = checkpoint.parent
+
+    if not checkpoint.is_file():
+        raise SystemExit(f"Caption checkpoint not found: {checkpoint}")
+
+    if checkpoint.name != "best.pt":
+        raise SystemExit(
+            "Caption evaluation currently uses best.pt. "
+            "Please provide the run's best.pt checkpoint."
+        )
+
+    # Respect an explicitly supplied output directory.
+    # Otherwise, use a run-specific location under reports.
+    output_dir = (
+        Path(args.output)
+        if args.output
+        else (
+            Path("reports")
+            / "captioning"
+            / "evaluations"
+            / run_dir.name
+            / f"evaluation_{args.split}"
+        )
+    )
+
+    # Never overwrite an existing evaluation.
+    if output_dir.exists():
+        raise SystemExit(
+            f"Caption evaluation output already exists: {output_dir}\n"
+            "Choose a fresh --output directory to preserve existing results."
+        )
+
+    ns = argparse.Namespace(
+        run=[f"{run_dir.name}={run_dir}"],
+        split=args.split,
+        device=args.device,
+        output=str(output_dir),
+        with_retrieval=False,
+        with_blip=False,
+        gallery=False,
+        bootstrap=1000,
+        reference=None,
+    )
+
     run_caption(ns)
+
 
 
 def evaluate_colorization_cli(args) -> None:

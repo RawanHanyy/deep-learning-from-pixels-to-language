@@ -324,3 +324,56 @@ The optional caption metric cross-check needs `pycocoevalcap`. Use the published
 - **Milestone 2 — Colorization:** Model development and validation-based selection completed. ResNet50 V4 is locked.
 - **Milestone 2 — Captioning:** In progress; final status to be confirmed by the captioning team.
 - **Final Integration:** Colorization CLI and validation benchmarking are integrated. Official evaluation and final deliverables remain pending.
+
+
+## CLI Reproducibility Check
+
+Verified on December 18, 2026.
+
+### Classification
+
+Smoke training:
+```bash
+python -m src.cli train --task classification --config configs/cls_scratch_smoke.yaml
+```
+
+Inference:
+```bash
+python -m src.cli predict --task classification --checkpoint outputs/runs/smoke/best.pt --image "PATH/TO/bird.jpg"
+```
+
+Both commands completed successfully. Training used 200 images and 2 epochs.
+
+### Captioning
+
+Smoke training:
+```bash
+python -m src.cli train --task caption --config configs/caption_baseline.yaml --smoke-batches 2
+```
+
+Inference:
+```bash
+python -m src.cli predict --task caption --checkpoint outputs/captioning/runs/caption_baseline_resnet50_2/best.pt --image "PATH/TO/bird.jpg"
+```
+
+Both commands completed successfully. Training used a limited smoke run.
+
+### Colorization
+
+V4 recipe validation:
+```bash
+python -m src.cli train --task colorization --config configs/colorization_resnet50_v4.yaml --version v4 --mode smoke --dry-run
+```
+
+Inference:
+```bash
+python -m src.cli predict --task colorization --checkpoint outputs/colorization/resnet50/v4/full/v4-r50-20261216-01/best.pt --encoder-checkpoint outputs/runs/transfer_resnet50_finetune_4/encoder_best.pt --image "PATH/TO/bird.jpg" --version v4 --output outputs/predictions/colorized_v4.png
+```
+
+Both commands completed successfully. The training command performed dry-run validation only; no training was performed.
+
+### Notes
+
+- Replace PATH/TO/bird.jpg with a valid local image path.
+- Dataset files are retrieved from Hugging Face.
+- Smoke tests verify CLI execution, not full model reproducibility.

@@ -120,6 +120,10 @@ def _caption_predict(args):
     print(f"Image: {result['image_path']}")
     print(f"Generated caption: {result['caption']}")
 
+def _caption_evaluate(args):
+    from src.evaluation.phase2_cli import evaluate_caption_cli
+    evaluate_caption_cli(args)
+    
 def _cls_evaluate(args):
     import torch
     from src.evaluation.predictions import evaluate_loader, save_predictions
@@ -259,6 +263,7 @@ TASKS = {
     "caption": {
         "train": _caption_train,
         "predict": _caption_predict,
+        "evaluate": _caption_evaluate,
     },
 
     "colorization": {
