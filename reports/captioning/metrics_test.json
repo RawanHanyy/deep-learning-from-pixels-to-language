@@ -1,0 +1,10 @@
+{
+  "run_name": "caption_baseline_resnet50_2",
+  "split": "test",
+  "dataset": "Multimodal-Fatima/CUB_test",
+  "checkpoint_epoch": 6,
+  "validation_token_loss_at_selection": 1.862882884591003,
+  "test_token_loss": 1.8559361480489283,
+  "test_images": 5794,
+  "test_caption_examples": 57911
+}
