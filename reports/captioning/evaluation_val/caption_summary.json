@@ -1,0 +1,84 @@
+{
+  "n_images": 800,
+  "reference_system": "Mariam",
+  "systems": {
+    "Mariam": {
+      "name": "Mariam",
+      "corpus": {
+        "bleu1": 0.8833546969418711,
+        "bleu2": 0.7413123603940718,
+        "bleu3": 0.6059429822646502,
+        "bleu4": 0.48348248392291204,
+        "rouge_l": 0.6178851693164931,
+        "cider_d": 0.3952680836264723,
+        "n_images": 800
+      },
+      "cider_d_ci95": [
+        0.3691795179201642,
+        0.42415756527597054
+      ],
+      "attributes": {
+        "color_recall": 0.46222569444444445,
+        "color_precision": 0.9838229033631333,
+        "pair_recall": 0.23405682244264917,
+        "pair_precision": 0.5286800894854585,
+        "pair_f1": 0.32446622131046193
+      },
+      "diversity": {
+        "unique_caption_fraction": 0.27,
+        "most_common_caption": "this bird has a brown crown brown primaries and a brown belly",
+        "most_common_caption_share": 0.1325,
+        "pred_vocab_size": 60,
+        "ref_vocab_size": 1596,
+        "vocab_coverage": 0.03759398496240601,
+        "mean_pred_length": 13.6525,
+        "mean_ref_length": 15.231278909863732,
+        "empty_caption_fraction": 0.0,
+        "repeated_bigram_fraction": 0.30625,
+        "unk_fraction": 0.0
+      }
+    }
+  },
+  "human_ceiling": {
+    "name": "human (one reference vs the rest)",
+    "corpus": {
+      "bleu1": 0.7808621815806025,
+      "bleu2": 0.5869053569862844,
+      "bleu3": 0.41875948203147006,
+      "bleu4": 0.29192831442824785,
+      "rouge_l": 0.5321979201039845,
+      "cider_d": 0.312059710807623,
+      "n_images": 800
+    },
+    "cider_d_ci95": [
+      0.2889342246941961,
+      0.3374373451838774
+    ],
+    "attributes": {
+      "color_recall": 0.5453690476190477,
+      "color_precision": 0.9350232361639206,
+      "pair_recall": 0.1472871285038838,
+      "pair_precision": 0.48489668297988037,
+      "pair_f1": 0.22594390669239353
+    },
+    "diversity": {
+      "unique_caption_fraction": 0.95125,
+      "most_common_caption": "this bird has wings that are brown and has a white belly",
+      "most_common_caption_share": 0.0125,
+      "pred_vocab_size": 541,
+      "ref_vocab_size": 1512,
+      "vocab_coverage": 0.3578042328042328,
+      "mean_pred_length": 15.31,
+      "mean_ref_length": 15.222530907070427,
+      "empty_caption_fraction": 0.0,
+      "repeated_bigram_fraction": 0.11,
+      "unk_fraction": 0.0
+    }
+  },
+  "paired_vs_reference": {},
+  "notes": [
+    "Same images, references, tokenizer and metric code for every row.",
+    "CIDEr-D is on the raw scale; x100 for papers that print percentages.",
+    "Human ceiling uses n-1 references, so it is not directly rankable."
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "Mariam": [
+    {
+      "image_id": "3123",
+      "cider_d": 0.002472662063679291,
+      "prediction": "this bird has a brown crown brown primaries and a brown belly",
+      "references": [
+        "a grey and white bird sits on top of a pole.",
+        "the bird has thick inner and out rectrices and is composed of brown and white body feathers.",
+        "this is a black and white spotted bird with a small beak."
+      ],
+      "reasons": [
+        "repeated phrase",
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "94",
+      "cider_d": 0.002947861086636051,
+      "prediction": "this bird has a black crown as well as a white belly",
+      "references": [
+        "an all black bird with small beady eyes.",
+        "bird has black body feathers, black breast feather, and black beak",
+        "this is a black bird with a long black tail wing and a pointy beak."
+      ],
+      "reasons": [
+        "wording differs from references"
+      ]
+    },
+    {
+      "image_id": "760",
+      "cider_d": 0.004802301457342627,
+      "prediction": "this bird has a black crown black primaries and a black belly",
+      "references": [
+        "this is a black bird with a blue undertail coverts and red eyes.",
+        "an average sized bird with all black feathers and deep red eyes.",
+        "a black bird with a blue stripe down the wing and red eyes"
+      ],
+      "reasons": [
+        "repeated phrase",
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "799",
+      "cider_d": 0.004989721168598938,
+      "prediction": "this bird is black in color with a black beak and black eye rings",
+      "references": [
+        "black bird with wash of blue iridescent feathers and slender, pointed grey beak.",
+        "a small bird with black feathers covering its entire body, and a very small beak and head in comparison with the size of the rest of its body.",
+        "this medium sized all black bird has a grey bill and grey legs."
+      ],
+      "reasons": [
+        "wording differs from references"
+      ]
+    },
+    {
+      "image_id": "157",
+      "cider_d": 0.00603132294276296,
+      "prediction": "this bird has a black crown as well as a white belly",
+      "references": [
+        "a white and black bird with webbed feet and short beak.",
+        "this bird has a long neck and a small beak that is almost invisible at first glance, and he is black and white in color.",
+        "a brown and white speckled bird with a long neck and a short beak."
+      ],
+      "reasons": [
+        "wording differs from references"
+      ]
+    },
+    {
+      "image_id": "265",
+      "cider_d": 0.008194279586072726,
+      "prediction": "this bird has a black crown as well as a black bill",
+      "references": [
+        "a small iridescent black and green bird with a bright yellow eye.",
+        "this bird has a medium black bill, black tarsuses and feet, and a dark blue crown.",
+        "a medium size bird with shiny black feathers that shimmer with greens and blues on the wings and a long pointed beak."
+      ],
+      "reasons": [
+        "repeated phrase",
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "3221",
+      "cider_d": 0.008336128900101065,
+      "prediction": "this bird has a black crown black primaries and a black belly",
+      "references": [
+        "this bird is almost completely black with a small white patch on its nape.",
+        "this is a black bird with a white nape and a large beak.",
+        "this all black, medium sized bird has a small white patch behind its neck and thick black appendages."
+      ],
+      "reasons": [
+        "repeated phrase"
+      ]
+    },
+    {
+      "image_id": "2596",
+      "cider_d": 0.00911298504783171,
+      "prediction": "this bird has a white belly and breast with a brown crown and long hooked bill",
+      "references": [
+        "a medium bird with a green head and white feathers.",
+        "a large bird with a white body, gray wings, green neck, and blue crown.",
+        "this bird is large and has a blue head and orange thighs, tarsus's, and feet."
+      ],
+      "reasons": [
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "3291",
+      "cider_d": 0.009474110312959399,
+      "prediction": "this bird has a brown crown brown primaries and a brown belly",
+      "references": [
+        "medium, skinny bird, with a long tail feather, white belly, with scattered dark brown spots throughout the topside, dark brown crown feather that a tick up.",
+        "this black and white bird has a long tail, long beak that curves downward at the tip and a mohawk at the crown.",
+        "this tall bird has an unusually long neck and tailfeathers, with mottled white and black coloration on the body and wings except for a white belly."
+      ],
+      "reasons": [
+        "repeated phrase",
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "1854",
+      "cider_d": 0.010409544696742275,
+      "prediction": "this bird has a white belly and breast with a brown crown and white eyebrow",
+      "references": [
+        "this spotted bird has a sharp bill, dark black eyering, and outstretched primaries.",
+        "the bird has a gray body with gray striped wings and tail.",
+        "a large bird with an expansive wingspan that has a thick black beak pointed downwards and a white base with brown speckles on its body, and a black and white striped tail."
+      ],
+      "reasons": [
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "2952",
+      "cider_d": 0.011337568734846416,
+      "prediction": "this bird has a brown crown brown primaries and a brown belly",
+      "references": [
+        "the crown is striped black down the nape with a bit or orange, the throat and belly are white with black spots.",
+        "this bird's body and back are yellow-black, and its belly is white with black stripes.",
+        "the bird has a black eyering and skinny thighs that are peach."
+      ],
+      "reasons": [
+        "repeated phrase",
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "161",
+      "cider_d": 0.011699864327308667,
+      "prediction": "this bird has a black crown as well as a white belly",
+      "references": [
+        "this bird has an orange bill and mostly grey plumage, with some white smattered along the belly, breast, and throat.",
+        "this is a grey bird with a white throat and a small pointy red beak.",
+        "the bird has a white and gray speckled belly and breast with a short orange bill."
+      ],
+      "reasons": [
+        "missed colours the references agree on"
+      ]
+    }
+  ]
+}
