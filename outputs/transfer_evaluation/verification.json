@@ -1,0 +1,20 @@
+[
+  {
+    "model": "transfer_resnet18_finetune",
+    "images": 5794,
+    "independent_metrics_match": true,
+    "confusion_matches": true
+  },
+  {
+    "model": "transfer_resnet18_frozen_3",
+    "images": 5794,
+    "independent_metrics_match": true,
+    "confusion_matches": true
+  },
+  {
+    "model": "transfer_resnet50_finetune_4",
+    "images": 5794,
+    "independent_metrics_match": true,
+    "confusion_matches": true
+  }
+]

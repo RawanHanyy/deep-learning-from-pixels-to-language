@@ -1,0 +1,1749 @@
+count,true_class,predicted_class
+11,Common Tern,Artic Tern
+10,Cape May Warbler,Prairie Warbler
+10,Horned Grebe,Eared Grebe
+10,Pelagic Cormorant,Brandt Cormorant
+9,American Crow,Common Raven
+9,Caspian Tern,Elegant Tern
+9,Elegant Tern,Caspian Tern
+9,Grasshopper Sparrow,Vesper Sparrow
+9,Loggerhead Shrike,Great Grey Shrike
+8,Western Wood Pewee,Olive sided Flycatcher
+7,Barn Swallow,Cliff Swallow
+7,Bohemian Waxwing,Cedar Waxwing
+7,Common Raven,Fish Crow
+7,Forsters Tern,Common Tern
+7,Long tailed Jaeger,Pomarine Jaeger
+7,Red cockaded Woodpecker,American Three toed Woodpecker
+7,Vesper Sparrow,Savannah Sparrow
+7,Western Gull,California Gull
+7,White necked Raven,Common Raven
+7,Winter Wren,House Wren
+6,Acadian Flycatcher,Least Flycatcher
+6,Acadian Flycatcher,Yellow bellied Flycatcher
+6,Blue Grosbeak,Indigo Bunting
+6,Blue winged Warbler,Prothonotary Warbler
+6,Chipping Sparrow,Tree Sparrow
+6,Northern Waterthrush,Louisiana Waterthrush
+6,Rufous Hummingbird,Ruby throated Hummingbird
+6,Vermilion Flycatcher,Scarlet Tanager
+6,Warbling Vireo,Red eyed Vireo
+6,Yellow billed Cuckoo,Black billed Cuckoo
+5,Anna Hummingbird,Rufous Hummingbird
+5,Artic Tern,Common Tern
+5,Black billed Cuckoo,Yellow billed Cuckoo
+5,Black footed Albatross,Sooty Albatross
+5,Blue Grosbeak,Lazuli Bunting
+5,Brandt Cormorant,Pelagic Cormorant
+5,Brewer Blackbird,Boat tailed Grackle
+5,Brewer Sparrow,Vesper Sparrow
+5,Bronzed Cowbird,American Crow
+5,California Gull,Ring billed Gull
+5,Chuck will Widow,Whip poor Will
+5,Common Raven,American Crow
+5,Forsters Tern,Least Tern
+5,Glaucous winged Gull,California Gull
+5,Great Grey Shrike,Loggerhead Shrike
+5,House Sparrow,Tree Sparrow
+5,Louisiana Waterthrush,Northern Waterthrush
+5,Nelson Sharp tailed Sparrow,Le Conte Sparrow
+5,Pine Warbler,Yellow throated Vireo
+5,Ring billed Gull,Herring Gull
+5,Sayornis,Western Wood Pewee
+5,Song Sparrow,Lincoln Sparrow
+5,Sooty Albatross,Black footed Albatross
+5,Warbling Vireo,Philadelphia Vireo
+4,Anna Hummingbird,Ruby throated Hummingbird
+4,Bank Swallow,Western Wood Pewee
+4,Belted Kingfisher,Ringed Kingfisher
+4,Blue winged Warbler,Yellow Warbler
+4,California Gull,Western Gull
+4,Carolina Wren,Winter Wren
+4,Common Tern,Forsters Tern
+4,Eared Grebe,Horned Grebe
+4,Eastern Towhee,Orchard Oriole
+4,Fish Crow,American Crow
+4,Fish Crow,Boat tailed Grackle
+4,Frigatebird,Long tailed Jaeger
+4,Glaucous winged Gull,Ring billed Gull
+4,Henslow Sparrow,Le Conte Sparrow
+4,Herring Gull,California Gull
+4,Le Conte Sparrow,Henslow Sparrow
+4,Least Flycatcher,Western Wood Pewee
+4,Mockingbird,Gray Kingbird
+4,Mourning Warbler,Nashville Warbler
+4,Northern Flicker,Red bellied Woodpecker
+4,Northern Waterthrush,Lincoln Sparrow
+4,Olive sided Flycatcher,Western Wood Pewee
+4,Pied billed Grebe,Eared Grebe
+4,Pigeon Guillemot,Pelagic Cormorant
+4,Red eyed Vireo,Warbling Vireo
+4,Ring billed Gull,Glaucous winged Gull
+4,Ruby throated Hummingbird,Anna Hummingbird
+4,Rusty Blackbird,Brewer Blackbird
+4,Scarlet Tanager,Summer Tanager
+4,Tree Sparrow,House Sparrow
+4,Vermilion Flycatcher,Cardinal
+4,White eyed Vireo,Yellow throated Vireo
+3,American Three toed Woodpecker,Red cockaded Woodpecker
+3,Baird Sparrow,Henslow Sparrow
+3,Baird Sparrow,Le Conte Sparrow
+3,Baltimore Oriole,Hooded Oriole
+3,Black Tern,Elegant Tern
+3,Blue headed Vireo,Red eyed Vireo
+3,Blue winged Warbler,Hooded Warbler
+3,Boat tailed Grackle,Brewer Blackbird
+3,Boat tailed Grackle,Common Raven
+3,Brown Thrasher,Ovenbird
+3,California Gull,Glaucous winged Gull
+3,Canada Warbler,Blue winged Warbler
+3,Canada Warbler,Kentucky Warbler
+3,Cardinal,Summer Tanager
+3,Caspian Tern,Artic Tern
+3,Caspian Tern,Common Tern
+3,Cerulean Warbler,Black throated Blue Warbler
+3,Cliff Swallow,Barn Swallow
+3,Common Yellowthroat,Yellow breasted Chat
+3,Elegant Tern,Least Tern
+3,Field Sparrow,Clay colored Sparrow
+3,Fish Crow,Common Raven
+3,Fish Crow,Red winged Blackbird
+3,Forsters Tern,Caspian Tern
+3,Forsters Tern,Elegant Tern
+3,Frigatebird,Pomarine Jaeger
+3,Glaucous winged Gull,Western Gull
+3,Golden winged Warbler,Hooded Warbler
+3,Green Kingfisher,Pied Kingfisher
+3,Henslow Sparrow,Song Sparrow
+3,Herring Gull,Slaty backed Gull
+3,Herring Gull,Western Gull
+3,Hooded Merganser,Gadwall
+3,Hooded Warbler,Wilson Warbler
+3,Indigo Bunting,Blue Grosbeak
+3,Laysan Albatross,California Gull
+3,Le Conte Sparrow,Field Sparrow
+3,Least Tern,Elegant Tern
+3,Least Tern,Forsters Tern
+3,Lincoln Sparrow,Vesper Sparrow
+3,Magnolia Warbler,Myrtle Warbler
+3,Mangrove Cuckoo,Yellow billed Cuckoo
+3,Mockingbird,Western Wood Pewee
+3,Mourning Warbler,Red eyed Vireo
+3,Myrtle Warbler,Least Flycatcher
+3,Nashville Warbler,Orange crowned Warbler
+3,Northern Fulmar,Black footed Albatross
+3,Northern Fulmar,Laysan Albatross
+3,Northern Fulmar,Sooty Albatross
+3,Orange crowned Warbler,Nashville Warbler
+3,Orange crowned Warbler,Tennessee Warbler
+3,Philadelphia Vireo,Blue headed Vireo
+3,Philadelphia Vireo,Warbling Vireo
+3,Pine Grosbeak,Purple Finch
+3,Pomarine Jaeger,Black footed Albatross
+3,Pomarine Jaeger,Long tailed Jaeger
+3,Pomarine Jaeger,Northern Fulmar
+3,Pomarine Jaeger,Sooty Albatross
+3,Prairie Warbler,Cape May Warbler
+3,Prairie Warbler,Yellow Warbler
+3,Purple Finch,Chipping Sparrow
+3,Red faced Cormorant,Crested Auklet
+3,Red headed Woodpecker,Red bellied Woodpecker
+3,Rhinoceros Auklet,Eared Grebe
+3,Sage Thrasher,Brown Thrasher
+3,Sage Thrasher,Vesper Sparrow
+3,Savannah Sparrow,American Pipit
+3,Savannah Sparrow,Henslow Sparrow
+3,Sayornis,Dark eyed Junco
+3,Seaside Sparrow,Nelson Sharp tailed Sparrow
+3,Shiny Cowbird,Brewer Blackbird
+3,Shiny Cowbird,Fish Crow
+3,Song Sparrow,Henslow Sparrow
+3,Summer Tanager,Cardinal
+3,Western Wood Pewee,Acadian Flycatcher
+3,Western Wood Pewee,Sayornis
+3,Whip poor Will,Chuck will Widow
+3,Yellow Warbler,Pine Warbler
+3,Yellow bellied Flycatcher,Least Flycatcher
+3,Yellow billed Cuckoo,Mangrove Cuckoo
+2,Acadian Flycatcher,Great Crested Flycatcher
+2,Acadian Flycatcher,Olive sided Flycatcher
+2,American Crow,Bronzed Cowbird
+2,American Crow,Fish Crow
+2,American Crow,Rusty Blackbird
+2,American Crow,Shiny Cowbird
+2,American Goldfinch,Prairie Warbler
+2,American Pipit,Fox Sparrow
+2,American Pipit,Louisiana Waterthrush
+2,American Pipit,Vesper Sparrow
+2,American Three toed Woodpecker,Black capped Vireo
+2,Anna Hummingbird,Olive sided Flycatcher
+2,Artic Tern,Elegant Tern
+2,Baird Sparrow,Brewer Sparrow
+2,Baird Sparrow,Vesper Sparrow
+2,Baltimore Oriole,Orchard Oriole
+2,Baltimore Oriole,Pine Warbler
+2,Bank Swallow,Cliff Swallow
+2,Barn Swallow,Eastern Towhee
+2,Bewick Wren,House Sparrow
+2,Bewick Wren,House Wren
+2,Bewick Wren,Marsh Wren
+2,Bewick Wren,Rock Wren
+2,Bewick Wren,Winter Wren
+2,Black Tern,Artic Tern
+2,Black billed Cuckoo,Warbling Vireo
+2,Black footed Albatross,Laysan Albatross
+2,Black footed Albatross,Long tailed Jaeger
+2,Black throated Sparrow,Black capped Vireo
+2,Black throated Sparrow,Loggerhead Shrike
+2,Blue headed Vireo,Nashville Warbler
+2,Blue headed Vireo,Philadelphia Vireo
+2,Blue headed Vireo,Warbling Vireo
+2,Blue winged Warbler,Canada Warbler
+2,Boat tailed Grackle,Cape Glossy Starling
+2,Boat tailed Grackle,Shiny Cowbird
+2,Bobolink,Scissor tailed Flycatcher
+2,Brandt Cormorant,Rhinoceros Auklet
+2,Brewer Blackbird,Bronzed Cowbird
+2,Brewer Blackbird,Rusty Blackbird
+2,Brewer Blackbird,Shiny Cowbird
+2,Brewer Sparrow,Lincoln Sparrow
+2,Bronzed Cowbird,Groove billed Ani
+2,Brown Pelican,Pelagic Cormorant
+2,California Gull,Clark Nutcracker
+2,California Gull,Herring Gull
+2,Canada Warbler,Nashville Warbler
+2,Cape May Warbler,Palm Warbler
+2,Cardinal,Vermilion Flycatcher
+2,Chestnut sided Warbler,Blue headed Vireo
+2,Chipping Sparrow,Western Wood Pewee
+2,Chipping Sparrow,White crowned Sparrow
+2,Clay colored Sparrow,American Pipit
+2,Clay colored Sparrow,Grasshopper Sparrow
+2,Clay colored Sparrow,Lincoln Sparrow
+2,Clay colored Sparrow,Vesper Sparrow
+2,Common Tern,Black Tern
+2,Common Tern,Long tailed Jaeger
+2,Common Yellowthroat,Blue winged Warbler
+2,Common Yellowthroat,Kentucky Warbler
+2,Downy Woodpecker,American Three toed Woodpecker
+2,Eastern Towhee,American Redstart
+2,Field Sparrow,Grasshopper Sparrow
+2,Fish Crow,Shiny Cowbird
+2,Florida Jay,Gray Catbird
+2,Forsters Tern,Ring billed Gull
+2,Fox Sparrow,Sage Thrasher
+2,Fox Sparrow,Vesper Sparrow
+2,Gadwall,Pacific Loon
+2,Glaucous winged Gull,Herring Gull
+2,Glaucous winged Gull,Red legged Kittiwake
+2,Golden winged Warbler,Cape May Warbler
+2,Grasshopper Sparrow,American Pipit
+2,Gray Kingbird,Black capped Vireo
+2,Gray Kingbird,Olive sided Flycatcher
+2,Gray crowned Rosy Finch,Dark eyed Junco
+2,Great Crested Flycatcher,House Wren
+2,Great Crested Flycatcher,Olive sided Flycatcher
+2,Great Crested Flycatcher,Tropical Kingbird
+2,Great Grey Shrike,White breasted Nuthatch
+2,Green Kingfisher,Ringed Kingfisher
+2,Heermann Gull,California Gull
+2,Henslow Sparrow,Baird Sparrow
+2,Henslow Sparrow,Grasshopper Sparrow
+2,Henslow Sparrow,Seaside Sparrow
+2,Herring Gull,Glaucous winged Gull
+2,Herring Gull,Red legged Kittiwake
+2,Herring Gull,White Pelican
+2,Hooded Warbler,Hooded Oriole
+2,Hooded Warbler,Kentucky Warbler
+2,Hooded Warbler,Yellow throated Vireo
+2,Horned Grebe,Pacific Loon
+2,Horned Lark,American Pipit
+2,House Sparrow,Field Sparrow
+2,House Wren,Bewick Wren
+2,House Wren,Carolina Wren
+2,House Wren,Winter Wren
+2,Kentucky Warbler,Common Yellowthroat
+2,Kentucky Warbler,Hooded Warbler
+2,Kentucky Warbler,Nashville Warbler
+2,Kentucky Warbler,Tropical Kingbird
+2,Laysan Albatross,Black footed Albatross
+2,Laysan Albatross,Red legged Kittiwake
+2,Laysan Albatross,Sooty Albatross
+2,Le Conte Sparrow,Lincoln Sparrow
+2,Least Flycatcher,Acadian Flycatcher
+2,Least Flycatcher,Brewer Sparrow
+2,Least Flycatcher,Great Crested Flycatcher
+2,Least Flycatcher,Sayornis
+2,Least Tern,White crowned Sparrow
+2,Lincoln Sparrow,Ovenbird
+2,Lincoln Sparrow,Song Sparrow
+2,Loggerhead Shrike,Clark Nutcracker
+2,Long tailed Jaeger,Black footed Albatross
+2,Magnolia Warbler,Common Yellowthroat
+2,Magnolia Warbler,Prairie Warbler
+2,Mangrove Cuckoo,Florida Jay
+2,Mangrove Cuckoo,Rhinoceros Auklet
+2,Marsh Wren,Carolina Wren
+2,Mockingbird,American Pipit
+2,Mockingbird,Clark Nutcracker
+2,Mockingbird,Least Flycatcher
+2,Mockingbird,Sage Thrasher
+2,Mourning Warbler,Blue winged Warbler
+2,Mourning Warbler,Common Yellowthroat
+2,Mourning Warbler,Orange crowned Warbler
+2,Myrtle Warbler,Pine Warbler
+2,Myrtle Warbler,White eyed Vireo
+2,Nashville Warbler,Canada Warbler
+2,Nashville Warbler,Pine Warbler
+2,Nelson Sharp tailed Sparrow,Red eyed Vireo
+2,Nelson Sharp tailed Sparrow,Seaside Sparrow
+2,Nighthawk,Whip poor Will
+2,Olive sided Flycatcher,Sayornis
+2,Orange crowned Warbler,Philadelphia Vireo
+2,Orange crowned Warbler,Warbling Vireo
+2,Orange crowned Warbler,Wilson Warbler
+2,Orchard Oriole,Baltimore Oriole
+2,Orchard Oriole,Eastern Towhee
+2,Ovenbird,Northern Waterthrush
+2,Pacific Loon,Pied billed Grebe
+2,Palm Warbler,Green tailed Towhee
+2,Palm Warbler,Wilson Warbler
+2,Palm Warbler,Yellow bellied Flycatcher
+2,Palm Warbler,Yellow throated Vireo
+2,Philadelphia Vireo,Nashville Warbler
+2,Philadelphia Vireo,Tropical Kingbird
+2,Philadelphia Vireo,Worm eating Warbler
+2,Pied billed Grebe,Pacific Loon
+2,Pine Grosbeak,Bohemian Waxwing
+2,Pine Warbler,Hooded Warbler
+2,Pine Warbler,Prairie Warbler
+2,Prairie Warbler,Blue winged Warbler
+2,Prairie Warbler,Wilson Warbler
+2,Prothonotary Warbler,Blue winged Warbler
+2,Prothonotary Warbler,Yellow throated Vireo
+2,Purple Finch,Field Sparrow
+2,Red breasted Merganser,Eared Grebe
+2,Red eyed Vireo,Black billed Cuckoo
+2,Red eyed Vireo,Black capped Vireo
+2,Red eyed Vireo,Philadelphia Vireo
+2,Red faced Cormorant,Brandt Cormorant
+2,Red legged Kittiwake,Ivory Gull
+2,Red legged Kittiwake,Ring billed Gull
+2,Red legged Kittiwake,Western Gull
+2,Red winged Blackbird,Groove billed Ani
+2,Ring billed Gull,Ivory Gull
+2,Rock Wren,Rusty Blackbird
+2,Ruby throated Hummingbird,Gray Kingbird
+2,Rusty Blackbird,Bronzed Cowbird
+2,Sage Thrasher,Rock Wren
+2,Sage Thrasher,Savannah Sparrow
+2,Savannah Sparrow,Grasshopper Sparrow
+2,Scarlet Tanager,Vermilion Flycatcher
+2,Scissor tailed Flycatcher,Gray Kingbird
+2,Scott Oriole,Hooded Oriole
+2,Shiny Cowbird,Boat tailed Grackle
+2,Shiny Cowbird,Bronzed Cowbird
+2,Shiny Cowbird,House Wren
+2,Song Sparrow,Brown Thrasher
+2,Song Sparrow,House Sparrow
+2,Song Sparrow,Savannah Sparrow
+2,Sooty Albatross,Northern Fulmar
+2,Summer Tanager,Scarlet Tanager
+2,Swainson Warbler,House Wren
+2,Tennessee Warbler,Orange crowned Warbler
+2,Tennessee Warbler,Philadelphia Vireo
+2,Tennessee Warbler,Red eyed Vireo
+2,Tennessee Warbler,Worm eating Warbler
+2,Tree Sparrow,Gray crowned Rosy Finch
+2,Tree Sparrow,Harris Sparrow
+2,Tropical Kingbird,Great Crested Flycatcher
+2,Vesper Sparrow,American Pipit
+2,Vesper Sparrow,Brewer Sparrow
+2,Warbling Vireo,Blue headed Vireo
+2,Western Grebe,Eared Grebe
+2,Western Gull,Glaucous winged Gull
+2,Western Gull,Red legged Kittiwake
+2,Western Gull,Slaty backed Gull
+2,Western Meadowlark,Canada Warbler
+2,Western Wood Pewee,Gray crowned Rosy Finch
+2,White breasted Kingfisher,Yellow billed Cuckoo
+2,White breasted Nuthatch,Chipping Sparrow
+2,White breasted Nuthatch,Great Grey Shrike
+2,White eyed Vireo,Acadian Flycatcher
+2,White eyed Vireo,Blue headed Vireo
+2,White eyed Vireo,Palm Warbler
+2,White eyed Vireo,Red eyed Vireo
+2,White necked Raven,American Crow
+2,White necked Raven,Fish Crow
+2,White throated Sparrow,House Sparrow
+2,White throated Sparrow,Tree Sparrow
+2,Wilson Warbler,Canada Warbler
+2,Wilson Warbler,Orange crowned Warbler
+2,Wilson Warbler,Prairie Warbler
+2,Wilson Warbler,Yellow Warbler
+2,Worm eating Warbler,Acadian Flycatcher
+2,Yellow Warbler,Prairie Warbler
+2,Yellow Warbler,Wilson Warbler
+2,Yellow bellied Flycatcher,Blue winged Warbler
+2,Yellow bellied Flycatcher,Palm Warbler
+2,Yellow bellied Flycatcher,Prairie Warbler
+2,Yellow breasted Chat,Canada Warbler
+2,Yellow breasted Chat,Hooded Oriole
+2,Yellow breasted Chat,White eyed Vireo
+2,Yellow throated Vireo,Kentucky Warbler
+2,Yellow throated Vireo,Philadelphia Vireo
+2,Yellow throated Vireo,Red eyed Vireo
+2,Yellow throated Vireo,White eyed Vireo
+2,Yellow throated Vireo,Yellow breasted Chat
+1,Acadian Flycatcher,Louisiana Waterthrush
+1,Acadian Flycatcher,Nashville Warbler
+1,Acadian Flycatcher,Tennessee Warbler
+1,Acadian Flycatcher,Western Wood Pewee
+1,American Crow,Bobolink
+1,American Crow,Groove billed Ani
+1,American Goldfinch,Blue winged Warbler
+1,American Goldfinch,Cape May Warbler
+1,American Goldfinch,European Goldfinch
+1,American Goldfinch,Hooded Warbler
+1,American Goldfinch,Prothonotary Warbler
+1,American Goldfinch,Yellow Warbler
+1,American Goldfinch,Yellow breasted Chat
+1,American Pipit,Acadian Flycatcher
+1,American Pipit,Brewer Sparrow
+1,American Pipit,Groove billed Ani
+1,American Pipit,Horned Lark
+1,American Pipit,House Sparrow
+1,American Pipit,House Wren
+1,American Pipit,Mockingbird
+1,American Pipit,Palm Warbler
+1,American Pipit,Sage Thrasher
+1,American Pipit,Western Wood Pewee
+1,American Pipit,White crowned Sparrow
+1,American Redstart,Bay breasted Warbler
+1,American Redstart,Canada Warbler
+1,American Redstart,Eastern Towhee
+1,American Redstart,Hooded Oriole
+1,American Redstart,Scott Oriole
+1,American Redstart,Warbling Vireo
+1,American Redstart,Yellow throated Vireo
+1,American Three toed Woodpecker,Brown Creeper
+1,American Three toed Woodpecker,Geococcyx
+1,American Three toed Woodpecker,Groove billed Ani
+1,American Three toed Woodpecker,Whip poor Will
+1,Anna Hummingbird,Green Violetear
+1,Anna Hummingbird,Least Flycatcher
+1,Anna Hummingbird,Mangrove Cuckoo
+1,Anna Hummingbird,Purple Finch
+1,Artic Tern,Dark eyed Junco
+1,Artic Tern,Herring Gull
+1,Artic Tern,Red legged Kittiwake
+1,Baird Sparrow,Grasshopper Sparrow
+1,Baltimore Oriole,Blue winged Warbler
+1,Baltimore Oriole,Evening Grosbeak
+1,Baltimore Oriole,Yellow breasted Chat
+1,Baltimore Oriole,Yellow throated Vireo
+1,Bank Swallow,Black Tern
+1,Bank Swallow,Cerulean Warbler
+1,Bank Swallow,Clark Nutcracker
+1,Bank Swallow,House Sparrow
+1,Bank Swallow,Mockingbird
+1,Bank Swallow,Orchard Oriole
+1,Bank Swallow,Ovenbird
+1,Bank Swallow,Red breasted Merganser
+1,Bank Swallow,Rusty Blackbird
+1,Bank Swallow,Sayornis
+1,Bank Swallow,Warbling Vireo
+1,Barn Swallow,Bay breasted Warbler
+1,Barn Swallow,Black Tern
+1,Barn Swallow,Blue Grosbeak
+1,Barn Swallow,Fish Crow
+1,Barn Swallow,Great Crested Flycatcher
+1,Barn Swallow,Scissor tailed Flycatcher
+1,Bay breasted Warbler,Black billed Cuckoo
+1,Bay breasted Warbler,Cape May Warbler
+1,Bay breasted Warbler,Common Yellowthroat
+1,Bay breasted Warbler,Eastern Towhee
+1,Bay breasted Warbler,Grasshopper Sparrow
+1,Bay breasted Warbler,Green Kingfisher
+1,Bay breasted Warbler,Henslow Sparrow
+1,Bay breasted Warbler,House Wren
+1,Bay breasted Warbler,Philadelphia Vireo
+1,Bay breasted Warbler,Tennessee Warbler
+1,Belted Kingfisher,American Redstart
+1,Belted Kingfisher,Cliff Swallow
+1,Belted Kingfisher,Downy Woodpecker
+1,Belted Kingfisher,Eastern Towhee
+1,Belted Kingfisher,Gray Kingbird
+1,Belted Kingfisher,Green Kingfisher
+1,Belted Kingfisher,Pied Kingfisher
+1,Belted Kingfisher,Pomarine Jaeger
+1,Belted Kingfisher,Red legged Kittiwake
+1,Belted Kingfisher,White necked Raven
+1,Bewick Wren,Baird Sparrow
+1,Bewick Wren,Black footed Albatross
+1,Bewick Wren,Brown Creeper
+1,Bewick Wren,Brown Thrasher
+1,Bewick Wren,Carolina Wren
+1,Bewick Wren,Cedar Waxwing
+1,Bewick Wren,Clay colored Sparrow
+1,Bewick Wren,Dark eyed Junco
+1,Bewick Wren,Green tailed Towhee
+1,Bewick Wren,Louisiana Waterthrush
+1,Bewick Wren,Mangrove Cuckoo
+1,Black Tern,American Crow
+1,Black Tern,Black throated Sparrow
+1,Black Tern,Florida Jay
+1,Black Tern,Forsters Tern
+1,Black Tern,Gray Catbird
+1,Black Tern,Horned Lark
+1,Black Tern,Ivory Gull
+1,Black Tern,Laysan Albatross
+1,Black Tern,Least Tern
+1,Black Tern,Long tailed Jaeger
+1,Black Tern,Mockingbird
+1,Black Tern,Northern Fulmar
+1,Black Tern,Pigeon Guillemot
+1,Black Tern,Ring billed Gull
+1,Black Tern,Shiny Cowbird
+1,Black Tern,Slaty backed Gull
+1,Black Tern,Sooty Albatross
+1,Black and white Warbler,Brown Creeper
+1,Black and white Warbler,Cerulean Warbler
+1,Black and white Warbler,Chestnut sided Warbler
+1,Black and white Warbler,Florida Jay
+1,Black and white Warbler,Myrtle Warbler
+1,Black and white Warbler,Western Wood Pewee
+1,Black billed Cuckoo,Brown Thrasher
+1,Black billed Cuckoo,Great Crested Flycatcher
+1,Black billed Cuckoo,Philadelphia Vireo
+1,Black billed Cuckoo,Red eyed Vireo
+1,Black billed Cuckoo,Swainson Warbler
+1,Black billed Cuckoo,Tree Sparrow
+1,Black capped Vireo,Blue headed Vireo
+1,Black capped Vireo,Bronzed Cowbird
+1,Black capped Vireo,Cliff Swallow
+1,Black footed Albatross,Brandt Cormorant
+1,Black throated Blue Warbler,Belted Kingfisher
+1,Black throated Blue Warbler,Bobolink
+1,Black throated Blue Warbler,Cerulean Warbler
+1,Black throated Blue Warbler,Loggerhead Shrike
+1,Black throated Blue Warbler,Tree Swallow
+1,Black throated Sparrow,Bank Swallow
+1,Black throated Sparrow,Bewick Wren
+1,Black throated Sparrow,Black throated Blue Warbler
+1,Black throated Sparrow,Clark Nutcracker
+1,Black throated Sparrow,Great Crested Flycatcher
+1,Black throated Sparrow,Great Grey Shrike
+1,Black throated Sparrow,Sayornis
+1,Black throated Sparrow,Tree Swallow
+1,Blue Grosbeak,Black throated Blue Warbler
+1,Blue Grosbeak,Fish Crow
+1,Blue Grosbeak,Painted Bunting
+1,Blue Grosbeak,Yellow billed Cuckoo
+1,Blue Jay,Belted Kingfisher
+1,Blue Jay,Boat tailed Grackle
+1,Blue Jay,Cliff Swallow
+1,Blue Jay,Florida Jay
+1,Blue Jay,Great Crested Flycatcher
+1,Blue Jay,Lazuli Bunting
+1,Blue headed Vireo,Black billed Cuckoo
+1,Blue headed Vireo,Black capped Vireo
+1,Blue headed Vireo,Black throated Blue Warbler
+1,Blue headed Vireo,Clay colored Sparrow
+1,Blue headed Vireo,Common Yellowthroat
+1,Blue headed Vireo,Harris Sparrow
+1,Blue headed Vireo,Least Flycatcher
+1,Blue headed Vireo,Pileated Woodpecker
+1,Blue headed Vireo,Prairie Warbler
+1,Blue headed Vireo,Swainson Warbler
+1,Blue headed Vireo,Tennessee Warbler
+1,Blue headed Vireo,Yellow breasted Chat
+1,Blue winged Warbler,American Goldfinch
+1,Blue winged Warbler,Blue headed Vireo
+1,Blue winged Warbler,Great Crested Flycatcher
+1,Blue winged Warbler,Pine Warbler
+1,Blue winged Warbler,Wilson Warbler
+1,Boat tailed Grackle,Barn Swallow
+1,Boat tailed Grackle,Brandt Cormorant
+1,Boat tailed Grackle,Bronzed Cowbird
+1,Boat tailed Grackle,Cedar Waxwing
+1,Boat tailed Grackle,Great Crested Flycatcher
+1,Boat tailed Grackle,Least Tern
+1,Boat tailed Grackle,Marsh Wren
+1,Boat tailed Grackle,Orange crowned Warbler
+1,Boat tailed Grackle,Rock Wren
+1,Bobolink,American Redstart
+1,Bobolink,American Three toed Woodpecker
+1,Bobolink,Bank Swallow
+1,Bobolink,Belted Kingfisher
+1,Bobolink,Brewer Blackbird
+1,Bobolink,Loggerhead Shrike
+1,Bobolink,Orchard Oriole
+1,Bobolink,Philadelphia Vireo
+1,Bobolink,Pied Kingfisher
+1,Bobolink,Sayornis
+1,Bobolink,Seaside Sparrow
+1,Bohemian Waxwing,Florida Jay
+1,Bohemian Waxwing,Golden winged Warbler
+1,Bohemian Waxwing,Pine Grosbeak
+1,Bohemian Waxwing,Ruby throated Hummingbird
+1,Bohemian Waxwing,White crowned Sparrow
+1,Brandt Cormorant,Black footed Albatross
+1,Brandt Cormorant,Brown Pelican
+1,Brandt Cormorant,Groove billed Ani
+1,Brandt Cormorant,Northern Fulmar
+1,Brandt Cormorant,Red faced Cormorant
+1,Brandt Cormorant,Western Grebe
+1,Brandt Cormorant,Yellow headed Blackbird
+1,Brewer Blackbird,American Crow
+1,Brewer Blackbird,American Pipit
+1,Brewer Blackbird,Black Tern
+1,Brewer Blackbird,Blue Grosbeak
+1,Brewer Blackbird,Cape Glossy Starling
+1,Brewer Blackbird,Fish Crow
+1,Brewer Blackbird,Gray Catbird
+1,Brewer Blackbird,Indigo Bunting
+1,Brewer Blackbird,Pigeon Guillemot
+1,Brewer Blackbird,Sage Thrasher
+1,Brewer Sparrow,Acadian Flycatcher
+1,Brewer Sparrow,American Pipit
+1,Brewer Sparrow,Baird Sparrow
+1,Brewer Sparrow,Chipping Sparrow
+1,Brewer Sparrow,Gray crowned Rosy Finch
+1,Brewer Sparrow,Louisiana Waterthrush
+1,Brewer Sparrow,Marsh Wren
+1,Brewer Sparrow,Olive sided Flycatcher
+1,Brewer Sparrow,Spotted Catbird
+1,Bronzed Cowbird,Black Tern
+1,Bronzed Cowbird,Boat tailed Grackle
+1,Bronzed Cowbird,Bobolink
+1,Bronzed Cowbird,Brewer Blackbird
+1,Bronzed Cowbird,Common Raven
+1,Bronzed Cowbird,Dark eyed Junco
+1,Bronzed Cowbird,Red winged Blackbird
+1,Bronzed Cowbird,Shiny Cowbird
+1,Brown Creeper,Cactus Wren
+1,Brown Creeper,Louisiana Waterthrush
+1,Brown Creeper,Red cockaded Woodpecker
+1,Brown Creeper,Rock Wren
+1,Brown Pelican,Black footed Albatross
+1,Brown Pelican,Fish Crow
+1,Brown Pelican,Pomarine Jaeger
+1,Brown Pelican,White Pelican
+1,Brown Thrasher,Carolina Wren
+1,Brown Thrasher,Eastern Towhee
+1,Brown Thrasher,Grasshopper Sparrow
+1,Brown Thrasher,Great Crested Flycatcher
+1,Brown Thrasher,Henslow Sparrow
+1,Brown Thrasher,Northern Flicker
+1,Brown Thrasher,Sage Thrasher
+1,Brown Thrasher,Swainson Warbler
+1,Brown Thrasher,Winter Wren
+1,Cactus Wren,Anna Hummingbird
+1,Cactus Wren,Belted Kingfisher
+1,Cactus Wren,Brown Thrasher
+1,Cactus Wren,Chuck will Widow
+1,Cactus Wren,Geococcyx
+1,Cactus Wren,Great Crested Flycatcher
+1,Cactus Wren,Lincoln Sparrow
+1,Cactus Wren,Northern Flicker
+1,Cactus Wren,Sage Thrasher
+1,Cactus Wren,Slaty backed Gull
+1,Cactus Wren,Song Sparrow
+1,Cactus Wren,Spotted Catbird
+1,California Gull,Harris Sparrow
+1,California Gull,Ivory Gull
+1,California Gull,Laysan Albatross
+1,Canada Warbler,American Redstart
+1,Canada Warbler,Cerulean Warbler
+1,Canada Warbler,Great Crested Flycatcher
+1,Canada Warbler,Hooded Oriole
+1,Canada Warbler,Magnolia Warbler
+1,Canada Warbler,Mourning Warbler
+1,Canada Warbler,Orange crowned Warbler
+1,Canada Warbler,Scott Oriole
+1,Canada Warbler,Tennessee Warbler
+1,Canada Warbler,Yellow breasted Chat
+1,Canada Warbler,Yellow throated Vireo
+1,Cape Glossy Starling,Green Violetear
+1,Cape Glossy Starling,Hooded Oriole
+1,Cape Glossy Starling,White breasted Kingfisher
+1,Cape May Warbler,Bay breasted Warbler
+1,Cape May Warbler,Blue winged Warbler
+1,Cape May Warbler,Chuck will Widow
+1,Cape May Warbler,Evening Grosbeak
+1,Cape May Warbler,Orange crowned Warbler
+1,Cape May Warbler,Yellow Warbler
+1,Cardinal,Field Sparrow
+1,Cardinal,Purple Finch
+1,Cardinal,Rufous Hummingbird
+1,Carolina Wren,Bewick Wren
+1,Carolina Wren,Brown Thrasher
+1,Carolina Wren,Field Sparrow
+1,Carolina Wren,House Sparrow
+1,Carolina Wren,House Wren
+1,Carolina Wren,Marsh Wren
+1,Carolina Wren,Orchard Oriole
+1,Carolina Wren,Rusty Blackbird
+1,Carolina Wren,Sage Thrasher
+1,Carolina Wren,Tree Sparrow
+1,Caspian Tern,Forsters Tern
+1,Caspian Tern,Red legged Kittiwake
+1,Caspian Tern,Western Gull
+1,Cedar Waxwing,Bohemian Waxwing
+1,Cedar Waxwing,European Goldfinch
+1,Cedar Waxwing,Great Grey Shrike
+1,Cedar Waxwing,Hooded Oriole
+1,Cedar Waxwing,Horned Lark
+1,Cedar Waxwing,Warbling Vireo
+1,Cedar Waxwing,White crowned Sparrow
+1,Cerulean Warbler,Acadian Flycatcher
+1,Cerulean Warbler,Blue Jay
+1,Cerulean Warbler,Dark eyed Junco
+1,Cerulean Warbler,Gray Catbird
+1,Cerulean Warbler,Warbling Vireo
+1,Chestnut sided Warbler,Bay breasted Warbler
+1,Chestnut sided Warbler,Black and white Warbler
+1,Chestnut sided Warbler,Cape May Warbler
+1,Chestnut sided Warbler,Cerulean Warbler
+1,Chestnut sided Warbler,Cliff Swallow
+1,Chestnut sided Warbler,European Goldfinch
+1,Chestnut sided Warbler,Golden winged Warbler
+1,Chestnut sided Warbler,Olive sided Flycatcher
+1,Chestnut sided Warbler,Ovenbird
+1,Chestnut sided Warbler,Philadelphia Vireo
+1,Chestnut sided Warbler,Prairie Warbler
+1,Chestnut sided Warbler,Swainson Warbler
+1,Chestnut sided Warbler,Vesper Sparrow
+1,Chipping Sparrow,American Crow
+1,Chipping Sparrow,Black throated Sparrow
+1,Chipping Sparrow,Brewer Sparrow
+1,Chipping Sparrow,Brown Thrasher
+1,Chipping Sparrow,Clay colored Sparrow
+1,Chipping Sparrow,Field Sparrow
+1,Chipping Sparrow,Florida Jay
+1,Chipping Sparrow,Green tailed Towhee
+1,Chipping Sparrow,Horned Lark
+1,Chipping Sparrow,House Sparrow
+1,Chipping Sparrow,Lazuli Bunting
+1,Chipping Sparrow,Least Flycatcher
+1,Chipping Sparrow,Nelson Sharp tailed Sparrow
+1,Chipping Sparrow,Savannah Sparrow
+1,Chipping Sparrow,White throated Sparrow
+1,Chuck will Widow,Louisiana Waterthrush
+1,Chuck will Widow,Northern Waterthrush
+1,Chuck will Widow,Pied billed Grebe
+1,Chuck will Widow,Winter Wren
+1,Clark Nutcracker,Gray Kingbird
+1,Clark Nutcracker,Great Grey Shrike
+1,Clark Nutcracker,Green tailed Towhee
+1,Clark Nutcracker,Sayornis
+1,Clay colored Sparrow,Baird Sparrow
+1,Clay colored Sparrow,Black and white Warbler
+1,Clay colored Sparrow,Brewer Sparrow
+1,Clay colored Sparrow,Chestnut sided Warbler
+1,Clay colored Sparrow,Chipping Sparrow
+1,Clay colored Sparrow,Field Sparrow
+1,Clay colored Sparrow,Green tailed Towhee
+1,Clay colored Sparrow,Henslow Sparrow
+1,Clay colored Sparrow,Louisiana Waterthrush
+1,Clay colored Sparrow,Nelson Sharp tailed Sparrow
+1,Clay colored Sparrow,Ovenbird
+1,Clay colored Sparrow,White crowned Sparrow
+1,Clay colored Sparrow,White throated Sparrow
+1,Cliff Swallow,Bank Swallow
+1,Cliff Swallow,Crested Auklet
+1,Cliff Swallow,Dark eyed Junco
+1,Cliff Swallow,Green tailed Towhee
+1,Cliff Swallow,Horned Lark
+1,Cliff Swallow,Pacific Loon
+1,Cliff Swallow,Red faced Cormorant
+1,Cliff Swallow,Ruby throated Hummingbird
+1,Cliff Swallow,Rufous Hummingbird
+1,Cliff Swallow,White necked Raven
+1,Common Raven,American Three toed Woodpecker
+1,Common Raven,Brandt Cormorant
+1,Common Raven,Brewer Blackbird
+1,Common Raven,Gray Catbird
+1,Common Raven,Green Kingfisher
+1,Common Raven,Groove billed Ani
+1,Common Raven,Horned Puffin
+1,Common Tern,Elegant Tern
+1,Common Tern,Herring Gull
+1,Common Tern,Laysan Albatross
+1,Common Tern,Least Tern
+1,Common Tern,Red legged Kittiwake
+1,Common Yellowthroat,Black billed Cuckoo
+1,Common Yellowthroat,Evening Grosbeak
+1,Common Yellowthroat,Golden winged Warbler
+1,Common Yellowthroat,Nashville Warbler
+1,Common Yellowthroat,Palm Warbler
+1,Common Yellowthroat,Tropical Kingbird
+1,Crested Auklet,Black capped Vireo
+1,Crested Auklet,Pelagic Cormorant
+1,Crested Auklet,Red faced Cormorant
+1,Dark eyed Junco,Black throated Blue Warbler
+1,Dark eyed Junco,Olive sided Flycatcher
+1,Dark eyed Junco,Scissor tailed Flycatcher
+1,Downy Woodpecker,Black and white Warbler
+1,Downy Woodpecker,Black throated Sparrow
+1,Downy Woodpecker,Brown Creeper
+1,Downy Woodpecker,Cerulean Warbler
+1,Downy Woodpecker,Northern Fulmar
+1,Downy Woodpecker,Pileated Woodpecker
+1,Downy Woodpecker,Red cockaded Woodpecker
+1,Eared Grebe,Pacific Loon
+1,Eastern Towhee,Bay breasted Warbler
+1,Eastern Towhee,Harris Sparrow
+1,Eastern Towhee,Nelson Sharp tailed Sparrow
+1,Eastern Towhee,Pileated Woodpecker
+1,Eastern Towhee,Red winged Blackbird
+1,Eastern Towhee,Scissor tailed Flycatcher
+1,Elegant Tern,California Gull
+1,Elegant Tern,Glaucous winged Gull
+1,Elegant Tern,Herring Gull
+1,Elegant Tern,White Pelican
+1,European Goldfinch,Great Crested Flycatcher
+1,European Goldfinch,Red bellied Woodpecker
+1,Evening Grosbeak,American Goldfinch
+1,Evening Grosbeak,Field Sparrow
+1,Evening Grosbeak,Great Crested Flycatcher
+1,Evening Grosbeak,Hooded Warbler
+1,Evening Grosbeak,Kentucky Warbler
+1,Evening Grosbeak,White breasted Nuthatch
+1,Field Sparrow,American Pipit
+1,Field Sparrow,Black and white Warbler
+1,Field Sparrow,Brewer Sparrow
+1,Field Sparrow,Brown Thrasher
+1,Field Sparrow,Green tailed Towhee
+1,Field Sparrow,Harris Sparrow
+1,Field Sparrow,Marsh Wren
+1,Field Sparrow,Pine Grosbeak
+1,Field Sparrow,Savannah Sparrow
+1,Field Sparrow,Song Sparrow
+1,Field Sparrow,Tree Sparrow
+1,Field Sparrow,White throated Sparrow
+1,Fish Crow,Bank Swallow
+1,Fish Crow,Bobolink
+1,Fish Crow,Brewer Blackbird
+1,Fish Crow,Bronzed Cowbird
+1,Fish Crow,Dark eyed Junco
+1,Fish Crow,Gray Kingbird
+1,Fish Crow,Groove billed Ani
+1,Fish Crow,White necked Raven
+1,Florida Jay,Blue Jay
+1,Florida Jay,Clark Nutcracker
+1,Florida Jay,Scissor tailed Flycatcher
+1,Forsters Tern,Long tailed Jaeger
+1,Forsters Tern,Sooty Albatross
+1,Fox Sparrow,Bewick Wren
+1,Fox Sparrow,Eastern Towhee
+1,Fox Sparrow,Groove billed Ani
+1,Fox Sparrow,Le Conte Sparrow
+1,Fox Sparrow,Least Auklet
+1,Fox Sparrow,Nighthawk
+1,Fox Sparrow,Tree Sparrow
+1,Fox Sparrow,White throated Sparrow
+1,Fox Sparrow,Winter Wren
+1,Fox Sparrow,Yellow bellied Flycatcher
+1,Frigatebird,Bobolink
+1,Frigatebird,Brown Pelican
+1,Frigatebird,Laysan Albatross
+1,Frigatebird,Mallard
+1,Frigatebird,Western Grebe
+1,Gadwall,Black Tern
+1,Gadwall,Brown Pelican
+1,Gadwall,Long tailed Jaeger
+1,Gadwall,Mallard
+1,Gadwall,Ring billed Gull
+1,Geococcyx,Scott Oriole
+1,Geococcyx,Whip poor Will
+1,Glaucous winged Gull,Clark Nutcracker
+1,Glaucous winged Gull,Common Tern
+1,Glaucous winged Gull,Forsters Tern
+1,Glaucous winged Gull,Northern Fulmar
+1,Golden winged Warbler,American Goldfinch
+1,Golden winged Warbler,Black billed Cuckoo
+1,Golden winged Warbler,Black capped Vireo
+1,Golden winged Warbler,Blue headed Vireo
+1,Golden winged Warbler,Bohemian Waxwing
+1,Golden winged Warbler,Common Yellowthroat
+1,Golden winged Warbler,Myrtle Warbler
+1,Golden winged Warbler,Shiny Cowbird
+1,Grasshopper Sparrow,Baird Sparrow
+1,Grasshopper Sparrow,Field Sparrow
+1,Grasshopper Sparrow,Harris Sparrow
+1,Grasshopper Sparrow,Henslow Sparrow
+1,Grasshopper Sparrow,Lazuli Bunting
+1,Grasshopper Sparrow,Lincoln Sparrow
+1,Grasshopper Sparrow,Nelson Sharp tailed Sparrow
+1,Grasshopper Sparrow,Olive sided Flycatcher
+1,Grasshopper Sparrow,Ovenbird
+1,Grasshopper Sparrow,Savannah Sparrow
+1,Gray Catbird,Black Tern
+1,Gray Catbird,Black throated Blue Warbler
+1,Gray Catbird,Blue Grosbeak
+1,Gray Catbird,Brewer Blackbird
+1,Gray Catbird,Least Flycatcher
+1,Gray Catbird,Palm Warbler
+1,Gray Catbird,Sayornis
+1,Gray Kingbird,Cedar Waxwing
+1,Gray Kingbird,Cerulean Warbler
+1,Gray Kingbird,Florida Jay
+1,Gray Kingbird,Gray Catbird
+1,Gray Kingbird,Gray crowned Rosy Finch
+1,Gray Kingbird,Loggerhead Shrike
+1,Gray Kingbird,Mangrove Cuckoo
+1,Gray Kingbird,Mockingbird
+1,Gray Kingbird,Rock Wren
+1,Gray Kingbird,Sayornis
+1,Gray Kingbird,Tropical Kingbird
+1,Gray Kingbird,Western Wood Pewee
+1,Gray crowned Rosy Finch,American Pipit
+1,Gray crowned Rosy Finch,Bewick Wren
+1,Gray crowned Rosy Finch,Brown Thrasher
+1,Gray crowned Rosy Finch,Chipping Sparrow
+1,Gray crowned Rosy Finch,Fox Sparrow
+1,Gray crowned Rosy Finch,Gadwall
+1,Gray crowned Rosy Finch,Harris Sparrow
+1,Gray crowned Rosy Finch,Horned Lark
+1,Gray crowned Rosy Finch,Northern Waterthrush
+1,Gray crowned Rosy Finch,Orchard Oriole
+1,Gray crowned Rosy Finch,Tree Sparrow
+1,Great Crested Flycatcher,Acadian Flycatcher
+1,Great Crested Flycatcher,Black billed Cuckoo
+1,Great Crested Flycatcher,Black throated Blue Warbler
+1,Great Crested Flycatcher,Cliff Swallow
+1,Great Crested Flycatcher,Dark eyed Junco
+1,Great Crested Flycatcher,Kentucky Warbler
+1,Great Crested Flycatcher,Philadelphia Vireo
+1,Great Crested Flycatcher,Red eyed Vireo
+1,Great Crested Flycatcher,Yellow bellied Flycatcher
+1,Great Crested Flycatcher,Yellow billed Cuckoo
+1,Great Crested Flycatcher,Yellow throated Vireo
+1,Great Grey Shrike,Artic Tern
+1,Great Grey Shrike,Barn Swallow
+1,Great Grey Shrike,Black capped Vireo
+1,Great Grey Shrike,Clark Nutcracker
+1,Great Grey Shrike,Gray Kingbird
+1,Great Grey Shrike,Olive sided Flycatcher
+1,Great Grey Shrike,Scissor tailed Flycatcher
+1,Great Grey Shrike,Tree Swallow
+1,Green Jay,Indigo Bunting
+1,Green Kingfisher,American Redstart
+1,Green Kingfisher,Anna Hummingbird
+1,Green Kingfisher,Belted Kingfisher
+1,Green Kingfisher,Black throated Blue Warbler
+1,Green Kingfisher,Eastern Towhee
+1,Green Kingfisher,Florida Jay
+1,Green Kingfisher,Groove billed Ani
+1,Green Kingfisher,Hooded Oriole
+1,Green Kingfisher,Lazuli Bunting
+1,Green Violetear,Cape Glossy Starling
+1,Green Violetear,Painted Bunting
+1,Green Violetear,Ruby throated Hummingbird
+1,Green Violetear,Spotted Catbird
+1,Green tailed Towhee,Blue headed Vireo
+1,Green tailed Towhee,Chestnut sided Warbler
+1,Green tailed Towhee,Green Violetear
+1,Green tailed Towhee,Orange crowned Warbler
+1,Green tailed Towhee,Yellow billed Cuckoo
+1,Groove billed Ani,Common Raven
+1,Groove billed Ani,Fish Crow
+1,Groove billed Ani,Gray Kingbird
+1,Groove billed Ani,Green Kingfisher
+1,Groove billed Ani,Lincoln Sparrow
+1,Groove billed Ani,Pied billed Grebe
+1,Harris Sparrow,Belted Kingfisher
+1,Harris Sparrow,Black and white Warbler
+1,Harris Sparrow,Bohemian Waxwing
+1,Harris Sparrow,Brewer Sparrow
+1,Harris Sparrow,Geococcyx
+1,Harris Sparrow,Grasshopper Sparrow
+1,Harris Sparrow,Lincoln Sparrow
+1,Harris Sparrow,Northern Waterthrush
+1,Harris Sparrow,Pine Grosbeak
+1,Harris Sparrow,Yellow billed Cuckoo
+1,Heermann Gull,Elegant Tern
+1,Heermann Gull,Pomarine Jaeger
+1,Heermann Gull,Sayornis
+1,Henslow Sparrow,Brewer Sparrow
+1,Henslow Sparrow,Brown Thrasher
+1,Henslow Sparrow,Clay colored Sparrow
+1,Henslow Sparrow,Lincoln Sparrow
+1,Henslow Sparrow,Vesper Sparrow
+1,Herring Gull,Black Tern
+1,Herring Gull,Laysan Albatross
+1,Herring Gull,Nighthawk
+1,Herring Gull,Ring billed Gull
+1,Herring Gull,Sayornis
+1,Hooded Merganser,Bewick Wren
+1,Hooded Merganser,Crested Auklet
+1,Hooded Merganser,Red breasted Merganser
+1,Hooded Merganser,Winter Wren
+1,Hooded Oriole,American Goldfinch
+1,Hooded Oriole,Baltimore Oriole
+1,Hooded Oriole,Blue winged Warbler
+1,Hooded Oriole,Bronzed Cowbird
+1,Hooded Oriole,Cape May Warbler
+1,Hooded Oriole,Evening Grosbeak
+1,Hooded Oriole,Green Jay
+1,Hooded Oriole,Hooded Warbler
+1,Hooded Oriole,Summer Tanager
+1,Hooded Oriole,Tropical Kingbird
+1,Hooded Oriole,Whip poor Will
+1,Hooded Oriole,Yellow breasted Chat
+1,Hooded Oriole,Yellow headed Blackbird
+1,Hooded Warbler,American Goldfinch
+1,Hooded Warbler,Blue winged Warbler
+1,Hooded Warbler,Golden winged Warbler
+1,Hooded Warbler,Mourning Warbler
+1,Hooded Warbler,Nashville Warbler
+1,Hooded Warbler,Prairie Warbler
+1,Hooded Warbler,Red eyed Vireo
+1,Horned Grebe,Gadwall
+1,Horned Grebe,White breasted Nuthatch
+1,Horned Lark,Mockingbird
+1,Horned Lark,Tree Swallow
+1,Horned Lark,White throated Sparrow
+1,Horned Puffin,Eared Grebe
+1,Horned Puffin,Hooded Merganser
+1,Horned Puffin,Long tailed Jaeger
+1,Horned Puffin,Pigeon Guillemot
+1,Horned Puffin,Red breasted Merganser
+1,House Sparrow,Black throated Sparrow
+1,House Sparrow,Brewer Sparrow
+1,House Sparrow,Chipping Sparrow
+1,House Sparrow,Cliff Swallow
+1,House Sparrow,Florida Jay
+1,House Sparrow,Grasshopper Sparrow
+1,House Sparrow,Green tailed Towhee
+1,House Sparrow,Harris Sparrow
+1,House Sparrow,Lincoln Sparrow
+1,House Sparrow,Mockingbird
+1,House Sparrow,Nelson Sharp tailed Sparrow
+1,House Sparrow,Orchard Oriole
+1,House Sparrow,Pine Grosbeak
+1,House Sparrow,Sayornis
+1,House Sparrow,Song Sparrow
+1,House Sparrow,Vesper Sparrow
+1,House Wren,Brown Thrasher
+1,House Wren,Eastern Towhee
+1,House Wren,Gray Kingbird
+1,House Wren,Marsh Wren
+1,House Wren,Mockingbird
+1,House Wren,Rock Wren
+1,House Wren,Swainson Warbler
+1,House Wren,Warbling Vireo
+1,House Wren,Western Wood Pewee
+1,Indigo Bunting,Green Jay
+1,Ivory Gull,California Gull
+1,Ivory Gull,Sooty Albatross
+1,Kentucky Warbler,Black billed Cuckoo
+1,Kentucky Warbler,Canada Warbler
+1,Kentucky Warbler,Mourning Warbler
+1,Kentucky Warbler,Philadelphia Vireo
+1,Kentucky Warbler,Prairie Warbler
+1,Kentucky Warbler,Scott Oriole
+1,Kentucky Warbler,Worm eating Warbler
+1,Kentucky Warbler,Yellow breasted Chat
+1,Laysan Albatross,Cactus Wren
+1,Laysan Albatross,Glaucous winged Gull
+1,Laysan Albatross,Long tailed Jaeger
+1,Laysan Albatross,Red breasted Merganser
+1,Laysan Albatross,Slaty backed Gull
+1,Laysan Albatross,Western Gull
+1,Laysan Albatross,White Pelican
+1,Lazuli Bunting,Baltimore Oriole
+1,Lazuli Bunting,Blue Jay
+1,Lazuli Bunting,Cape May Warbler
+1,Lazuli Bunting,European Goldfinch
+1,Lazuli Bunting,Florida Jay
+1,Lazuli Bunting,Indigo Bunting
+1,Lazuli Bunting,Myrtle Warbler
+1,Le Conte Sparrow,American Pipit
+1,Le Conte Sparrow,Black and white Warbler
+1,Le Conte Sparrow,Chipping Sparrow
+1,Le Conte Sparrow,Clay colored Sparrow
+1,Le Conte Sparrow,Cliff Swallow
+1,Le Conte Sparrow,Grasshopper Sparrow
+1,Le Conte Sparrow,Lazuli Bunting
+1,Le Conte Sparrow,Nelson Sharp tailed Sparrow
+1,Le Conte Sparrow,Tree Sparrow
+1,Least Auklet,Pigeon Guillemot
+1,Least Flycatcher,Bank Swallow
+1,Least Flycatcher,Black billed Cuckoo
+1,Least Flycatcher,Black throated Sparrow
+1,Least Flycatcher,Cedar Waxwing
+1,Least Flycatcher,Gray Kingbird
+1,Least Flycatcher,Great Grey Shrike
+1,Least Flycatcher,House Wren
+1,Least Flycatcher,Lincoln Sparrow
+1,Least Flycatcher,Myrtle Warbler
+1,Least Flycatcher,Scissor tailed Flycatcher
+1,Least Flycatcher,Warbling Vireo
+1,Least Tern,Common Tern
+1,Lincoln Sparrow,Baird Sparrow
+1,Lincoln Sparrow,Black throated Blue Warbler
+1,Lincoln Sparrow,Chipping Sparrow
+1,Lincoln Sparrow,Harris Sparrow
+1,Lincoln Sparrow,Henslow Sparrow
+1,Lincoln Sparrow,Le Conte Sparrow
+1,Lincoln Sparrow,Least Flycatcher
+1,Lincoln Sparrow,Savannah Sparrow
+1,Lincoln Sparrow,Tree Sparrow
+1,Loggerhead Shrike,Black throated Blue Warbler
+1,Loggerhead Shrike,Black throated Sparrow
+1,Loggerhead Shrike,Cedar Waxwing
+1,Loggerhead Shrike,Golden winged Warbler
+1,Loggerhead Shrike,Olive sided Flycatcher
+1,Loggerhead Shrike,White breasted Nuthatch
+1,Long tailed Jaeger,Black Tern
+1,Long tailed Jaeger,Caspian Tern
+1,Long tailed Jaeger,Common Tern
+1,Long tailed Jaeger,Dark eyed Junco
+1,Long tailed Jaeger,Great Grey Shrike
+1,Long tailed Jaeger,Laysan Albatross
+1,Long tailed Jaeger,Least Tern
+1,Long tailed Jaeger,Northern Fulmar
+1,Long tailed Jaeger,Rhinoceros Auklet
+1,Long tailed Jaeger,Sooty Albatross
+1,Long tailed Jaeger,Winter Wren
+1,Louisiana Waterthrush,Acadian Flycatcher
+1,Louisiana Waterthrush,American Pipit
+1,Louisiana Waterthrush,Brewer Sparrow
+1,Louisiana Waterthrush,House Sparrow
+1,Louisiana Waterthrush,Lincoln Sparrow
+1,Louisiana Waterthrush,Sage Thrasher
+1,Louisiana Waterthrush,Western Wood Pewee
+1,Magnolia Warbler,Blue headed Vireo
+1,Magnolia Warbler,Canada Warbler
+1,Magnolia Warbler,Cape May Warbler
+1,Magnolia Warbler,Chestnut sided Warbler
+1,Magnolia Warbler,Nashville Warbler
+1,Magnolia Warbler,Red eyed Vireo
+1,Mallard,Black throated Sparrow
+1,Mallard,Eared Grebe
+1,Mallard,Gadwall
+1,Mallard,Red breasted Merganser
+1,Mallard,Ring billed Gull
+1,Mallard,Western Meadowlark
+1,Mangrove Cuckoo,Black billed Cuckoo
+1,Mangrove Cuckoo,Cedar Waxwing
+1,Mangrove Cuckoo,Great Crested Flycatcher
+1,Mangrove Cuckoo,Nashville Warbler
+1,Mangrove Cuckoo,Olive sided Flycatcher
+1,Mangrove Cuckoo,Sooty Albatross
+1,Mangrove Cuckoo,Tropical Kingbird
+1,Marsh Wren,Bewick Wren
+1,Marsh Wren,Brewer Sparrow
+1,Marsh Wren,House Wren
+1,Marsh Wren,Le Conte Sparrow
+1,Marsh Wren,Olive sided Flycatcher
+1,Marsh Wren,Orchard Oriole
+1,Marsh Wren,Rusty Blackbird
+1,Marsh Wren,Seaside Sparrow
+1,Marsh Wren,Winter Wren
+1,Mockingbird,Black throated Sparrow
+1,Mockingbird,Bronzed Cowbird
+1,Mockingbird,Brown Creeper
+1,Mockingbird,Cerulean Warbler
+1,Mockingbird,Great Grey Shrike
+1,Mockingbird,Loggerhead Shrike
+1,Mockingbird,Olive sided Flycatcher
+1,Mockingbird,Orchard Oriole
+1,Mockingbird,Pine Grosbeak
+1,Mockingbird,Rock Wren
+1,Mockingbird,White breasted Nuthatch
+1,Mourning Warbler,Black Tern
+1,Mourning Warbler,Scott Oriole
+1,Mourning Warbler,Warbling Vireo
+1,Myrtle Warbler,American Pipit
+1,Myrtle Warbler,Bank Swallow
+1,Myrtle Warbler,Bay breasted Warbler
+1,Myrtle Warbler,Black and white Warbler
+1,Myrtle Warbler,Blue headed Vireo
+1,Myrtle Warbler,Brewer Sparrow
+1,Myrtle Warbler,Chestnut sided Warbler
+1,Myrtle Warbler,Common Yellowthroat
+1,Myrtle Warbler,Magnolia Warbler
+1,Myrtle Warbler,Northern Waterthrush
+1,Myrtle Warbler,Olive sided Flycatcher
+1,Myrtle Warbler,White crowned Sparrow
+1,Myrtle Warbler,Yellow bellied Flycatcher
+1,Myrtle Warbler,Yellow throated Vireo
+1,Nashville Warbler,Blue headed Vireo
+1,Nashville Warbler,Great Crested Flycatcher
+1,Nashville Warbler,Hooded Warbler
+1,Nashville Warbler,Kentucky Warbler
+1,Nashville Warbler,Marsh Wren
+1,Nashville Warbler,Mourning Warbler
+1,Nashville Warbler,Orchard Oriole
+1,Nashville Warbler,Philadelphia Vireo
+1,Nashville Warbler,Prairie Warbler
+1,Nashville Warbler,Tennessee Warbler
+1,Nashville Warbler,Yellow Warbler
+1,Nelson Sharp tailed Sparrow,American Pipit
+1,Nelson Sharp tailed Sparrow,Brown Creeper
+1,Nelson Sharp tailed Sparrow,Cape May Warbler
+1,Nelson Sharp tailed Sparrow,Clay colored Sparrow
+1,Nelson Sharp tailed Sparrow,Purple Finch
+1,Nelson Sharp tailed Sparrow,Savannah Sparrow
+1,Nighthawk,American Three toed Woodpecker
+1,Nighthawk,Cactus Wren
+1,Nighthawk,Chuck will Widow
+1,Nighthawk,Cliff Swallow
+1,Nighthawk,Mockingbird
+1,Nighthawk,Pomarine Jaeger
+1,Northern Flicker,Cactus Wren
+1,Northern Flicker,Fox Sparrow
+1,Northern Flicker,Green Kingfisher
+1,Northern Flicker,Pileated Woodpecker
+1,Northern Flicker,Red cockaded Woodpecker
+1,Northern Flicker,Ringed Kingfisher
+1,Northern Fulmar,Black Tern
+1,Northern Fulmar,Clark Nutcracker
+1,Northern Fulmar,Pacific Loon
+1,Northern Fulmar,Red legged Kittiwake
+1,Northern Waterthrush,American Pipit
+1,Northern Waterthrush,Blue headed Vireo
+1,Northern Waterthrush,Chuck will Widow
+1,Northern Waterthrush,Henslow Sparrow
+1,Northern Waterthrush,Ovenbird
+1,Northern Waterthrush,Vesper Sparrow
+1,Northern Waterthrush,Western Wood Pewee
+1,Olive sided Flycatcher,Bank Swallow
+1,Olive sided Flycatcher,Evening Grosbeak
+1,Olive sided Flycatcher,Field Sparrow
+1,Olive sided Flycatcher,Grasshopper Sparrow
+1,Olive sided Flycatcher,Great Crested Flycatcher
+1,Olive sided Flycatcher,Harris Sparrow
+1,Olive sided Flycatcher,Mockingbird
+1,Olive sided Flycatcher,Red eyed Vireo
+1,Olive sided Flycatcher,Sooty Albatross
+1,Olive sided Flycatcher,Swainson Warbler
+1,Olive sided Flycatcher,Tennessee Warbler
+1,Olive sided Flycatcher,White eyed Vireo
+1,Olive sided Flycatcher,Yellow throated Vireo
+1,Orange crowned Warbler,Black billed Cuckoo
+1,Orange crowned Warbler,Green Jay
+1,Orange crowned Warbler,Purple Finch
+1,Orange crowned Warbler,Red eyed Vireo
+1,Orange crowned Warbler,Worm eating Warbler
+1,Orange crowned Warbler,Yellow bellied Flycatcher
+1,Orange crowned Warbler,Yellow throated Vireo
+1,Orchard Oriole,American Three toed Woodpecker
+1,Orchard Oriole,Blue winged Warbler
+1,Orchard Oriole,Chuck will Widow
+1,Orchard Oriole,Hooded Oriole
+1,Orchard Oriole,Mourning Warbler
+1,Orchard Oriole,Nelson Sharp tailed Sparrow
+1,Orchard Oriole,Scott Oriole
+1,Orchard Oriole,Tennessee Warbler
+1,Orchard Oriole,Wilson Warbler
+1,Ovenbird,American Pipit
+1,Ovenbird,Bay breasted Warbler
+1,Ovenbird,Brewer Sparrow
+1,Ovenbird,Cape May Warbler
+1,Ovenbird,Field Sparrow
+1,Ovenbird,Grasshopper Sparrow
+1,Ovenbird,Louisiana Waterthrush
+1,Ovenbird,Mangrove Cuckoo
+1,Ovenbird,Palm Warbler
+1,Ovenbird,Pine Warbler
+1,Ovenbird,Savannah Sparrow
+1,Ovenbird,Swainson Warbler
+1,Ovenbird,Winter Wren
+1,Pacific Loon,Eared Grebe
+1,Pacific Loon,Horned Grebe
+1,Pacific Loon,Rhinoceros Auklet
+1,Painted Bunting,Cardinal
+1,Painted Bunting,Mourning Warbler
+1,Painted Bunting,Myrtle Warbler
+1,Painted Bunting,Scarlet Tanager
+1,Painted Bunting,Summer Tanager
+1,Painted Bunting,Yellow throated Vireo
+1,Palm Warbler,Black throated Sparrow
+1,Palm Warbler,Chipping Sparrow
+1,Palm Warbler,Clay colored Sparrow
+1,Palm Warbler,Field Sparrow
+1,Palm Warbler,Lincoln Sparrow
+1,Palm Warbler,Marsh Wren
+1,Palm Warbler,Nashville Warbler
+1,Palm Warbler,Nelson Sharp tailed Sparrow
+1,Palm Warbler,Orange crowned Warbler
+1,Palm Warbler,Ovenbird
+1,Palm Warbler,Savannah Sparrow
+1,Palm Warbler,White throated Sparrow
+1,Palm Warbler,Worm eating Warbler
+1,Parakeet Auklet,American Crow
+1,Parakeet Auklet,Black capped Vireo
+1,Parakeet Auklet,Rhinoceros Auklet
+1,Pelagic Cormorant,Boat tailed Grackle
+1,Pelagic Cormorant,Brown Pelican
+1,Pelagic Cormorant,Cape Glossy Starling
+1,Pelagic Cormorant,Elegant Tern
+1,Pelagic Cormorant,Nighthawk
+1,Pelagic Cormorant,Pigeon Guillemot
+1,Pelagic Cormorant,Pileated Woodpecker
+1,Pelagic Cormorant,Pomarine Jaeger
+1,Pelagic Cormorant,Red breasted Merganser
+1,Pelagic Cormorant,Red faced Cormorant
+1,Pelagic Cormorant,Red headed Woodpecker
+1,Philadelphia Vireo,American Goldfinch
+1,Philadelphia Vireo,Black capped Vireo
+1,Philadelphia Vireo,Blue winged Warbler
+1,Philadelphia Vireo,Canada Warbler
+1,Philadelphia Vireo,Common Yellowthroat
+1,Philadelphia Vireo,Red eyed Vireo
+1,Philadelphia Vireo,Tennessee Warbler
+1,Pied Kingfisher,Belted Kingfisher
+1,Pied Kingfisher,Downy Woodpecker
+1,Pied Kingfisher,Nighthawk
+1,Pied Kingfisher,Olive sided Flycatcher
+1,Pied billed Grebe,Black footed Albatross
+1,Pied billed Grebe,Horned Grebe
+1,Pied billed Grebe,Rhinoceros Auklet
+1,Pied billed Grebe,Yellow headed Blackbird
+1,Pigeon Guillemot,Laysan Albatross
+1,Pigeon Guillemot,Red breasted Merganser
+1,Pigeon Guillemot,Rhinoceros Auklet
+1,Pigeon Guillemot,Slaty backed Gull
+1,Pileated Woodpecker,American Redstart
+1,Pileated Woodpecker,Mangrove Cuckoo
+1,Pileated Woodpecker,Red headed Woodpecker
+1,Pine Grosbeak,Cardinal
+1,Pine Grosbeak,Frigatebird
+1,Pine Grosbeak,Summer Tanager
+1,Pine Grosbeak,Tree Sparrow
+1,Pine Grosbeak,Vermilion Flycatcher
+1,Pine Warbler,Blue winged Warbler
+1,Pine Warbler,Cape May Warbler
+1,Pine Warbler,Golden winged Warbler
+1,Pine Warbler,Mourning Warbler
+1,Pine Warbler,Orange crowned Warbler
+1,Pine Warbler,Orchard Oriole
+1,Pine Warbler,Painted Bunting
+1,Pine Warbler,Palm Warbler
+1,Pine Warbler,Prothonotary Warbler
+1,Pine Warbler,Tennessee Warbler
+1,Pine Warbler,Wilson Warbler
+1,Pine Warbler,Yellow Warbler
+1,Pomarine Jaeger,American Crow
+1,Pomarine Jaeger,Caspian Tern
+1,Pomarine Jaeger,Glaucous winged Gull
+1,Pomarine Jaeger,Least Tern
+1,Pomarine Jaeger,Nighthawk
+1,Pomarine Jaeger,Pacific Loon
+1,Pomarine Jaeger,Pied billed Grebe
+1,Pomarine Jaeger,Red breasted Merganser
+1,Pomarine Jaeger,Slaty backed Gull
+1,Pomarine Jaeger,White necked Raven
+1,Prairie Warbler,Magnolia Warbler
+1,Prairie Warbler,Pine Warbler
+1,Prothonotary Warbler,American Goldfinch
+1,Prothonotary Warbler,Evening Grosbeak
+1,Prothonotary Warbler,Pine Warbler
+1,Prothonotary Warbler,Prairie Warbler
+1,Prothonotary Warbler,Wilson Warbler
+1,Prothonotary Warbler,Yellow breasted Chat
+1,Purple Finch,Brown Thrasher
+1,Purple Finch,Cardinal
+1,Purple Finch,Pine Grosbeak
+1,Purple Finch,Vermilion Flycatcher
+1,Red bellied Woodpecker,Northern Flicker
+1,Red bellied Woodpecker,Ringed Kingfisher
+1,Red bellied Woodpecker,Summer Tanager
+1,Red breasted Merganser,Black footed Albatross
+1,Red breasted Merganser,Common Tern
+1,Red breasted Merganser,Pacific Loon
+1,Red breasted Merganser,Pied Kingfisher
+1,Red cockaded Woodpecker,Brown Creeper
+1,Red cockaded Woodpecker,Hooded Warbler
+1,Red eyed Vireo,Bewick Wren
+1,Red eyed Vireo,Dark eyed Junco
+1,Red eyed Vireo,Sayornis
+1,Red eyed Vireo,Song Sparrow
+1,Red eyed Vireo,Swainson Warbler
+1,Red eyed Vireo,Tennessee Warbler
+1,Red eyed Vireo,Tropical Kingbird
+1,Red eyed Vireo,Yellow billed Cuckoo
+1,Red eyed Vireo,Yellow throated Vireo
+1,Red faced Cormorant,Northern Fulmar
+1,Red faced Cormorant,Pelagic Cormorant
+1,Red headed Woodpecker,Anna Hummingbird
+1,Red headed Woodpecker,Cardinal
+1,Red headed Woodpecker,Cliff Swallow
+1,Red headed Woodpecker,Northern Flicker
+1,Red headed Woodpecker,Pileated Woodpecker
+1,Red headed Woodpecker,Rose breasted Grosbeak
+1,Red headed Woodpecker,Tree Swallow
+1,Red legged Kittiwake,Northern Fulmar
+1,Red legged Kittiwake,Slaty backed Gull
+1,Red winged Blackbird,American Crow
+1,Red winged Blackbird,Bobolink
+1,Red winged Blackbird,Brewer Blackbird
+1,Red winged Blackbird,Field Sparrow
+1,Red winged Blackbird,Orchard Oriole
+1,Red winged Blackbird,Rose breasted Grosbeak
+1,Red winged Blackbird,Rusty Blackbird
+1,Rhinoceros Auklet,Black footed Albatross
+1,Rhinoceros Auklet,Brandt Cormorant
+1,Rhinoceros Auklet,Crested Auklet
+1,Rhinoceros Auklet,Gadwall
+1,Rhinoceros Auklet,Least Tern
+1,Rhinoceros Auklet,Pigeon Guillemot
+1,Ring billed Gull,American Pipit
+1,Ring billed Gull,California Gull
+1,Ring billed Gull,Caspian Tern
+1,Ring billed Gull,Clark Nutcracker
+1,Ring billed Gull,Elegant Tern
+1,Ring billed Gull,Forsters Tern
+1,Ring billed Gull,Long tailed Jaeger
+1,Ring billed Gull,Northern Flicker
+1,Ring billed Gull,Slaty backed Gull
+1,Ringed Kingfisher,American Redstart
+1,Ringed Kingfisher,Myrtle Warbler
+1,Ringed Kingfisher,Orchard Oriole
+1,Ringed Kingfisher,Pelagic Cormorant
+1,Ringed Kingfisher,Red winged Blackbird
+1,Ringed Kingfisher,Rusty Blackbird
+1,Ringed Kingfisher,Scissor tailed Flycatcher
+1,Rock Wren,Chipping Sparrow
+1,Rock Wren,Clay colored Sparrow
+1,Rock Wren,Dark eyed Junco
+1,Rock Wren,Gray crowned Rosy Finch
+1,Rock Wren,House Sparrow
+1,Rock Wren,Swainson Warbler
+1,Rock Wren,White throated Sparrow
+1,Rose breasted Grosbeak,Black throated Blue Warbler
+1,Rose breasted Grosbeak,Chuck will Widow
+1,Rose breasted Grosbeak,European Goldfinch
+1,Rose breasted Grosbeak,Green Jay
+1,Rose breasted Grosbeak,Harris Sparrow
+1,Rose breasted Grosbeak,Hooded Oriole
+1,Rose breasted Grosbeak,Red headed Woodpecker
+1,Rose breasted Grosbeak,Red winged Blackbird
+1,Ruby throated Hummingbird,Artic Tern
+1,Ruby throated Hummingbird,Henslow Sparrow
+1,Ruby throated Hummingbird,Rufous Hummingbird
+1,Ruby throated Hummingbird,Spotted Catbird
+1,Rufous Hummingbird,Anna Hummingbird
+1,Rufous Hummingbird,Brown Thrasher
+1,Rufous Hummingbird,Cliff Swallow
+1,Rufous Hummingbird,Purple Finch
+1,Rufous Hummingbird,Ringed Kingfisher
+1,Rusty Blackbird,Black throated Blue Warbler
+1,Rusty Blackbird,Black throated Sparrow
+1,Rusty Blackbird,Boat tailed Grackle
+1,Rusty Blackbird,Clark Nutcracker
+1,Rusty Blackbird,Common Raven
+1,Rusty Blackbird,Eastern Towhee
+1,Rusty Blackbird,Groove billed Ani
+1,Rusty Blackbird,Pied billed Grebe
+1,Rusty Blackbird,Pine Grosbeak
+1,Rusty Blackbird,Rock Wren
+1,Rusty Blackbird,Sage Thrasher
+1,Rusty Blackbird,Song Sparrow
+1,Rusty Blackbird,Western Wood Pewee
+1,Rusty Blackbird,White necked Raven
+1,Sage Thrasher,American Pipit
+1,Sage Thrasher,Cactus Wren
+1,Sage Thrasher,Horned Lark
+1,Sage Thrasher,Lincoln Sparrow
+1,Sage Thrasher,Northern Waterthrush
+1,Sage Thrasher,Seaside Sparrow
+1,Savannah Sparrow,Florida Jay
+1,Savannah Sparrow,Harris Sparrow
+1,Savannah Sparrow,Lincoln Sparrow
+1,Savannah Sparrow,Louisiana Waterthrush
+1,Savannah Sparrow,Purple Finch
+1,Savannah Sparrow,Ringed Kingfisher
+1,Savannah Sparrow,Song Sparrow
+1,Savannah Sparrow,Vesper Sparrow
+1,Savannah Sparrow,White throated Sparrow
+1,Sayornis,Acadian Flycatcher
+1,Sayornis,American Crow
+1,Sayornis,American Pipit
+1,Sayornis,Bank Swallow
+1,Sayornis,Belted Kingfisher
+1,Sayornis,Boat tailed Grackle
+1,Sayornis,Brewer Blackbird
+1,Sayornis,Gray Kingbird
+1,Sayornis,Groove billed Ani
+1,Sayornis,Least Flycatcher
+1,Sayornis,Scissor tailed Flycatcher
+1,Sayornis,Tropical Kingbird
+1,Scarlet Tanager,Rose breasted Grosbeak
+1,Scissor tailed Flycatcher,Anna Hummingbird
+1,Scissor tailed Flycatcher,Bay breasted Warbler
+1,Scissor tailed Flycatcher,Cedar Waxwing
+1,Scissor tailed Flycatcher,Cliff Swallow
+1,Scissor tailed Flycatcher,Elegant Tern
+1,Scissor tailed Flycatcher,House Sparrow
+1,Scissor tailed Flycatcher,Least Tern
+1,Scissor tailed Flycatcher,Loggerhead Shrike
+1,Scissor tailed Flycatcher,Orchard Oriole
+1,Scissor tailed Flycatcher,Ringed Kingfisher
+1,Scissor tailed Flycatcher,Tropical Kingbird
+1,Scott Oriole,Blue winged Warbler
+1,Scott Oriole,Kentucky Warbler
+1,Scott Oriole,Ringed Kingfisher
+1,Scott Oriole,Rose breasted Grosbeak
+1,Scott Oriole,Tropical Kingbird
+1,Scott Oriole,Yellow breasted Chat
+1,Scott Oriole,Yellow throated Vireo
+1,Seaside Sparrow,American Pipit
+1,Seaside Sparrow,Baird Sparrow
+1,Seaside Sparrow,Brewer Sparrow
+1,Seaside Sparrow,Brown Creeper
+1,Seaside Sparrow,House Sparrow
+1,Seaside Sparrow,Marsh Wren
+1,Seaside Sparrow,Rock Wren
+1,Seaside Sparrow,Rusty Blackbird
+1,Seaside Sparrow,Savannah Sparrow
+1,Seaside Sparrow,Vesper Sparrow
+1,Shiny Cowbird,American Crow
+1,Shiny Cowbird,Brown Pelican
+1,Shiny Cowbird,Canada Warbler
+1,Shiny Cowbird,Cape Glossy Starling
+1,Shiny Cowbird,Common Raven
+1,Shiny Cowbird,Eastern Towhee
+1,Shiny Cowbird,Gray crowned Rosy Finch
+1,Shiny Cowbird,Groove billed Ani
+1,Shiny Cowbird,Northern Fulmar
+1,Shiny Cowbird,Rusty Blackbird
+1,Slaty backed Gull,American Pipit
+1,Slaty backed Gull,Cactus Wren
+1,Slaty backed Gull,California Gull
+1,Slaty backed Gull,Clark Nutcracker
+1,Slaty backed Gull,Laysan Albatross
+1,Slaty backed Gull,Long tailed Jaeger
+1,Slaty backed Gull,Red breasted Merganser
+1,Slaty backed Gull,Red faced Cormorant
+1,Slaty backed Gull,Red legged Kittiwake
+1,Slaty backed Gull,Ring billed Gull
+1,Slaty backed Gull,Western Gull
+1,Song Sparrow,American Pipit
+1,Song Sparrow,Field Sparrow
+1,Song Sparrow,Harris Sparrow
+1,Song Sparrow,Ivory Gull
+1,Song Sparrow,Rock Wren
+1,Song Sparrow,Seaside Sparrow
+1,Song Sparrow,Vesper Sparrow
+1,Sooty Albatross,Black billed Cuckoo
+1,Sooty Albatross,Black throated Sparrow
+1,Sooty Albatross,Laysan Albatross
+1,Sooty Albatross,Long tailed Jaeger
+1,Sooty Albatross,Pacific Loon
+1,Spotted Catbird,Cactus Wren
+1,Spotted Catbird,Groove billed Ani
+1,Swainson Warbler,Acadian Flycatcher
+1,Swainson Warbler,Anna Hummingbird
+1,Swainson Warbler,Black billed Cuckoo
+1,Swainson Warbler,Black capped Vireo
+1,Swainson Warbler,Blue winged Warbler
+1,Swainson Warbler,Clay colored Sparrow
+1,Swainson Warbler,Green tailed Towhee
+1,Swainson Warbler,Ovenbird
+1,Swainson Warbler,Philadelphia Vireo
+1,Swainson Warbler,Red eyed Vireo
+1,Swainson Warbler,Worm eating Warbler
+1,Swainson Warbler,Yellow billed Cuckoo
+1,Tennessee Warbler,Bay breasted Warbler
+1,Tennessee Warbler,Black capped Vireo
+1,Tennessee Warbler,Black throated Blue Warbler
+1,Tennessee Warbler,Blue winged Warbler
+1,Tennessee Warbler,Cerulean Warbler
+1,Tennessee Warbler,Nashville Warbler
+1,Tennessee Warbler,Palm Warbler
+1,Tennessee Warbler,Rusty Blackbird
+1,Tennessee Warbler,Swainson Warbler
+1,Tennessee Warbler,Warbling Vireo
+1,Tennessee Warbler,Winter Wren
+1,Tennessee Warbler,Yellow throated Vireo
+1,Tree Sparrow,Acadian Flycatcher
+1,Tree Sparrow,Brewer Sparrow
+1,Tree Sparrow,Field Sparrow
+1,Tree Sparrow,Golden winged Warbler
+1,Tree Sparrow,Grasshopper Sparrow
+1,Tree Sparrow,Great Crested Flycatcher
+1,Tree Sparrow,Orchard Oriole
+1,Tree Sparrow,Pine Grosbeak
+1,Tree Sparrow,Whip poor Will
+1,Tree Sparrow,White throated Sparrow
+1,Tree Swallow,Belted Kingfisher
+1,Tree Swallow,Black throated Blue Warbler
+1,Tree Swallow,Cape Glossy Starling
+1,Tree Swallow,Common Yellowthroat
+1,Tree Swallow,Dark eyed Junco
+1,Tree Swallow,Florida Jay
+1,Tree Swallow,Gray Kingbird
+1,Tree Swallow,Green Kingfisher
+1,Tree Swallow,Lazuli Bunting
+1,Tree Swallow,Olive sided Flycatcher
+1,Tree Swallow,Western Wood Pewee
+1,Tropical Kingbird,Blue Grosbeak
+1,Tropical Kingbird,Canada Warbler
+1,Tropical Kingbird,Cape May Warbler
+1,Tropical Kingbird,Chestnut sided Warbler
+1,Tropical Kingbird,Green tailed Towhee
+1,Tropical Kingbird,Sayornis
+1,Tropical Kingbird,Yellow breasted Chat
+1,Vermilion Flycatcher,Bay breasted Warbler
+1,Vermilion Flycatcher,Ringed Kingfisher
+1,Vesper Sparrow,Acadian Flycatcher
+1,Vesper Sparrow,Cape May Warbler
+1,Vesper Sparrow,Field Sparrow
+1,Vesper Sparrow,Grasshopper Sparrow
+1,Vesper Sparrow,House Sparrow
+1,Vesper Sparrow,Louisiana Waterthrush
+1,Vesper Sparrow,Western Wood Pewee
+1,Warbling Vireo,Black capped Vireo
+1,Warbling Vireo,Brewer Sparrow
+1,Warbling Vireo,Bronzed Cowbird
+1,Warbling Vireo,Clay colored Sparrow
+1,Warbling Vireo,Gray Catbird
+1,Warbling Vireo,Least Flycatcher
+1,Warbling Vireo,Tennessee Warbler
+1,Warbling Vireo,Worm eating Warbler
+1,Warbling Vireo,Yellow bellied Flycatcher
+1,Western Grebe,Horned Grebe
+1,Western Grebe,Pacific Loon
+1,Western Gull,Herring Gull
+1,Western Gull,Ivory Gull
+1,Western Gull,Least Tern
+1,Western Meadowlark,Brown Thrasher
+1,Western Meadowlark,Evening Grosbeak
+1,Western Meadowlark,Florida Jay
+1,Western Meadowlark,Geococcyx
+1,Western Meadowlark,Nighthawk
+1,Western Meadowlark,Prairie Warbler
+1,Western Meadowlark,Scissor tailed Flycatcher
+1,Western Meadowlark,Scott Oriole
+1,Western Wood Pewee,Black billed Cuckoo
+1,Western Wood Pewee,Brewer Sparrow
+1,Western Wood Pewee,Dark eyed Junco
+1,Western Wood Pewee,Golden winged Warbler
+1,Western Wood Pewee,Gray Kingbird
+1,Western Wood Pewee,Great Crested Flycatcher
+1,Western Wood Pewee,Indigo Bunting
+1,Western Wood Pewee,Least Flycatcher
+1,Western Wood Pewee,Mockingbird
+1,Western Wood Pewee,Scissor tailed Flycatcher
+1,Whip poor Will,House Wren
+1,Whip poor Will,Nighthawk
+1,White Pelican,Herring Gull
+1,White breasted Kingfisher,Black throated Blue Warbler
+1,White breasted Kingfisher,Cliff Swallow
+1,White breasted Kingfisher,Painted Bunting
+1,White breasted Nuthatch,Black and white Warbler
+1,White breasted Nuthatch,Black throated Sparrow
+1,White breasted Nuthatch,Cerulean Warbler
+1,White breasted Nuthatch,Loggerhead Shrike
+1,White breasted Nuthatch,Northern Fulmar
+1,White breasted Nuthatch,Red cockaded Woodpecker
+1,White breasted Nuthatch,White necked Raven
+1,White crowned Sparrow,Blue Jay
+1,White crowned Sparrow,Bobolink
+1,White crowned Sparrow,Florida Jay
+1,White crowned Sparrow,Gray Kingbird
+1,White crowned Sparrow,Green tailed Towhee
+1,White crowned Sparrow,Horned Lark
+1,White crowned Sparrow,Rock Wren
+1,White crowned Sparrow,Western Wood Pewee
+1,White crowned Sparrow,Worm eating Warbler
+1,White crowned Sparrow,Yellow billed Cuckoo
+1,White eyed Vireo,Blue winged Warbler
+1,White eyed Vireo,Evening Grosbeak
+1,White eyed Vireo,Grasshopper Sparrow
+1,White eyed Vireo,Great Crested Flycatcher
+1,White eyed Vireo,Hooded Warbler
+1,White eyed Vireo,Least Flycatcher
+1,White eyed Vireo,Mangrove Cuckoo
+1,White eyed Vireo,Prairie Warbler
+1,White eyed Vireo,Swainson Warbler
+1,White eyed Vireo,Yellow bellied Flycatcher
+1,White necked Raven,Brandt Cormorant
+1,White necked Raven,Brewer Blackbird
+1,White necked Raven,Florida Jay
+1,White necked Raven,Groove billed Ani
+1,White necked Raven,Pelagic Cormorant
+1,White necked Raven,Shiny Cowbird
+1,White throated Sparrow,Brown Thrasher
+1,White throated Sparrow,Fox Sparrow
+1,White throated Sparrow,Hooded Warbler
+1,White throated Sparrow,Least Flycatcher
+1,White throated Sparrow,Least Tern
+1,White throated Sparrow,Lincoln Sparrow
+1,White throated Sparrow,Mockingbird
+1,White throated Sparrow,Vesper Sparrow
+1,White throated Sparrow,Western Wood Pewee
+1,White throated Sparrow,White crowned Sparrow
+1,Wilson Warbler,American Goldfinch
+1,Wilson Warbler,Great Crested Flycatcher
+1,Wilson Warbler,Hooded Warbler
+1,Wilson Warbler,Kentucky Warbler
+1,Wilson Warbler,Nashville Warbler
+1,Wilson Warbler,Pine Warbler
+1,Wilson Warbler,Yellow throated Vireo
+1,Winter Wren,Carolina Wren
+1,Winter Wren,Red cockaded Woodpecker
+1,Winter Wren,Rock Wren
+1,Worm eating Warbler,Harris Sparrow
+1,Worm eating Warbler,Horned Lark
+1,Worm eating Warbler,House Wren
+1,Worm eating Warbler,Mangrove Cuckoo
+1,Worm eating Warbler,Palm Warbler
+1,Worm eating Warbler,Philadelphia Vireo
+1,Worm eating Warbler,Swainson Warbler
+1,Worm eating Warbler,Tennessee Warbler
+1,Worm eating Warbler,Warbling Vireo
+1,Worm eating Warbler,Yellow billed Cuckoo
+1,Yellow Warbler,Hooded Warbler
+1,Yellow Warbler,Prothonotary Warbler
+1,Yellow Warbler,Yellow breasted Chat
+1,Yellow Warbler,Yellow throated Vireo
+1,Yellow bellied Flycatcher,Acadian Flycatcher
+1,Yellow bellied Flycatcher,Bank Swallow
+1,Yellow bellied Flycatcher,Bay breasted Warbler
+1,Yellow bellied Flycatcher,Black billed Cuckoo
+1,Yellow bellied Flycatcher,Black capped Vireo
+1,Yellow bellied Flycatcher,Field Sparrow
+1,Yellow bellied Flycatcher,Nashville Warbler
+1,Yellow bellied Flycatcher,Olive sided Flycatcher
+1,Yellow bellied Flycatcher,Tree Swallow
+1,Yellow bellied Flycatcher,Tropical Kingbird
+1,Yellow bellied Flycatcher,Yellow throated Vireo
+1,Yellow billed Cuckoo,Black capped Vireo
+1,Yellow billed Cuckoo,Cedar Waxwing
+1,Yellow billed Cuckoo,Elegant Tern
+1,Yellow billed Cuckoo,Gray Kingbird
+1,Yellow billed Cuckoo,Great Crested Flycatcher
+1,Yellow billed Cuckoo,Herring Gull
+1,Yellow billed Cuckoo,Red eyed Vireo
+1,Yellow billed Cuckoo,Warbling Vireo
+1,Yellow breasted Chat,Black billed Cuckoo
+1,Yellow breasted Chat,Black throated Sparrow
+1,Yellow breasted Chat,Cape May Warbler
+1,Yellow breasted Chat,Hooded Warbler
+1,Yellow breasted Chat,Kentucky Warbler
+1,Yellow breasted Chat,Mourning Warbler
+1,Yellow breasted Chat,Nashville Warbler
+1,Yellow breasted Chat,Pine Warbler
+1,Yellow breasted Chat,Prothonotary Warbler
+1,Yellow breasted Chat,White throated Sparrow
+1,Yellow breasted Chat,Yellow throated Vireo
+1,Yellow headed Blackbird,Black footed Albatross
+1,Yellow headed Blackbird,Cliff Swallow
+1,Yellow headed Blackbird,Evening Grosbeak
+1,Yellow headed Blackbird,Horned Puffin
+1,Yellow headed Blackbird,Prothonotary Warbler
+1,Yellow headed Blackbird,Western Meadowlark
+1,Yellow throated Vireo,Golden winged Warbler
+1,Yellow throated Vireo,Myrtle Warbler
+1,Yellow throated Vireo,Nashville Warbler
+1,Yellow throated Vireo,Orange crowned Warbler
+1,Yellow throated Vireo,Prairie Warbler
+1,Yellow throated Vireo,Wilson Warbler
+1,Yellow throated Vireo,Yellow bellied Flycatcher

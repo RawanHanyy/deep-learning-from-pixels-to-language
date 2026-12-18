@@ -1,0 +1,9 @@
+{
+  "dataset": "Multimodal-Fatima/CUB_test",
+  "n_images": 5794,
+  "metadata_sha256": "a0b48a72c756a173b38101b96f81c94ecac0110a9aa32b2cca8dc871d70d170c",
+  "selection": "First test-order correct/wrong examples with distinct true classes, 5 per outcome by default",
+  "preprocessing": "Saved checkpoint size/mean/std, shared RGB resize with padding, no augmentation",
+  "precision": "FP32; no AMP",
+  "device": "cuda"
+}
