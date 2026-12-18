@@ -1,0 +1,167 @@
+{
+  "Mariam": [
+    {
+      "image_id": "3025",
+      "cider_d": 0.0013475891804909743,
+      "prediction": "this bird has a black crown black primaries and a black belly",
+      "references": [
+        "a large bird, totally black, with shaggy black throat feathers.",
+        "this black bird has a large bill that curves downwards and a tuft of black feathers at its throat.",
+        "this bird is completely black with a large hooked bill."
+      ],
+      "reasons": [
+        "repeated phrase"
+      ]
+    },
+    {
+      "image_id": "3821",
+      "cider_d": 0.001709654493295962,
+      "prediction": "this bird has a blue crown black primaries and a blue belly",
+      "references": [
+        "this bird's eyes are orange and distinct while its green feathers are more on the neutral side",
+        "this is a green bird with a red eye and a pointy beak.",
+        "a unique bird that has a bright orange eyering, a pointy bill, a grey-brown undertail and teal and grey wingbars, breast and crown."
+      ],
+      "reasons": [
+        "repeated phrase",
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "106",
+      "cider_d": 0.0017487119039047863,
+      "prediction": "this bird has a black crown black primaries and a black belly",
+      "references": [
+        "an all black bird with a distinct thick, rounded bill.",
+        "a very dark, black bird with large, rounded bead and black eyes.",
+        "this bird is all black with a thick blunt bill."
+      ],
+      "reasons": [
+        "repeated phrase"
+      ]
+    },
+    {
+      "image_id": "459",
+      "cider_d": 0.0019317961564763965,
+      "prediction": "this bird has wings that are black and has a thick bill",
+      "references": [
+        "this birds color is grey all over the beek is black and the feet are a lighter color grey and long.",
+        "a smallish mono colored bird, a dark forest green with inky black eyes.",
+        "a smaller sized avian with a shiny, all black body, accompanied by all black appendages and eyes."
+      ],
+      "reasons": [
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "226",
+      "cider_d": 0.002063101743888578,
+      "prediction": "this bird has a black crown black primaries and a black belly",
+      "references": [
+        "a black bird with a patch of red and yellow on its shoulder.",
+        "a medium sized black bird with yellow and orange markings on it's wings.",
+        "a small bird, black all over except for an orange back with long tarsus and a short bill."
+      ],
+      "reasons": [
+        "repeated phrase",
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "663",
+      "cider_d": 0.002549107752592968,
+      "prediction": "this bird has a white belly and breast with a black crown and orange bill",
+      "references": [
+        "this bird is distinguished by its bright red eyes, contrasted with its smoky gray breast and abdomen, and its charcoal colored wings, tail, feet, and bill.",
+        "this is a grey bird with a red eye and a pointy black beak.",
+        "this bird is black with a red eye and has a long, pointy beak."
+      ],
+      "reasons": [
+        "missed colours the references agree on",
+        "mentions colours no reference mentions"
+      ]
+    },
+    {
+      "image_id": "246",
+      "cider_d": 0.002629893987120017,
+      "prediction": "this bird has a black crown as well as a black bill",
+      "references": [
+        "a unique multi shaded blue and brown bird with blue piercing eyes and a small bill.",
+        "this bird is brown in color with a very small pointy beak and brown eye rings.",
+        "this is a bird with a black wing and a grey and brown body."
+      ],
+      "reasons": [
+        "repeated phrase",
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "178",
+      "cider_d": 0.0026314179656375517,
+      "prediction": "this bird has a black crown as well as a black bill",
+      "references": [
+        "large bird with mostly a dark gray body , speckled with white ununiformally throughout, yellow beak, brown eyes.",
+        "a medium sized bird that has multiple tones of grey with a medium sized pointed bill",
+        "this bird has a long yellow and black beak, with black and grey feathers covering the rest of its body."
+      ],
+      "reasons": [
+        "repeated phrase",
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "1433",
+      "cider_d": 0.0028276970850317617,
+      "prediction": "this bird has a black crown a black bill and a black back",
+      "references": [
+        "medium sized brown bird with dark black feathers and white feathers underneath its wings and tail.",
+        "this is a brown bird with blue wing bars and blue rectrices.",
+        "a medium size bird with a dark eye, brown head, and gray bill."
+      ],
+      "reasons": [
+        "repeated phrase",
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "676",
+      "cider_d": 0.002863850591252726,
+      "prediction": "this bird has a black crown black primaries and a black belly",
+      "references": [
+        "this is a small bird with red eyes, standing on the ground.",
+        "a small, mostly black bird with red eyes and some purple on the wings.",
+        "this is a medium sized completely black bird with red eyes and a gray beak."
+      ],
+      "reasons": [
+        "repeated phrase",
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "5231",
+      "cider_d": 0.0028993594258855905,
+      "prediction": "this bird has a white belly and breast with a black superciliary and white wingbars",
+      "references": [
+        "this is a small bird with red feet, sitting on a limb with leaves.",
+        "this is a green and yellow bird with orange feet and a black eyering",
+        "this bird has a dark orange beak, dark orange tarsus and feet, a green-gold crown, and dark greenish-gold inner and outer rectrices."
+      ],
+      "reasons": [
+        "missed colours the references agree on"
+      ]
+    },
+    {
+      "image_id": "559",
+      "cider_d": 0.0029272597875498853,
+      "prediction": "this bird has a black crown as well as a white eyering",
+      "references": [
+        "this is a black bird with brown spots on it and a large beak.",
+        "a black bird with wide beak is spotted yellow all over.",
+        "medium sized bird with very short bill, speckled primaries and secondaries and large wings."
+      ],
+      "reasons": [
+        "missed colours the references agree on"
+      ]
+    }
+  ]
+}
