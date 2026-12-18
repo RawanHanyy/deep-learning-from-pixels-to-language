@@ -1,0 +1,6 @@
+[
+  {"name": "B-CNN (VGG-16 + VGG-M)", "paper": "Lin et al., ICCV 2015", "top1": 84.1,
+   "input": "448 px", "extra_supervision": "none (image labels only)", "verified": false},
+  {"name": "NTS-Net (ResNet-50)", "paper": "Yang et al., ECCV 2018", "top1": 87.5,
+   "input": "448 px", "extra_supervision": "none (image labels only)", "verified": false}
+]
